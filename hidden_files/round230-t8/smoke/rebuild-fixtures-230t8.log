@@ -1,0 +1,35 @@
+--- hevc-a (libx265 1920x1080 2s + sine 440Hz AAC, faststart)
+--- i7-clip-10s (testsrc2 640x360 10s libx264)
+--- h-30s (testsrc2 320x180 30s libx264)
+--- g-4s (testsrc2 320x180 4s libx264)
+--- m4/n2 = copy byte-identical h-30s
+--- md5 (ky vong dot 125: hevc ba0c7c62, i7 f05daed8, h fbaa3d1a, g a1fb8549)
+ba0c7c623901a9a7b428ea664f1fff53  /tmp/round76-d8/hevc-a.mp4
+f05daed87b2eb12bc15c9dbf0835e931  /tmp/round81-i7/i7-clip-10s.mp4
+fbaa3d1a5b32301c78a07221315382c0  /tmp/l10/clips/h_h264_320x180_30s.mp4
+a1fb8549165c526cf89b69e6cdcfeba3  /tmp/l10/clips/g_h264_320x180_4s.mp4
+fbaa3d1a5b32301c78a07221315382c0  /tmp/m4/clips/h_h264_320x180_30s.mp4
+fbaa3d1a5b32301c78a07221315382c0  /tmp/n2/clips/h_h264_320x180_30s.mp4
+--- ffprobe
+codec_name=hevc
+width=1920
+height=1080
+codec_name=aac
+duration=2.000000
+codec_name=h264
+width=640
+height=360
+duration=10.000000
+codec_name=h264
+width=320
+height=180
+duration=30.000000
+codec_name=h264
+width=320
+height=180
+duration=4.000000
+--- blend media ben (hidden_files, khong phai /tmp)
+f1e277f02ca26fdab910dd4e6865a4e8  /home/hatch/workspace/goals/capcut-clone-video-editor/hidden_files/round80-h4/media/blend-tp-ocean-a50.mp4
+f4c35a6a6f11fbb87a227525d38b59ba  /home/hatch/workspace/goals/capcut-clone-video-editor/hidden_files/round81-i4/media/blend-tp-slov-a085.mp4
+-rw-rw---- 1 root nogroup 881516 Nov 16 20:51 /home/hatch/workspace/goals/capcut-clone-video-editor/hidden_files/round80-h4/media/blend-tp-ocean-a50.mp4
+-rw-rw---- 1 root nogroup 554999 Nov 16 20:51 /home/hatch/workspace/goals/capcut-clone-video-editor/hidden_files/round81-i4/media/blend-tp-slov-a085.mp4

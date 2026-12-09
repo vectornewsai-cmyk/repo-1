@@ -1,0 +1,6 @@
+root      477164  0.0  0.0   2724  1780 ?        S    07:10   0:00 timeout 900 node apps/web/scripts/clicktest-86n2-webkit-w7-hb128.mjs
+root      477166  0.4  0.9 9949720 76908 ?       Sl   07:10   0:02 node apps/web/scripts/clicktest-86n2-webkit-w7-hb128.mjs
+root      477176  0.5  1.0 10183948 82412 ?      Sl   07:10   0:02 node /home/hatch/workspace/repo-1/node_modules/.bin/vite --config /home/hatch/workspace/repo-1/apps/web/vite.n2.config.mjs
+root      477184  0.3  0.1 1238580 9900 ?        Sl   07:10   0:01 /home/hatch/workspace/repo-1/node_modules/@esbuild/linux-x64/bin/esbuild --service=0.25.12 --ping
+root      477205  6.8  1.7 75132276 142084 ?     Sl   07:10   0:30 /home/hatch/.cache/ms-playwright/webkit-2388/minibrowser-gtk/bin/MiniBrowser --inspector-pipe --no-startup-window
+root      477255 28.7  2.7 75658760 220200 ?     SLl  07:10   2:06 /home/hatch/.cache/ms-playwright/webkit-2388/minibrowser-gtk/bin/WebKitWebProcess 4 16

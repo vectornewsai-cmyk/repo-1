@@ -1,0 +1,420 @@
+REPLAY ĐỀ XUẤT SỬA (f) — T8 đợt 185 (offline, chỉ đọc log)
+========================================================================
+
+--- 164-ket-85m4: HB128=174 dòng, WATCHDOG-137=3 (dau 2026-11-21T19:37:11.182Z)
+    max run span (moi tag): 811s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 8s (2026-11-21T19:34:47.174Z..2026-11-21T19:34:56.076Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 11, ('true', 'false', 'false'): 163}
+
+--- 171-ket-85m4: HB128=174 dòng, WATCHDOG-137=3 (dau 2026-11-22T15:56:03.526Z)
+    max run span (moi tag): 811s | max run paused+seeking lien tuc: 811s ('waitForPlaySync P4-lần1', 816, 163)
+    V4 max-gap im lang: 10s (2026-11-22T15:53:29.675Z..2026-11-22T15:53:40.269Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 11, ('true', 'true', 'true'): 163}
+
+--- 163-sach-85m4: HB128=20 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 8s (2026-11-21T15:44:27.167Z..2026-11-21T15:44:35.832Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19, ('true', 'true', 'false'): 1}
+
+--- 165-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-21T21:13:45.039Z..2026-11-21T21:13:51.565Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 166-sach-85m4: HB128=20 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 9s (2026-11-22T00:24:40.130Z..2026-11-22T00:24:49.831Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19, ('true', 'false', 'false'): 1}
+
+--- 167-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 9s (2026-11-22T04:37:54.384Z..2026-11-22T04:38:03.556Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 168-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 7s (2026-11-22T06:25:10.670Z..2026-11-22T06:25:17.950Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 169-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-22T09:34:28.595Z..2026-11-22T09:34:35.502Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 170-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-22T12:27:20.378Z..2026-11-22T12:27:27.254Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 172-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-22T18:16:08.229Z..2026-11-22T18:16:14.924Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 173-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-22T22:38:00.196Z..2026-11-22T22:38:06.982Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 174-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-23T00:33:17.599Z..2026-11-23T00:33:24.230Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 175-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-23T03:40:36.462Z..2026-11-23T03:40:43.032Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 176-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-23T06:18:14.834Z..2026-11-23T06:18:21.542Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 177-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 9s (2026-11-23T10:30:33.511Z..2026-11-23T10:30:42.669Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 178-ket-85m4: HB128=176 dòng, WATCHDOG-137=3 (dau 2026-11-23T13:46:29.698Z)
+    max run span (moi tag): 876s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 9s (2026-11-23T13:45:12.261Z..2026-11-23T13:45:21.359Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 176}
+
+--- 179-ket-85m4: HB128=11 dòng, WATCHDOG-137=3 (dau 2026-11-23T18:35:00.523Z)
+    max run span (moi tag): 0s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 723s (2026-11-23T18:35:30.534Z..2026-11-23T18:47:33.822Z) — V4 TRIGGER
+    to hop (playing,paused,seeking): {(None, None, 'false'): 11}
+
+--- 180-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-23T22:15:06.135Z..2026-11-23T22:15:12.796Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 180-ket-86n2-std: HB128=0 dòng, WATCHDOG-137=3 (dau 2026-11-23T22:31:35.899Z)
+    max run span (moi tag): 0s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 718s (2026-11-23T22:32:05.910Z..2026-11-23T22:44:04.166Z) — V4 TRIGGER
+    to hop (playing,paused,seeking): {}
+
+--- 181-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-24T00:39:34.514Z..2026-11-24T00:39:41.202Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 182-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-24T00:39:34.514Z..2026-11-24T00:39:41.202Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 181-sach-86n2-hb128: HB128=21 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 97s (2026-11-24T00:43:35.419Z..2026-11-24T00:45:12.645Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 21}
+
+--- 182-sach-86n2-hb128: HB128=21 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 97s (2026-11-24T00:43:35.419Z..2026-11-24T00:45:12.645Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 21}
+
+--- 183-ket-85m4: HB128=177 dòng, WATCHDOG-137=3 (dau 2026-11-24T06:33:39.124Z)
+    max run span (moi tag): 881s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-24T06:32:28.710Z..2026-11-24T06:32:35.378Z)
+    to hop (playing,paused,seeking): {('true', 'true', 'false'): 177}
+
+--- 183-sach-86n2-hb128: HB128=21 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 97s (2026-11-24T06:49:57.111Z..2026-11-24T06:51:34.523Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 21}
+
+--- 185-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-24T12:05:43.738Z..2026-11-24T12:05:50.558Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 185-sach-86n2-hb128: HB128=21 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 97s (2026-11-24T12:09:44.553Z..2026-11-24T12:11:22.022Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 21}
+
+--- 186-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 8s (2026-11-24T18:29:52.263Z..2026-11-24T18:30:00.735Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 186-sach-86n2-hb128: HB128=39 dòng, WATCHDOG-137=0
+    max run span (moi tag): 85s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 8s (2026-11-24T18:32:28.636Z..2026-11-24T18:32:36.912Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 21, ('false', 'true', 'false'): 18}
+
+--- 187-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-24T21:32:20.526Z..2026-11-24T21:32:27.257Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 187-sach-86n2-hb128: HB128=39 dòng, WATCHDOG-137=0
+    max run span (moi tag): 85s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 7s (2026-11-24T21:37:51.928Z..2026-11-24T21:37:58.992Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 21, ('false', 'true', 'false'): 18}
+
+--- 188-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 7s (2026-11-25T01:33:27.843Z..2026-11-25T01:33:34.892Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 188-ket-86n2-hb128: HB128=172 dòng, WATCHDOG-137=3 (dau 2026-11-25T01:38:25.006Z)
+    max run span (moi tag): 801s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-25T01:36:24.943Z..2026-11-25T01:36:31.486Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 172}
+
+--- 188-sach-86n2-chromium: HB128=39 dòng, WATCHDOG-137=0
+    max run span (moi tag): 85s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 7s (2026-11-25T01:58:10.096Z..2026-11-25T01:58:17.632Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 21, ('false', 'true', 'false'): 18}
+
+--- 189-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 6s (2026-11-25T03:28:35.422Z..2026-11-25T03:28:42.041Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 189-sach-86n2-hb128: HB128=39 dòng, WATCHDOG-137=0
+    max run span (moi tag): 85s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 7s (2026-11-25T03:34:07.715Z..2026-11-25T03:34:14.955Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 21, ('false', 'true', 'false'): 18}
+
+--- 191-sach-85m4: HB128=22 dòng, WATCHDOG-137=0
+    max run span (moi tag): 10s | max run paused+seeking lien tuc: 5s ('waitForPlaySync P3', 10, 2)
+    V4 max-gap im lang: 11s (2026-11-25T09:28:52.237Z..2026-11-25T09:29:04.179Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 16, (None, None, 'true'): 3, ('true', 'true', 'true'): 2, ('true', 'true', 'false'): 1}
+
+--- 191-sach-86n2-hb128: HB128=39 dòng, WATCHDOG-137=0
+    max run span (moi tag): 85s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 8s (2026-11-25T09:35:18.566Z..2026-11-25T09:35:26.725Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 20, (None, None, 'true'): 1, ('false', 'true', 'false'): 18}
+
+--- 192-ket-84l10: HB128=0 dòng, WATCHDOG-137=3 (dau 2026-11-25T16:33:08.975Z)
+    max run span (moi tag): 0s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 793s (2026-11-25T16:33:39.009Z..2026-11-25T16:46:52.988Z) — V4 TRIGGER
+    to hop (playing,paused,seeking): {}
+
+--- 192-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 8s (2026-11-25T16:47:11.276Z..2026-11-25T16:47:19.568Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 192-sach-86n2-hb128: HB128=39 dòng, WATCHDOG-137=0
+    max run span (moi tag): 85s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 7s (2026-11-25T16:53:26.144Z..2026-11-25T16:53:33.381Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 21, ('false', 'true', 'false'): 18}
+
+--- 193-sach-84l10: HB128=6 dòng, WATCHDOG-137=0
+    max run span (moi tag): 0s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 8s (2026-11-25T21:51:42.606Z..2026-11-25T21:51:50.807Z)
+    to hop (playing,paused,seeking): {('true', 'false', 'false'): 6}
+
+--- 193-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 7s (2026-11-25T21:52:43.010Z..2026-11-25T21:52:50.392Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 193-sach-86n2-hb128: HB128=39 dòng, WATCHDOG-137=0
+    max run span (moi tag): 85s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 7s (2026-11-25T21:58:16.157Z..2026-11-25T21:58:23.196Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 21, ('false', 'true', 'false'): 18}
+
+--- 194-sach-84l10: HB128=12 dòng, WATCHDOG-137=0
+    max run span (moi tag): 0s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 12s (2026-11-26T03:53:40.566Z..2026-11-26T03:53:52.985Z)
+    to hop (playing,paused,seeking): {('true', 'false', 'false'): 11, ('true', 'true', 'true'): 1}
+
+--- 194-sach-85m4: HB128=22 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 14s (2026-11-26T03:55:59.081Z..2026-11-26T03:56:13.260Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 16, (None, None, 'true'): 3, ('true', 'true', 'true'): 1, ('true', 'false', 'true'): 2}
+
+--- 194-sach-86n2-hb128: HB128=43 dòng, WATCHDOG-137=0
+    max run span (moi tag): 85s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 14s (2026-11-26T03:59:07.684Z..2026-11-26T03:59:22.406Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 21, ('true', 'false', 'false'): 1, ('true', 'true', 'false'): 1, ('true', 'false', 'true'): 1, ('true', 'true', 'true'): 1, ('false', 'true', 'false'): 18}
+
+--- 195-sach-84l10: HB128=6 dòng, WATCHDOG-137=0
+    max run span (moi tag): 0s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 9s (2026-11-26T09:38:00.749Z..2026-11-26T09:38:09.900Z)
+    to hop (playing,paused,seeking): {('true', 'false', 'false'): 6}
+
+--- 195-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 11s (2026-11-26T09:38:34.571Z..2026-11-26T09:38:45.758Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 195-sach-86n2-hb128: HB128=39 dòng, WATCHDOG-137=0
+    max run span (moi tag): 85s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 7s (2026-11-26T09:41:12.307Z..2026-11-26T09:41:20.110Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 21, ('false', 'true', 'false'): 18}
+
+--- 196-sach-84l10: HB128=6 dòng, WATCHDOG-137=0
+    max run span (moi tag): 0s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 12s (2026-11-26T16:16:34.384Z..2026-11-26T16:16:46.678Z)
+    to hop (playing,paused,seeking): {('true', 'false', 'false'): 6}
+
+--- 196-ket-85m4: HB128=124 dòng, WATCHDOG-137=3 (dau 2026-11-26T16:20:44.172Z)
+    max run span (moi tag): 550s | max run paused+seeking lien tuc: 5s ('waitForPlaySync P4-lần1', 10, 2)
+    V4 max-gap im lang: 9s (2026-11-26T16:18:10.614Z..2026-11-26T16:18:20.080Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 11, ('true', 'true', 'true'): 2, ('true', 'false', 'true'): 111}
+
+--- 197-sach-84l10: HB128=6 dòng, WATCHDOG-137=0
+    max run span (moi tag): 0s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 11s (2026-11-26T21:49:03.732Z..2026-11-26T21:49:15.082Z)
+    to hop (playing,paused,seeking): {('true', 'false', 'false'): 6}
+
+--- 197-ket-85m4: HB128=7 dòng, WATCHDOG-137=3 (dau 2026-11-26T21:52:27.937Z)
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 760s (2026-11-26T21:52:57.956Z..2026-11-26T22:05:38.312Z) — V4 TRIGGER
+    to hop (playing,paused,seeking): {(None, None, 'false'): 4, (None, None, 'true'): 3}
+
+--- 198-ket-84l10: HB128=0 dòng, WATCHDOG-137=3 (dau 2026-11-27T01:31:02.485Z)
+    max run span (moi tag): 0s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 784s (2026-11-27T01:31:32.511Z..2026-11-27T01:44:37.120Z) — V4 TRIGGER
+    to hop (playing,paused,seeking): {}
+
+--- 198-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 8s (2026-11-27T01:44:59.471Z..2026-11-27T01:45:08.196Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 198-sach-86n2-hb128: HB128=39 dòng, WATCHDOG-137=0
+    max run span (moi tag): 85s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 7s (2026-11-27T01:47:25.894Z..2026-11-27T01:47:33.510Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 21, ('false', 'true', 'false'): 18}
+
+--- 200-sach-84l10: HB128=6 dòng, WATCHDOG-137=0
+    max run span (moi tag): 0s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 11s (2026-11-27T12:13:15.305Z..2026-11-27T12:13:26.681Z)
+    to hop (playing,paused,seeking): {('true', 'false', 'false'): 6}
+
+--- 200-sach-85m4: HB128=21 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 13s (2026-11-27T12:14:52.244Z..2026-11-27T12:15:06.073Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 16, (None, None, 'true'): 3, ('true', 'true', 'true'): 1, ('true', 'false', 'false'): 1}
+
+--- 200-sach-86n2-hb128: HB128=22 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 10s (2026-11-27T12:20:16.467Z..2026-11-27T12:20:26.583Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 21, ('true', 'false', 'true'): 1}
+
+--- 201-fail-84l10: HB128=12 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 22s (2026-11-27T15:28:31.184Z..2026-11-27T15:28:53.792Z)
+    to hop (playing,paused,seeking): {('true', 'false', 'false'): 12}
+
+--- 201-sach-85m4: HB128=22 dòng, WATCHDOG-137=0
+    max run span (moi tag): 10s | max run paused+seeking lien tuc: 10s ('waitForPlaySync P3', 15, 3)
+    V4 max-gap im lang: 11s (2026-11-27T15:31:09.269Z..2026-11-27T15:31:20.451Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 18, ('true', 'true', 'true'): 3, ('true', 'true', 'false'): 1}
+
+--- 201-sach-86n2-hb128: HB128=39 dòng, WATCHDOG-137=0
+    max run span (moi tag): 85s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 22s (2026-11-27T15:34:10.281Z..2026-11-27T15:34:32.390Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 20, (None, None, 'true'): 1, ('false', 'true', 'false'): 18}
+
+--- 202-sach-84l10: HB128=7 dòng, WATCHDOG-137=0
+    max run span (moi tag): 0s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 11s (2026-11-27T21:50:23.180Z..2026-11-27T21:50:34.901Z)
+    to hop (playing,paused,seeking): {('true', 'false', 'false'): 7}
+
+--- 202-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 0s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 7s (2026-11-27T21:51:59.200Z..2026-11-27T21:52:07.156Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 202-sach-86n2-hb128: HB128=39 dòng, WATCHDOG-137=0
+    max run span (moi tag): 85s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 8s (2026-11-27T21:54:35.431Z..2026-11-27T21:54:43.803Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 21, ('false', 'true', 'false'): 18}
+
+--- 203-ket-84l10: HB128=177 dòng, WATCHDOG-137=3 (dau 2026-11-28T00:53:12.928Z)
+    max run span (moi tag): 881s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 10s (2026-11-28T00:52:02.056Z..2026-11-28T00:52:12.418Z)
+    to hop (playing,paused,seeking): {(None, None, None): 177}
+
+--- 203-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 9s (2026-11-28T01:07:27.305Z..2026-11-28T01:07:36.859Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 204-ket-86n2-hb128: HB128=173 dòng, WATCHDOG-137=3 (dau 2026-11-28T06:51:20.137Z)
+    max run span (moi tag): 806s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 7s (2026-11-28T06:48:55.222Z..2026-11-28T06:49:02.917Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 11, (None, None, None): 162}
+
+--- 204-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 7s (2026-11-28T06:46:28.686Z..2026-11-28T06:46:36.074Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 205-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 0s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 8s (2026-11-28T10:21:32.855Z..2026-11-28T10:21:41.390Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 206-sach-85m4: HB128=20 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 12s (2026-11-28T13:11:53.277Z..2026-11-28T13:12:06.043Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19, ('true', 'true', 'false'): 1}
+
+--- 207-sach-85m4: HB128=23 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 10s (2026-11-28T16:41:28.480Z..2026-11-28T16:41:38.659Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 16, (None, None, 'true'): 3, ('true', 'false', 'true'): 3, ('true', 'false', 'false'): 1}
+
+--- 208-sach-85m4: HB128=18 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 11s (2026-11-28T19:19:28.889Z..2026-11-28T19:19:40.632Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 18}
+
+--- 209-sach-85m4: HB128=19 dòng, WATCHDOG-137=0
+    max run span (moi tag): 5s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 10s (2026-11-28T22:18:34.850Z..2026-11-28T22:18:45.618Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 19}
+
+--- 213-ket-85m4: HB128=172 dòng, WATCHDOG-137=3 (dau 2026-11-29T09:54:45.502Z)
+    max run span (moi tag): 796s | max run paused+seeking lien tuc: 0s 
+    V4 max-gap im lang: 9s (2026-11-29T09:52:03.691Z..2026-11-29T09:52:13.618Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 171, (None, None, 'true'): 1}
+
+--- 214-ket-85m4: HB128=175 dòng, WATCHDOG-137=3 (dau 2026-11-29T12:49:07.498Z)
+    max run span (moi tag): 821s | max run paused+seeking lien tuc: 10s ('waitForPlaySync P3', 15, 3)
+    V4 max-gap im lang: 10s (2026-11-29T12:46:55.824Z..2026-11-29T12:47:06.749Z)
+    to hop (playing,paused,seeking): {(None, None, 'false'): 7, ('true', 'true', 'true'): 3, ('true', 'false', 'true'): 165}
+
+========================================================================
+KẾT QUẢ REPLAY THEO PHƯƠNG ÁN (trigger elapsed — KHÔNG = không kích hoạt)
+  (c') hien tai:
+    164-ket-85m4=TRIGGER@125s | 171-ket-85m4=KHONG | 163-sach-85m4=KHONG | 165-sach-85m4=KHONG | 166-sach-85m4=KHONG | 167-sach-85m4=KHONG | 168-sach-85m4=KHONG | 169-sach-85m4=KHONG | 170-sach-85m4=KHONG | 172-sach-85m4=KHONG | 173-sach-85m4=KHONG | 174-sach-85m4=KHONG | 175-sach-85m4=KHONG | 176-sach-85m4=KHONG | 177-sach-85m4=KHONG | 178-ket-85m4=TRIGGER@125s | 179-ket-85m4=KHONG | 180-sach-85m4=KHONG | 180-ket-86n2-std=KHONG | 181-sach-85m4=KHONG | 182-sach-85m4=KHONG | 181-sach-86n2-hb128=KHONG | 182-sach-86n2-hb128=KHONG | 183-ket-85m4=KHONG | 183-sach-86n2-hb128=KHONG | 185-sach-85m4=KHONG | 185-sach-86n2-hb128=KHONG | 186-sach-85m4=KHONG | 186-sach-86n2-hb128=KHONG | 187-sach-85m4=KHONG | 187-sach-86n2-hb128=KHONG | 188-sach-85m4=KHONG | 188-ket-86n2-hb128=TRIGGER@125s | 188-sach-86n2-chromium=KHONG | 189-sach-85m4=KHONG | 189-sach-86n2-hb128=KHONG | 191-sach-85m4=KHONG | 191-sach-86n2-hb128=KHONG | 192-ket-84l10=KHONG | 192-sach-85m4=KHONG | 192-sach-86n2-hb128=KHONG | 193-sach-84l10=KHONG | 193-sach-85m4=KHONG | 193-sach-86n2-hb128=KHONG | 194-sach-84l10=KHONG | 194-sach-85m4=KHONG | 194-sach-86n2-hb128=KHONG | 195-sach-84l10=KHONG | 195-sach-85m4=KHONG | 195-sach-86n2-hb128=KHONG | 196-sach-84l10=KHONG | 196-ket-85m4=KHONG | 197-sach-84l10=KHONG | 197-ket-85m4=KHONG | 198-ket-84l10=KHONG | 198-sach-85m4=KHONG | 198-sach-86n2-hb128=KHONG | 200-sach-84l10=KHONG | 200-sach-85m4=KHONG | 200-sach-86n2-hb128=KHONG | 201-fail-84l10=KHONG | 201-sach-85m4=KHONG | 201-sach-86n2-hb128=KHONG | 202-sach-84l10=KHONG | 202-sach-85m4=KHONG | 202-sach-86n2-hb128=KHONG | 203-ket-84l10=TRIGGER@125s | 203-sach-85m4=KHONG | 204-ket-86n2-hb128=TRIGGER@125s | 204-sach-85m4=KHONG | 205-sach-85m4=KHONG | 206-sach-85m4=KHONG | 207-sach-85m4=KHONG | 208-sach-85m4=KHONG | 209-sach-85m4=KHONG | 213-ket-85m4=TRIGGER@130s | 214-ket-85m4=KHONG
+  (f') mien (f) khi paused+seeking>=180s:
+    164-ket-85m4=TRIGGER@125s | 171-ket-85m4=TRIGGER@185s | 163-sach-85m4=KHONG | 165-sach-85m4=KHONG | 166-sach-85m4=KHONG | 167-sach-85m4=KHONG | 168-sach-85m4=KHONG | 169-sach-85m4=KHONG | 170-sach-85m4=KHONG | 172-sach-85m4=KHONG | 173-sach-85m4=KHONG | 174-sach-85m4=KHONG | 175-sach-85m4=KHONG | 176-sach-85m4=KHONG | 177-sach-85m4=KHONG | 178-ket-85m4=TRIGGER@125s | 179-ket-85m4=KHONG | 180-sach-85m4=KHONG | 180-ket-86n2-std=KHONG | 181-sach-85m4=KHONG | 182-sach-85m4=KHONG | 181-sach-86n2-hb128=KHONG | 182-sach-86n2-hb128=KHONG | 183-ket-85m4=KHONG | 183-sach-86n2-hb128=KHONG | 185-sach-85m4=KHONG | 185-sach-86n2-hb128=KHONG | 186-sach-85m4=KHONG | 186-sach-86n2-hb128=KHONG | 187-sach-85m4=KHONG | 187-sach-86n2-hb128=KHONG | 188-sach-85m4=KHONG | 188-ket-86n2-hb128=TRIGGER@125s | 188-sach-86n2-chromium=KHONG | 189-sach-85m4=KHONG | 189-sach-86n2-hb128=KHONG | 191-sach-85m4=KHONG | 191-sach-86n2-hb128=KHONG | 192-ket-84l10=KHONG | 192-sach-85m4=KHONG | 192-sach-86n2-hb128=KHONG | 193-sach-84l10=KHONG | 193-sach-85m4=KHONG | 193-sach-86n2-hb128=KHONG | 194-sach-84l10=KHONG | 194-sach-85m4=KHONG | 194-sach-86n2-hb128=KHONG | 195-sach-84l10=KHONG | 195-sach-85m4=KHONG | 195-sach-86n2-hb128=KHONG | 196-sach-84l10=KHONG | 196-ket-85m4=KHONG | 197-sach-84l10=KHONG | 197-ket-85m4=KHONG | 198-ket-84l10=KHONG | 198-sach-85m4=KHONG | 198-sach-86n2-hb128=KHONG | 200-sach-84l10=KHONG | 200-sach-85m4=KHONG | 200-sach-86n2-hb128=KHONG | 201-fail-84l10=KHONG | 201-sach-85m4=KHONG | 201-sach-86n2-hb128=KHONG | 202-sach-84l10=KHONG | 202-sach-85m4=KHONG | 202-sach-86n2-hb128=KHONG | 203-ket-84l10=TRIGGER@125s | 203-sach-85m4=KHONG | 204-ket-86n2-hb128=TRIGGER@125s | 204-sach-85m4=KHONG | 205-sach-85m4=KHONG | 206-sach-85m4=KHONG | 207-sach-85m4=KHONG | 208-sach-85m4=KHONG | 209-sach-85m4=KHONG | 213-ket-85m4=TRIGGER@130s | 214-ket-85m4=KHONG
+  (f') mien (f) khi paused+seeking>=300s:
+    164-ket-85m4=TRIGGER@125s | 171-ket-85m4=TRIGGER@305s | 163-sach-85m4=KHONG | 165-sach-85m4=KHONG | 166-sach-85m4=KHONG | 167-sach-85m4=KHONG | 168-sach-85m4=KHONG | 169-sach-85m4=KHONG | 170-sach-85m4=KHONG | 172-sach-85m4=KHONG | 173-sach-85m4=KHONG | 174-sach-85m4=KHONG | 175-sach-85m4=KHONG | 176-sach-85m4=KHONG | 177-sach-85m4=KHONG | 178-ket-85m4=TRIGGER@125s | 179-ket-85m4=KHONG | 180-sach-85m4=KHONG | 180-ket-86n2-std=KHONG | 181-sach-85m4=KHONG | 182-sach-85m4=KHONG | 181-sach-86n2-hb128=KHONG | 182-sach-86n2-hb128=KHONG | 183-ket-85m4=KHONG | 183-sach-86n2-hb128=KHONG | 185-sach-85m4=KHONG | 185-sach-86n2-hb128=KHONG | 186-sach-85m4=KHONG | 186-sach-86n2-hb128=KHONG | 187-sach-85m4=KHONG | 187-sach-86n2-hb128=KHONG | 188-sach-85m4=KHONG | 188-ket-86n2-hb128=TRIGGER@125s | 188-sach-86n2-chromium=KHONG | 189-sach-85m4=KHONG | 189-sach-86n2-hb128=KHONG | 191-sach-85m4=KHONG | 191-sach-86n2-hb128=KHONG | 192-ket-84l10=KHONG | 192-sach-85m4=KHONG | 192-sach-86n2-hb128=KHONG | 193-sach-84l10=KHONG | 193-sach-85m4=KHONG | 193-sach-86n2-hb128=KHONG | 194-sach-84l10=KHONG | 194-sach-85m4=KHONG | 194-sach-86n2-hb128=KHONG | 195-sach-84l10=KHONG | 195-sach-85m4=KHONG | 195-sach-86n2-hb128=KHONG | 196-sach-84l10=KHONG | 196-ket-85m4=KHONG | 197-sach-84l10=KHONG | 197-ket-85m4=KHONG | 198-ket-84l10=KHONG | 198-sach-85m4=KHONG | 198-sach-86n2-hb128=KHONG | 200-sach-84l10=KHONG | 200-sach-85m4=KHONG | 200-sach-86n2-hb128=KHONG | 201-fail-84l10=KHONG | 201-sach-85m4=KHONG | 201-sach-86n2-hb128=KHONG | 202-sach-84l10=KHONG | 202-sach-85m4=KHONG | 202-sach-86n2-hb128=KHONG | 203-ket-84l10=TRIGGER@125s | 203-sach-85m4=KHONG | 204-ket-86n2-hb128=TRIGGER@125s | 204-sach-85m4=KHONG | 205-sach-85m4=KHONG | 206-sach-85m4=KHONG | 207-sach-85m4=KHONG | 208-sach-85m4=KHONG | 209-sach-85m4=KHONG | 213-ket-85m4=TRIGGER@130s | 214-ket-85m4=KHONG
+  (f') mien (f) khi paused+seeking>=600s:
+    164-ket-85m4=TRIGGER@125s | 171-ket-85m4=TRIGGER@605s | 163-sach-85m4=KHONG | 165-sach-85m4=KHONG | 166-sach-85m4=KHONG | 167-sach-85m4=KHONG | 168-sach-85m4=KHONG | 169-sach-85m4=KHONG | 170-sach-85m4=KHONG | 172-sach-85m4=KHONG | 173-sach-85m4=KHONG | 174-sach-85m4=KHONG | 175-sach-85m4=KHONG | 176-sach-85m4=KHONG | 177-sach-85m4=KHONG | 178-ket-85m4=TRIGGER@125s | 179-ket-85m4=KHONG | 180-sach-85m4=KHONG | 180-ket-86n2-std=KHONG | 181-sach-85m4=KHONG | 182-sach-85m4=KHONG | 181-sach-86n2-hb128=KHONG | 182-sach-86n2-hb128=KHONG | 183-ket-85m4=KHONG | 183-sach-86n2-hb128=KHONG | 185-sach-85m4=KHONG | 185-sach-86n2-hb128=KHONG | 186-sach-85m4=KHONG | 186-sach-86n2-hb128=KHONG | 187-sach-85m4=KHONG | 187-sach-86n2-hb128=KHONG | 188-sach-85m4=KHONG | 188-ket-86n2-hb128=TRIGGER@125s | 188-sach-86n2-chromium=KHONG | 189-sach-85m4=KHONG | 189-sach-86n2-hb128=KHONG | 191-sach-85m4=KHONG | 191-sach-86n2-hb128=KHONG | 192-ket-84l10=KHONG | 192-sach-85m4=KHONG | 192-sach-86n2-hb128=KHONG | 193-sach-84l10=KHONG | 193-sach-85m4=KHONG | 193-sach-86n2-hb128=KHONG | 194-sach-84l10=KHONG | 194-sach-85m4=KHONG | 194-sach-86n2-hb128=KHONG | 195-sach-84l10=KHONG | 195-sach-85m4=KHONG | 195-sach-86n2-hb128=KHONG | 196-sach-84l10=KHONG | 196-ket-85m4=KHONG | 197-sach-84l10=KHONG | 197-ket-85m4=KHONG | 198-ket-84l10=KHONG | 198-sach-85m4=KHONG | 198-sach-86n2-hb128=KHONG | 200-sach-84l10=KHONG | 200-sach-85m4=KHONG | 200-sach-86n2-hb128=KHONG | 201-fail-84l10=KHONG | 201-sach-85m4=KHONG | 201-sach-86n2-hb128=KHONG | 202-sach-84l10=KHONG | 202-sach-85m4=KHONG | 202-sach-86n2-hb128=KHONG | 203-ket-84l10=TRIGGER@125s | 203-sach-85m4=KHONG | 204-ket-86n2-hb128=TRIGGER@125s | 204-sach-85m4=KHONG | 205-sach-85m4=KHONG | 206-sach-85m4=KHONG | 207-sach-85m4=KHONG | 208-sach-85m4=KHONG | 209-sach-85m4=KHONG | 213-ket-85m4=TRIGGER@130s | 214-ket-85m4=KHONG
+  (f'') mien (f) khi watchdog da kich hoat:
+    164-ket-85m4=TRIGGER@125s | 171-ket-85m4=TRIGGER@125s | 163-sach-85m4=KHONG | 165-sach-85m4=KHONG | 166-sach-85m4=KHONG | 167-sach-85m4=KHONG | 168-sach-85m4=KHONG | 169-sach-85m4=KHONG | 170-sach-85m4=KHONG | 172-sach-85m4=KHONG | 173-sach-85m4=KHONG | 174-sach-85m4=KHONG | 175-sach-85m4=KHONG | 176-sach-85m4=KHONG | 177-sach-85m4=KHONG | 178-ket-85m4=TRIGGER@125s | 179-ket-85m4=KHONG | 180-sach-85m4=KHONG | 180-ket-86n2-std=KHONG | 181-sach-85m4=KHONG | 182-sach-85m4=KHONG | 181-sach-86n2-hb128=KHONG | 182-sach-86n2-hb128=KHONG | 183-ket-85m4=TRIGGER@125s | 183-sach-86n2-hb128=KHONG | 185-sach-85m4=KHONG | 185-sach-86n2-hb128=KHONG | 186-sach-85m4=KHONG | 186-sach-86n2-hb128=KHONG | 187-sach-85m4=KHONG | 187-sach-86n2-hb128=KHONG | 188-sach-85m4=KHONG | 188-ket-86n2-hb128=TRIGGER@125s | 188-sach-86n2-chromium=KHONG | 189-sach-85m4=KHONG | 189-sach-86n2-hb128=KHONG | 191-sach-85m4=KHONG | 191-sach-86n2-hb128=KHONG | 192-ket-84l10=KHONG | 192-sach-85m4=KHONG | 192-sach-86n2-hb128=KHONG | 193-sach-84l10=KHONG | 193-sach-85m4=KHONG | 193-sach-86n2-hb128=KHONG | 194-sach-84l10=KHONG | 194-sach-85m4=KHONG | 194-sach-86n2-hb128=KHONG | 195-sach-84l10=KHONG | 195-sach-85m4=KHONG | 195-sach-86n2-hb128=KHONG | 196-sach-84l10=KHONG | 196-ket-85m4=TRIGGER@135s | 197-sach-84l10=KHONG | 197-ket-85m4=KHONG | 198-ket-84l10=KHONG | 198-sach-85m4=KHONG | 198-sach-86n2-hb128=KHONG | 200-sach-84l10=KHONG | 200-sach-85m4=KHONG | 200-sach-86n2-hb128=KHONG | 201-fail-84l10=KHONG | 201-sach-85m4=KHONG | 201-sach-86n2-hb128=KHONG | 202-sach-84l10=KHONG | 202-sach-85m4=KHONG | 202-sach-86n2-hb128=KHONG | 203-ket-84l10=TRIGGER@125s | 203-sach-85m4=KHONG | 204-ket-86n2-hb128=TRIGGER@125s | 204-sach-85m4=KHONG | 205-sach-85m4=KHONG | 206-sach-85m4=KHONG | 207-sach-85m4=KHONG | 208-sach-85m4=KHONG | 209-sach-85m4=KHONG | 213-ket-85m4=TRIGGER@130s | 214-ket-85m4=TRIGGER@140s
+  (f''') kenh rieng seeking>=300s:
+    164-ket-85m4=TRIGGER@125s | 171-ket-85m4=TRIGGER@305s | 163-sach-85m4=KHONG | 165-sach-85m4=KHONG | 166-sach-85m4=KHONG | 167-sach-85m4=KHONG | 168-sach-85m4=KHONG | 169-sach-85m4=KHONG | 170-sach-85m4=KHONG | 172-sach-85m4=KHONG | 173-sach-85m4=KHONG | 174-sach-85m4=KHONG | 175-sach-85m4=KHONG | 176-sach-85m4=KHONG | 177-sach-85m4=KHONG | 178-ket-85m4=TRIGGER@125s | 179-ket-85m4=KHONG | 180-sach-85m4=KHONG | 180-ket-86n2-std=KHONG | 181-sach-85m4=KHONG | 182-sach-85m4=KHONG | 181-sach-86n2-hb128=KHONG | 182-sach-86n2-hb128=KHONG | 183-ket-85m4=KHONG | 183-sach-86n2-hb128=KHONG | 185-sach-85m4=KHONG | 185-sach-86n2-hb128=KHONG | 186-sach-85m4=KHONG | 186-sach-86n2-hb128=KHONG | 187-sach-85m4=KHONG | 187-sach-86n2-hb128=KHONG | 188-sach-85m4=KHONG | 188-ket-86n2-hb128=TRIGGER@125s | 188-sach-86n2-chromium=KHONG | 189-sach-85m4=KHONG | 189-sach-86n2-hb128=KHONG | 191-sach-85m4=KHONG | 191-sach-86n2-hb128=KHONG | 192-ket-84l10=KHONG | 192-sach-85m4=KHONG | 192-sach-86n2-hb128=KHONG | 193-sach-84l10=KHONG | 193-sach-85m4=KHONG | 193-sach-86n2-hb128=KHONG | 194-sach-84l10=KHONG | 194-sach-85m4=KHONG | 194-sach-86n2-hb128=KHONG | 195-sach-84l10=KHONG | 195-sach-85m4=KHONG | 195-sach-86n2-hb128=KHONG | 196-sach-84l10=KHONG | 196-ket-85m4=KHONG | 197-sach-84l10=KHONG | 197-ket-85m4=KHONG | 198-ket-84l10=KHONG | 198-sach-85m4=KHONG | 198-sach-86n2-hb128=KHONG | 200-sach-84l10=KHONG | 200-sach-85m4=KHONG | 200-sach-86n2-hb128=KHONG | 201-fail-84l10=KHONG | 201-sach-85m4=KHONG | 201-sach-86n2-hb128=KHONG | 202-sach-84l10=KHONG | 202-sach-85m4=KHONG | 202-sach-86n2-hb128=KHONG | 203-ket-84l10=TRIGGER@125s | 203-sach-85m4=KHONG | 204-ket-86n2-hb128=TRIGGER@125s | 204-sach-85m4=KHONG | 205-sach-85m4=KHONG | 206-sach-85m4=KHONG | 207-sach-85m4=KHONG | 208-sach-85m4=KHONG | 209-sach-85m4=KHONG | 213-ket-85m4=TRIGGER@130s | 214-ket-85m4=KHONG
+
+========================================================================
+ĐÁNH GIÁ TIÊU CHÍ (bắt cả 2 kẹt + 0 FP trên 7 log sạch thật):
+  (c') hien tai: KHÔNG ĐẠT — kẹt-164@125s; LỠ kẹt-171; FP: 0
+  (f') mien (f) khi paused+seeking>=180s: ĐẠT — kẹt-164@125s; kẹt-171@185s; FP: 0
+  (f') mien (f) khi paused+seeking>=300s: ĐẠT — kẹt-164@125s; kẹt-171@305s; FP: 0
+  (f') mien (f) khi paused+seeking>=600s: ĐẠT — kẹt-164@125s; kẹt-171@605s; FP: 0
+  (f'') mien (f) khi watchdog da kich hoat: ĐẠT — kẹt-164@125s; kẹt-171@125s; FP: 0
+  (f''') kenh rieng seeking>=300s: ĐẠT — kẹt-164@125s; kẹt-171@305s; FP: 0
+
+========================================================================
+ĐÁNH GIÁ V4 (f'''') QUY TẮC IM LẶNG — ĐỢT 195, GIỮ LIVE (ngưỡng max-gap >= 120 s):
+  V4: 164-ket-85m4=KHONG gap=8s | 171-ket-85m4=KHONG gap=10s | 163-sach-85m4=KHONG gap=8s | 165-sach-85m4=KHONG gap=6s | 166-sach-85m4=KHONG gap=9s | 167-sach-85m4=KHONG gap=9s | 168-sach-85m4=KHONG gap=7s | 169-sach-85m4=KHONG gap=6s | 170-sach-85m4=KHONG gap=6s | 172-sach-85m4=KHONG gap=6s | 173-sach-85m4=KHONG gap=6s | 174-sach-85m4=KHONG gap=6s | 175-sach-85m4=KHONG gap=6s | 176-sach-85m4=KHONG gap=6s | 177-sach-85m4=KHONG gap=9s | 178-ket-85m4=KHONG gap=9s | 179-ket-85m4=TRIGGER gap=723s | 180-sach-85m4=KHONG gap=6s | 180-ket-86n2-std=TRIGGER gap=718s | 181-sach-85m4=KHONG gap=6s | 182-sach-85m4=KHONG gap=6s | 181-sach-86n2-hb128=KHONG gap=97s | 182-sach-86n2-hb128=KHONG gap=97s | 183-ket-85m4=KHONG gap=6s | 183-sach-86n2-hb128=KHONG gap=97s | 185-sach-85m4=KHONG gap=6s | 185-sach-86n2-hb128=KHONG gap=97s | 186-sach-85m4=KHONG gap=8s | 186-sach-86n2-hb128=KHONG gap=8s | 187-sach-85m4=KHONG gap=6s | 187-sach-86n2-hb128=KHONG gap=7s | 188-sach-85m4=KHONG gap=7s | 188-ket-86n2-hb128=KHONG gap=6s | 188-sach-86n2-chromium=KHONG gap=7s | 189-sach-85m4=KHONG gap=6s | 189-sach-86n2-hb128=KHONG gap=7s | 191-sach-85m4=KHONG gap=11s | 191-sach-86n2-hb128=KHONG gap=8s | 192-ket-84l10=TRIGGER gap=793s | 192-sach-85m4=KHONG gap=8s | 192-sach-86n2-hb128=KHONG gap=7s | 193-sach-84l10=KHONG gap=8s | 193-sach-85m4=KHONG gap=7s | 193-sach-86n2-hb128=KHONG gap=7s | 194-sach-84l10=KHONG gap=12s | 194-sach-85m4=KHONG gap=14s | 194-sach-86n2-hb128=KHONG gap=14s | 195-sach-84l10=KHONG gap=9s | 195-sach-85m4=KHONG gap=11s | 195-sach-86n2-hb128=KHONG gap=7s | 196-sach-84l10=KHONG gap=12s | 196-ket-85m4=KHONG gap=9s | 197-sach-84l10=KHONG gap=11s | 197-ket-85m4=TRIGGER gap=760s | 198-ket-84l10=TRIGGER gap=784s | 198-sach-85m4=KHONG gap=8s | 198-sach-86n2-hb128=KHONG gap=7s | 200-sach-84l10=KHONG gap=11s | 200-sach-85m4=KHONG gap=13s | 200-sach-86n2-hb128=KHONG gap=10s | 201-fail-84l10=KHONG gap=22s | 201-sach-85m4=KHONG gap=11s | 201-sach-86n2-hb128=KHONG gap=22s | 202-sach-84l10=KHONG gap=11s | 202-sach-85m4=KHONG gap=7s | 202-sach-86n2-hb128=KHONG gap=8s | 203-ket-84l10=KHONG gap=10s | 203-sach-85m4=KHONG gap=9s | 204-ket-86n2-hb128=KHONG gap=7s | 204-sach-85m4=KHONG gap=7s | 205-sach-85m4=KHONG gap=8s | 206-sach-85m4=KHONG gap=12s | 207-sach-85m4=KHONG gap=10s | 208-sach-85m4=KHONG gap=11s | 209-sach-85m4=KHONG gap=10s | 213-ket-85m4=KHONG gap=9s | 214-ket-85m4=KHONG gap=10s
+  V2 bắt kẹt có HB128: 10/10 (164-ket-85m4, 171-ket-85m4, 178-ket-85m4, 183-ket-85m4, 188-ket-86n2-hb128, 196-ket-85m4, 203-ket-84l10, 204-ket-86n2-hb128, 213-ket-85m4, 214-ket-85m4)
+  V4 bắt kẹt mù: 5/5 (179-ket-85m4 gap=723s, 180-ket-86n2-std gap=718s, 192-ket-84l10 gap=793s, 197-ket-85m4 gap=760s, 198-ket-84l10 gap=784s)
+  V4 FP trên log sạch: 0 (0)
+  KẾT HỢP V2+V4: 15/15 kẹt, FP 0 trên log sạch — ĐẠT
+  GHI CHÚ: gap sạch lớn nhất 97 s là cửa P5→P6 (chờ 90 s cố định + ~7 s chuyển pha, chỉ ở log 86n2 trước đợt 186 — từ 186 P6-wait đã log HB128 mỗi 5 s nên gap <= 7 s); biên V4 = 23 s. Kẹt 179 CÓ 11 dòng HB128 (P1–P3) — '0 dòng HB128' là 0 dòng TRONG LÚC KẸT P4.

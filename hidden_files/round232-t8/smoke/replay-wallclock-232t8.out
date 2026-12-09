@@ -1,0 +1,110 @@
+REPLAY V5 (f''''') WALL-CLOCK — T8 dot 203 (offline, chi doc log)
+========================================================================
+Ngưỡng V5 = 120 s (cùng V2/V4). Poll live 10 s -> detect thuc te
+gap_start+120..+130 s.
+Tail FP check (2 nguon): (1) summary-end - last_ts (nguon song,
+uy tin nhat — driver ghi end ngay sau khi node thoat); (2) mtime
+- last_ts (chi dung khi khong co summary; file copy co mtime gia
+— vd log 182 la ban copy y het 181, mtime chech ~2h12m).
+
+  164-ket-85m4: ts=189 maxgap=8s tail=0.9s [summary-end exit=124] khong fire
+  171-ket-85m4: ts=187 maxgap=10s tail=5.7s [summary-end exit=124] khong fire
+  163-sach-85m4: ts=36 maxgap=8s tail=2.2s [summary-end exit=0] khong fire
+  165-sach-85m4: ts=35 maxgap=6s tail=1.0s [summary-end exit=0] khong fire
+  166-sach-85m4: ts=36 maxgap=9s tail=7.6s [summary-end exit=0] khong fire
+  167-sach-85m4: ts=35 maxgap=9s tail=7.4s [summary-end exit=0] khong fire
+  168-sach-85m4: ts=35 maxgap=7s tail=0.2s [summary-end exit=0] khong fire
+  169-sach-85m4: ts=35 maxgap=6s tail=1.7s [summary-end exit=0] khong fire
+  170-sach-85m4: ts=35 maxgap=6s tail=2.2s [summary-end exit=0] khong fire
+  172-sach-85m4: ts=35 maxgap=6s tail=1.8s [summary-end exit=0] khong fire
+  173-sach-85m4: ts=35 maxgap=6s tail=0.6s [summary-end exit=0] khong fire
+  174-sach-85m4: ts=35 maxgap=6s tail=9.1s [summary-end exit=0] khong fire
+  175-sach-85m4: ts=35 maxgap=6s tail=2.5s [summary-end exit=0] khong fire
+  176-sach-85m4: ts=35 maxgap=6s tail=1.4s [summary-end exit=0] khong fire
+  177-sach-85m4: ts=35 maxgap=9s tail=4.3s [summary-end exit=0] khong fire
+  178-ket-85m4: ts=185 maxgap=9s tail=2.3s [summary-end exit=124] khong fire
+  179-ket-85m4: ts=30 maxgap=723s tail=2.2s [summary-end exit=124] V5 FIRE gap=723s detect_at~2026-11-23T18:37:30Z (som hon V4-live 603s)
+  180-sach-85m4: ts=35 maxgap=6s tail=0.8s [summary-end exit=0] khong fire
+  180-ket-86n2-std: ts=13 maxgap=718s tail=-0.0s [mtime (khong summary)] V5 FIRE gap=718s detect_at~2026-11-23T22:34:05Z (som hon V4-live 598s)
+  181-sach-85m4: ts=35 maxgap=6s tail=0.1s [summary-end exit=0] khong fire
+  182-sach-85m4: ts=35 maxgap=6s tail=0.1s [summary-end exit=0] khong fire
+  181-sach-86n2-hb128: ts=38 maxgap=97s tail=9.8s [summary-end exit=0] khong fire
+  182-sach-86n2-hb128: ts=38 maxgap=97s tail=9.8s [summary-end exit=0] khong fire
+  183-ket-85m4: ts=184 maxgap=6s tail=4.9s [summary-end exit=124] khong fire
+  183-sach-86n2-hb128: ts=38 maxgap=97s tail=7.4s [summary-end exit=0] khong fire
+  185-sach-85m4: ts=35 maxgap=6s tail=2.1s [summary-end exit=0] khong fire
+  185-sach-86n2-hb128: ts=38 maxgap=97s tail=0.4s [summary-end exit=0] khong fire
+  186-sach-85m4: ts=35 maxgap=8s tail=6.8s [summary-end exit=0] khong fire
+  186-sach-86n2-hb128: ts=56 maxgap=8s tail=4.7s [summary-end exit=0] khong fire
+  187-sach-85m4: ts=35 maxgap=6s tail=2.9s [summary-end exit=0] khong fire
+  187-sach-86n2-hb128: ts=56 maxgap=7s tail=0.1s [summary-end exit=0] khong fire
+  188-sach-85m4: ts=35 maxgap=7s tail=0.4s [summary-end exit=0] khong fire
+  188-ket-86n2-hb128: ts=191 maxgap=6s tail=2.7s [summary-end exit=124] khong fire
+  188-sach-86n2-chromium: ts=56 maxgap=7s tail=0.0s [summary-end exit=0] khong fire
+  189-sach-85m4: ts=35 maxgap=6s tail=1.7s [summary-end exit=0] khong fire
+  189-sach-86n2-hb128: ts=56 maxgap=7s tail=8.0s [summary-end exit=0] khong fire
+  191-sach-85m4: ts=38 maxgap=11s tail=0.0s [summary-end exit=0] khong fire
+  191-sach-86n2-hb128: ts=56 maxgap=8s tail=5.4s [summary-end exit=0] khong fire
+  192-ket-84l10: ts=9 maxgap=793s tail=0.0s [summary-end exit=124] V5 FIRE gap=793s detect_at~2026-11-25T16:35:39Z (som hon V4-live 673s)
+  192-sach-85m4: ts=35 maxgap=8s tail=8.6s [summary-end exit=0] khong fire
+  192-sach-86n2-hb128: ts=56 maxgap=7s tail=6.8s [summary-end exit=0] khong fire
+  193-sach-84l10: ts=19 maxgap=8s tail=2.4s [summary-end exit=0] khong fire
+  193-sach-85m4: ts=35 maxgap=7s tail=0.2s [summary-end exit=0] khong fire
+  193-sach-86n2-hb128: ts=56 maxgap=7s tail=0.0s [summary-end exit=0] khong fire
+  194-sach-84l10: ts=25 maxgap=12s tail=4.4s [summary-end exit=0] khong fire
+  194-sach-85m4: ts=38 maxgap=14s tail=3.5s [summary-end exit=0] khong fire
+  194-sach-86n2-hb128: ts=60 maxgap=14s tail=3.8s [summary-end exit=0] khong fire
+  195-sach-84l10: ts=19 maxgap=9s tail=7.3s [summary-end exit=0] khong fire
+  195-sach-85m4: ts=35 maxgap=11s tail=6.3s [summary-end exit=0] khong fire
+  195-sach-86n2-hb128: ts=56 maxgap=7s tail=4.9s [summary-end exit=0] khong fire
+  196-sach-84l10: ts=19 maxgap=12s tail=-0.0s [mtime (khong summary)] khong fire
+  196-ket-85m4: ts=135 maxgap=9s tail=0.0s [mtime (khong summary)] khong fire
+  197-sach-84l10: ts=19 maxgap=11s tail=7.3s [summary-end exit=0] khong fire
+  197-ket-85m4: ts=17 maxgap=760s tail=2.7s [summary-end exit=124] V5 FIRE gap=760s detect_at~2026-11-26T21:54:57Z (som hon V4-live 640s)
+  198-ket-84l10: ts=13 maxgap=784s tail=5.9s [summary-end exit=124] V5 FIRE gap=784s detect_at~2026-11-27T01:33:32Z (som hon V4-live 664s)
+  198-sach-85m4: ts=35 maxgap=8s tail=0.0s [summary-end exit=0] khong fire
+  198-sach-86n2-hb128: ts=56 maxgap=7s tail=8.6s [summary-end exit=0] khong fire
+  200-sach-84l10: ts=19 maxgap=11s tail=8.8s [summary-end exit=0] khong fire
+  200-sach-85m4: ts=37 maxgap=13s tail=3.0s [summary-end exit=0] khong fire
+  200-sach-86n2-hb128: ts=39 maxgap=10s tail=9.7s [summary-end exit=0] khong fire
+  201-fail-84l10: ts=25 maxgap=22s tail=8.2s [summary-end exit=1] khong fire
+  201-sach-85m4: ts=38 maxgap=11s tail=0.6s [summary-end exit=0] khong fire
+  201-sach-86n2-hb128: ts=56 maxgap=22s tail=9.6s [summary-end exit=0] khong fire
+  202-sach-84l10: ts=20 maxgap=11s tail=6.1s [summary-end exit=0] khong fire
+  202-sach-85m4: ts=35 maxgap=7s tail=7.0s [summary-end exit=0] khong fire
+  202-sach-86n2-hb128: ts=56 maxgap=8s tail=3.2s [summary-end exit=0] khong fire
+  203-ket-84l10: ts=184 maxgap=10s tail=-0.0s [mtime (khong summary)] khong fire
+  203-sach-85m4: ts=35 maxgap=9s tail=0.0s [mtime (khong summary)] khong fire
+  204-ket-86n2-hb128: ts=190 maxgap=7s tail=7.0s [summary-end exit=124] khong fire
+  204-sach-85m4: ts=35 maxgap=7s tail=1.8s [summary-end exit=0] khong fire
+  205-sach-85m4: ts=35 maxgap=8s tail=6.2s [summary-end exit=0] khong fire
+  206-sach-85m4: ts=36 maxgap=12s tail=3.5s [summary-end exit=0] khong fire
+  207-sach-85m4: ts=39 maxgap=10s tail=8.4s [summary-end exit=0] khong fire
+  208-sach-85m4: ts=34 maxgap=11s tail=2.5s [summary-end exit=0] khong fire
+  209-sach-85m4: ts=35 maxgap=10s tail=3.8s [summary-end exit=0] khong fire
+  213-ket-85m4: ts=191 maxgap=9s tail=5.9s [summary-end exit=124] khong fire
+  214-ket-85m4: ts=186 maxgap=10s tail=9.2s [summary-end exit=124] khong fire
+
+========================================================================
+DANH GIA V5:
+  Ket mu (179/180/192/197/198): V5 bat 5/5 (179-ket-85m4, 180-ket-86n2-std, 192-ket-84l10, 197-ket-85m4, 198-ket-84l10)
+    179-ket-85m4: gap 723s 2026-11-23T18:35:30.534Z..2026-11-23T18:47:33.822Z detect_at~2026-11-23T18:37:30Z (V4-live chi thay luc gap khep 2026-11-23T18:47:33.822Z — V5 som hon 603s)
+    180-ket-86n2-std: gap 718s 2026-11-23T22:32:05.910Z..2026-11-23T22:44:04.166Z detect_at~2026-11-23T22:34:05Z (V4-live chi thay luc gap khep 2026-11-23T22:44:04.166Z — V5 som hon 598s)
+    192-ket-84l10: gap 793s 2026-11-25T16:33:39.009Z..2026-11-25T16:46:52.988Z detect_at~2026-11-25T16:35:39Z (V4-live chi thay luc gap khep 2026-11-25T16:46:52.988Z — V5 som hon 673s)
+    197-ket-85m4: gap 760s 2026-11-26T21:52:57.956Z..2026-11-26T22:05:38.312Z detect_at~2026-11-26T21:54:57Z (V4-live chi thay luc gap khep 2026-11-26T22:05:38.312Z — V5 som hon 640s)
+    198-ket-84l10: gap 784s 2026-11-27T01:31:32.511Z..2026-11-27T01:44:37.120Z detect_at~2026-11-27T01:33:32Z (V4-live chi thay luc gap khep 2026-11-27T01:44:37.120Z — V5 som hon 664s)
+  Ket lop V2 (HB128 chay): V5 khong fire 10/10 (164-ket-85m4, 171-ket-85m4, 178-ket-85m4, 183-ket-85m4, 188-ket-86n2-hb128, 196-ket-85m4, 203-ket-84l10, 204-ket-86n2-hb128, 213-ket-85m4, 214-ket-85m4) — dung thiet ke
+  Log sach duy nhat (md5): 59 (tong entry sach: 61)
+  V5 FP tren log sach (entry): 0 (0)
+  V5 FP tren log sach DUY NHAT (md5, tail tot nhat): 0 (0)
+  Max gap trong-log sach: 97s ('185-sach-86n2-hb128', 97.469, '2026-11-24T12:09:44.553Z', '2026-11-24T12:11:22.022Z') (bien den nguong 120 s: 22s)
+  Max tail sach DUY NHAT: 9.8s (181-sach-86n2-hb128 [summary-end exit=0]; bien den nguong 120 s: 110.2s)
+  Cap md5 trung sach: 2 (181-sach-85m4/182-sach-85m4; 181-sach-86n2-hb128/182-sach-86n2-hb128)
+  V5: DAT — DU DIEU KIEN BAT LIVE
+
+========================================================================
+HOI QUY V2/V4 (check-fresh-232t8.py vs 197t8.py, --now/--until=last_ts):
+  Da doi chieu 77 log: KHOP HET
+
+========================================================================
+KET LUAN: V5 DAT — bat live o driver dot 198 (V2/V4 khong doi).

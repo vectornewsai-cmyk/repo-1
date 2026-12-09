@@ -1,0 +1,35 @@
+[2026-12-04T04:22:19.966Z] vite dev sẵn sàng: http://127.0.0.1:5490/ (clip30: http://127.0.0.1:8990/h_h264_320x180_30s.mp4)
+[2026-12-04T04:22:26.759Z] [chromium] setup (clip 30 s): {"mediaName":"h_h264_320x180_30s.mp4","mediaKind":"video","clips":[{"trackId":"v1","clipId":"c-m4","src":"h_h264_320x180_30s.mp4","start":0,"duration":30}]}
+[2026-12-04T04:22:28.280Z] [chromium] P1: element đồng bộ sau 0.5 s (playhead=1.033, ct=1.267)
+[2026-12-04T04:22:30.058Z] [chromium] P1: ép ended → restart 0→2 (fired=true), gỡ ghi đè: endedNow=false; sau settle 1,5 s: restart=2, events=2
+[2026-12-04T04:22:35.059Z] [HB128] sampleFor P1-phaseA elapsed=5s n=24/100 lastCt=7.467 lastPlayhead=7.467 seeking=false
+[2026-12-04T04:22:40.059Z] [HB128] sampleFor P1-phaseA elapsed=10s n=49/100 lastCt=12.633 lastPlayhead=12.667 seeking=false
+[2026-12-04T04:22:45.059Z] [HB128] sampleFor P1-phaseA elapsed=15s n=73/100 lastCt=17.59 lastPlayhead=17.6 seeking=false
+[2026-12-04T04:22:50.059Z] [HB128] sampleFor P1-phaseA elapsed=20s n=97/100 lastCt=22.609 lastPlayhead=22.633 seeking=false
+[2026-12-04T04:22:50.215Z] [chromium] P1 PASS (không restart dư) — extraEvents=[]
+[2026-12-04T04:22:56.108Z] [HB128] sampleFor P2-phaseB elapsed=5s n=24/75 lastCt=5.351 lastPlayhead=5.333 seeking=false
+[2026-12-04T04:23:01.109Z] [HB128] sampleFor P2-phaseB elapsed=10s n=49/75 lastCt=10.518 lastPlayhead=10.5 seeking=false
+[2026-12-04T04:23:06.109Z] [HB128] sampleFor P2-phaseB elapsed=15s n=73/75 lastCt=15.456 lastPlayhead=15.4 seeking=false
+[2026-12-04T04:23:06.234Z] [chromium] P2 PASS (không restart dư) — reset lúc 2026-12-04T04:22:50.600Z (xong 508 ms), extraEvents=[]
+[2026-12-04T04:23:08.021Z] [chromium] P3: element đồng bộ sau 1.0 s (playhead=1.4, ct=1.476)
+[2026-12-04T04:23:13.024Z] [HB128] sampleFor P3-control elapsed=5s n=25/100 lastCt=6.425 lastPlayhead=6.333 seeking=false
+[2026-12-04T04:23:18.024Z] [HB128] sampleFor P3-control elapsed=10s n=49/100 lastCt=11.373 lastPlayhead=11.333 seeking=false
+[2026-12-04T04:23:23.027Z] [HB128] sampleFor P3-control elapsed=15s n=73/100 lastCt=16.324 lastPlayhead=16.267 seeking=false
+[2026-12-04T04:23:28.025Z] [HB128] sampleFor P3-control elapsed=20s n=97/100 lastCt=21.29 lastPlayhead=21.233 seeking=false
+[2026-12-04T04:23:28.039Z] [chromium] P3 PASS (0 restart — phát thường ổn định) — extraEvents=[]
+[2026-12-04T04:23:29.403Z] [chromium] P4-lần1: element đồng bộ sau 0.5 s (playhead=0.9, ct=1.021)
+[2026-12-04T04:23:30.880Z] [chromium] P4-lần1 PASS — delta=+2, hạ-cánh-về-target=true, ct=2.283, playing=true, errors=0
+[2026-12-04T04:23:32.412Z] [chromium] P4-lần2: element đồng bộ sau 1.0 s (playhead=1.533, ct=1.506)
+[2026-12-04T04:23:33.768Z] [chromium] P4-lần2 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.667, playing=true, errors=0
+[2026-12-04T04:23:35.291Z] [chromium] P4-lần3: element đồng bộ sau 1.0 s (playhead=1.4, ct=1.469)
+[2026-12-04T04:23:36.618Z] [chromium] P4-lần3 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.578, playing=true, errors=0
+[2026-12-04T04:23:42.131Z] [HB128] sampleFor P5-phaseB-long elapsed=5s n=24/200 lastCt=5.315 lastPlayhead=5.3 seeking=false
+[2026-12-04T04:23:47.131Z] [HB128] sampleFor P5-phaseB-long elapsed=10s n=48/200 lastCt=10.304 lastPlayhead=10.267 seeking=false
+[2026-12-04T04:23:52.131Z] [HB128] sampleFor P5-phaseB-long elapsed=15s n=72/200 lastCt=15.331 lastPlayhead=15.3 seeking=false
+[2026-12-04T04:23:57.131Z] [HB128] sampleFor P5-phaseB-long elapsed=20s n=96/200 lastCt=20.329 lastPlayhead=20.3 seeking=false
+[2026-12-04T04:24:02.152Z] [HB128] sampleFor P5-phaseB-long elapsed=25s n=120/200 lastCt=25.35 lastPlayhead=25.3 seeking=false
+[2026-12-04T04:24:07.152Z] [HB128] sampleFor P5-phaseB-long elapsed=30s n=144/200 lastCt=30 lastPlayhead=30 seeking=false
+[2026-12-04T04:24:12.152Z] [HB128] sampleFor P5-phaseB-long elapsed=35s n=168/200 lastCt=30 lastPlayhead=30 seeking=false
+[2026-12-04T04:24:17.152Z] [HB128] sampleFor P5-phaseB-long elapsed=40s n=192/200 lastCt=30 lastPlayhead=30 seeking=false
+[2026-12-04T04:24:17.213Z] [chromium] P5 PASS (không restart dư trong 40 s sau reset) — seek kẹt dài nhất 0 mẫu (~0.0 s), extraEvents=[]
+[2026-12-04T04:24:18.032Z] KẾT QUẢ: KHÔNG FAIL — xem /home/hatch/workspace/repo-1/hidden_files/round230-t8/m4-scratch-chromium/m4-webkit-w7-report.json

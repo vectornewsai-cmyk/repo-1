@@ -1,0 +1,286 @@
+CHECK-FRESH-OK: /home/hatch/workspace/repo-1/hidden_files/round230-t8/check-fresh-230t8.py ton tai + chay duoc (smoke: OK maxspan=0s wd=0 maxgap=0s)
+BOOT-CHECK-OK: boot 82de4239-39c8-4f07-a689-31c28de49855 btime 1796349273 khop ky vong (F-226-T8-10)
+=== start 04:01:24Z boot 82de4239-39c8-4f07-a689-31c28de49855 btime 01:54:33Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        7610         123         111         609         323
+Swap:           1023         399         624
+Balloon:         6323960 kB
+drwxr-xr-x 1 root root 8902 Dec  4 02:08 /usr/lib/x86_64-linux-gnu/gstreamer-1.0
+RAM sampler pgid=212738 (co cot balloon_kb — buoc 2)
+Xvfb :199 pid=212741
+baseline dmesg/journalctl -k da luu (dmesg co the EPERM trong cell nay — xem file)
+=== PHA WEBKIT ===
+=== webkit 84l10 lock-acquire 04:01:27Z ===
+GATE-CHECK webkit 84l10 04:01:28Z — T4 khong giu lock, load5=0.62 — acquire
+vite-lock-v2: đã lấy ticket 1-1796356888019727129-212788-t8-round230 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round230 port=5390 owner_pid=212716, chờ 0s, ticket 1-1796356888019727129-212788-t8-round230)
+--- webkit 84l10 acquire exit=0 04:01:28Z ---
+=== webkit 84l10 start 04:01:28Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        7563         142          97         629         370
+Swap:           1023         445         578
+--- webkit 84l10 exit=0 end 04:02:48Z live_diags=0 ---
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6680         498          95        1148        1253
+Swap:           1023         476         547
+[2026-12-04T04:01:43.098Z] [webkit] setup W1 (clip 30 s): {"mediaName":"h_h264_320x180_30s.mp4","mediaKind":"video","clips":[{"trackId":"v1","clipId":"c-l10","src":"h_h264_320x180_30s.mp4","start":0,"duration":30}]}
+[2026-12-04T04:01:47.723Z] [webkit] W1-lần1 PASS — restartEndedVideo 0→1 (delta=+1, hạ-cánh-về-target=true); sau khi gỡ: playhead 1.567→2.2, ct=2.3, playing=true, errors=0
+[2026-12-04T04:01:52.801Z] [webkit] W1-lần2 PASS — restartEndedVideo 1→2 (delta=+1, hạ-cánh-về-target=true); sau khi gỡ: playhead 1.833→2.467, ct=2.533, playing=true, errors=0
+[2026-12-04T04:01:58.686Z] [webkit] W1-lần3 PASS — restartEndedVideo 2→3 (delta=+1, hạ-cánh-về-target=true); sau khi gỡ: playhead 1.7→2.267, ct=2.367, playing=true, errors=0
+[2026-12-04T04:02:05.363Z] [HB128] sampleFor W2 elapsed=5s n=19 lastPlayhead=4.5 lastCt=4.631 paused=false seeking=false playing=true
+[2026-12-04T04:02:10.364Z] [HB128] sampleFor W2 elapsed=10s n=37 lastPlayhead=9.467 lastCt=9.533 paused=false seeking=false playing=true
+[2026-12-04T04:02:15.364Z] [HB128] sampleFor W2 elapsed=15s n=56 lastPlayhead=14.567 lastCt=14.633 paused=false seeking=false playing=true
+[2026-12-04T04:02:20.364Z] [HB128] sampleFor W2 elapsed=20s n=75 lastPlayhead=19.433 lastCt=19.577 paused=false seeking=false playing=true
+[2026-12-04T04:02:25.364Z] [HB128] sampleFor W2 elapsed=25s n=93 lastPlayhead=24.367 lastCt=24.513 paused=false seeking=false playing=true
+[2026-12-04T04:02:30.364Z] [HB128] sampleFor W2 elapsed=30s n=113 lastPlayhead=29.5 lastCt=29.567 paused=false seeking=false playing=true
+[2026-12-04T04:02:30.866Z] [webkit] W2 PASS — playhead cuối=30 (tới cuối=true), restart tự nhiên Δ=0, errors=0
+[2026-12-04T04:02:41.413Z] [webkit] E4 PASS — tới cuối=true, playing cuối=false, restartEndedVideo tại cuối=3 → sau 3 s=3, ct cuối=4, ended=true, errors=0
+[2026-12-04T04:02:43.562Z] KẾT QUẢ: KHÔNG FAIL — xem /home/hatch/workspace/repo-1/hidden_files/round230-t8/l10-scratch/l10-webkit-loop-w1-report.json
+
+vite-lock-v2: ĐÃ NHẢ (thread=t8-round230 2026-12-04T04:02:49Z, giữ 81s)
+--- webkit 84l10 released 04:02:49Z ---
+=== webkit 85m4 lock-acquire 04:02:49Z ===
+GATE-CHECK webkit 85m4 04:02:49Z — T4 khong giu lock, load5=1.17 — acquire
+vite-lock-v2: cooldown sau nhả, chờ 14767ms trước khi lấy ticket
+vite-lock-v2: đã lấy ticket 1-1796356984061509191-213476-t8-round230 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round230 port=5490 owner_pid=212716, chờ 15s, ticket 1-1796356984061509191-213476-t8-round230)
+--- webkit 85m4 acquire exit=0 04:03:04Z ---
+=== webkit 85m4 start 04:03:04Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6631         506          96        1191        1302
+Swap:           1023         473         550
+--- webkit 85m4 exit=0 end 04:05:25Z live_diags=0 ---
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6828         370          99        1134        1106
+Swap:           1023         471         552
+[2026-12-04T04:03:23.733Z] [HB128] sampleFor P1-phaseA elapsed=5s n=18/100 lastCt=6.267 lastPlayhead=6.2 seeking=false
+[2026-12-04T04:03:28.733Z] [HB128] sampleFor P1-phaseA elapsed=10s n=36/100 lastCt=11.367 lastPlayhead=11.3 seeking=false
+[2026-12-04T04:03:33.733Z] [HB128] sampleFor P1-phaseA elapsed=15s n=53/100 lastCt=16.401 lastPlayhead=16.267 seeking=false
+[2026-12-04T04:03:38.734Z] [HB128] sampleFor P1-phaseA elapsed=20s n=72/100 lastCt=21.5 lastPlayhead=21.433 seeking=false
+[2026-12-04T04:03:38.952Z] [webkit] P1 PASS (không restart dư) — extraEvents=[]
+[2026-12-04T04:03:45.710Z] [HB128] sampleFor P2-phaseB elapsed=5s n=19/75 lastCt=4.667 lastPlayhead=4.6 seeking=false
+[2026-12-04T04:03:50.710Z] [HB128] sampleFor P2-phaseB elapsed=10s n=37/75 lastCt=9.667 lastPlayhead=9.6 seeking=false
+[2026-12-04T04:03:55.710Z] [HB128] sampleFor P2-phaseB elapsed=15s n=55/75 lastCt=14.6 lastPlayhead=14.533 seeking=false
+[2026-12-04T04:03:55.912Z] [webkit] P2 PASS (không restart dư) — reset lúc 2026-12-04T04:03:40.014Z (xong 696 ms), extraEvents=[]
+[2026-12-04T04:04:04.457Z] [HB128] sampleFor P3-control elapsed=5s n=18/100 lastCt=6.533 lastPlayhead=6.467 seeking=false
+[2026-12-04T04:04:09.457Z] [HB128] sampleFor P3-control elapsed=10s n=36/100 lastCt=11.5 lastPlayhead=11.4 seeking=false
+[2026-12-04T04:04:14.458Z] [HB128] sampleFor P3-control elapsed=15s n=54/100 lastCt=16.667 lastPlayhead=16.6 seeking=false
+[2026-12-04T04:04:19.457Z] [HB128] sampleFor P3-control elapsed=20s n=73/100 lastCt=21.7 lastPlayhead=21.633 seeking=false
+[2026-12-04T04:04:19.683Z] [webkit] P3 PASS (0 restart — phát thường ổn định) — extraEvents=[]
+[2026-12-04T04:04:22.876Z] [webkit] P4-lần1: element đồng bộ sau 1.8 s (playhead=1.167, ct=1.267)
+[2026-12-04T04:04:25.233Z] [webkit] P4-lần1 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.733, playing=true, errors=0
+[2026-12-04T04:04:27.172Z] [webkit] P4-lần2: element đồng bộ sau 1.3 s (playhead=0.933, ct=1.033)
+[2026-12-04T04:04:29.378Z] [webkit] P4-lần2 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.267, playing=true, errors=0
+[2026-12-04T04:04:31.872Z] [webkit] P4-lần3: element đồng bộ sau 1.9 s (playhead=1.333, ct=1.4)
+[2026-12-04T04:04:33.914Z] [webkit] P4-lần3 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.667, playing=true, errors=0
+[2026-12-04T04:04:39.761Z] [HB128] sampleFor P5-phaseB-long elapsed=5s n=19/200 lastCt=4.1 lastPlayhead=4 seeking=false
+[2026-12-04T04:04:44.762Z] [HB128] sampleFor P5-phaseB-long elapsed=10s n=37/200 lastCt=9.132 lastPlayhead=8.867 seeking=false
+[2026-12-04T04:04:49.762Z] [HB128] sampleFor P5-phaseB-long elapsed=15s n=55/200 lastCt=14.363 lastPlayhead=14.167 seeking=false
+[2026-12-04T04:04:54.762Z] [HB128] sampleFor P5-phaseB-long elapsed=20s n=73/200 lastCt=19.067 lastPlayhead=19.067 seeking=false
+[2026-12-04T04:04:59.762Z] [HB128] sampleFor P5-phaseB-long elapsed=25s n=91/200 lastCt=24.1 lastPlayhead=23.967 seeking=false
+[2026-12-04T04:05:04.762Z] [HB128] sampleFor P5-phaseB-long elapsed=30s n=111/200 lastCt=29.267 lastPlayhead=29.167 seeking=false
+[2026-12-04T04:05:09.762Z] [HB128] sampleFor P5-phaseB-long elapsed=35s n=134/200 lastCt=29.933 lastPlayhead=30 seeking=false
+[2026-12-04T04:05:14.762Z] [HB128] sampleFor P5-phaseB-long elapsed=40s n=158/200 lastCt=29.933 lastPlayhead=30 seeking=false
+[2026-12-04T04:05:14.780Z] [webkit] P5 PASS (không restart dư trong 40 s sau reset) — seek kẹt dài nhất 1 mẫu (~0.2 s), extraEvents=[]
+[2026-12-04T04:05:15.994Z] KẾT QUẢ: KHÔNG FAIL — xem /home/hatch/workspace/repo-1/hidden_files/round230-t8/m4-scratch/m4-webkit-w7-report.json
+
+vite-lock-v2: ĐÃ NHẢ (thread=t8-round230 2026-12-04T04:05:25Z, giữ 141s)
+--- webkit 85m4 released 04:05:25Z ---
+=== webkit 86n2-hb128 lock-acquire 04:05:25Z ===
+GATE-CHECK webkit 86n2-hb128 04:05:25Z — T4 khong giu lock, load5=1.47 — acquire
+vite-lock-v2: cooldown sau nhả, chờ 14826ms trước khi lấy ticket
+vite-lock-v2: đã lấy ticket 1-1796357140642591540-214483-t8-round230 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round230 port=5490 owner_pid=212716, chờ 15s, ticket 1-1796357140642591540-214483-t8-round230)
+--- webkit 86n2-hb128 acquire exit=0 04:05:40Z ---
+=== webkit 86n2-hb128 start 04:05:40Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6842         307         100        1182        1091
+Swap:           1023         471         552
+B1-TRIGGER-199: webkit 86n2-hb128 TRIGGER elapsed=125s span=120s run_len=25 via=f run=5s..125s tag=sampleFor P5-phaseB-long playhead=0.367 ct=0.368 ts=2026-12-04T04:09:17.919Z (poll 04:09:22Z)
+FRESH-CONTENT-189: webkit 86n2-hb128 TRIGGER elapsed=125s span=120s run_len=25 via=f run=5s..125s tag=sampleFor P5-phaseB-long playhead=0.367 ct=0.368 ts=2026-12-04T04:09:17.919Z — goi diag-stall (lan 1/2, devUrl=http://127.0.0.1:5490/) 04:09:22Z
+/home/hatch/workspace/repo-1/hidden_files/round230-t8/smoke/stall-freshcontent-webkit-86n2-hb128-1796357362
+FRESH-CONTENT-189: webkit 86n2-hb128 TRIGGER elapsed=125s span=120s run_len=25 via=f run=5s..125s tag=sampleFor P5-phaseB-long playhead=0.367 ct=0.368 ts=2026-12-04T04:09:17.919Z — goi diag-stall (lan 2/2, devUrl=http://127.0.0.1:5490/) 04:13:24Z
+/home/hatch/workspace/repo-1/hidden_files/round230-t8/smoke/stall-freshcontent-webkit-86n2-hb128-1796357604
+--- webkit 86n2-hb128 exit=124 end 04:20:47Z live_diags=2 ---
+               total        used        free      shared  buff/cache   available
+Mem:            7934        7082         475          90         764         851
+Swap:           1023         492         531
+[2026-12-04T04:17:33.344Z] [HB128] sampleFor P5-phaseB-long elapsed=620s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:17:38.349Z] [HB128] sampleFor P5-phaseB-long elapsed=625s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:17:43.351Z] [HB128] sampleFor P5-phaseB-long elapsed=630s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:17:48.356Z] [HB128] sampleFor P5-phaseB-long elapsed=635s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:17:53.361Z] [HB128] sampleFor P5-phaseB-long elapsed=641s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:17:58.366Z] [HB128] sampleFor P5-phaseB-long elapsed=646s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:18:03.369Z] [HB128] sampleFor P5-phaseB-long elapsed=651s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:18:08.374Z] [HB128] sampleFor P5-phaseB-long elapsed=656s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:18:13.375Z] [HB128] sampleFor P5-phaseB-long elapsed=661s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:18:18.380Z] [HB128] sampleFor P5-phaseB-long elapsed=666s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:18:23.381Z] [HB128] sampleFor P5-phaseB-long elapsed=671s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:18:28.387Z] [HB128] sampleFor P5-phaseB-long elapsed=676s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:18:33.390Z] [HB128] sampleFor P5-phaseB-long elapsed=681s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:18:38.395Z] [HB128] sampleFor P5-phaseB-long elapsed=686s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:18:43.397Z] [HB128] sampleFor P5-phaseB-long elapsed=691s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:18:48.402Z] [HB128] sampleFor P5-phaseB-long elapsed=696s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:18:53.405Z] [HB128] sampleFor P5-phaseB-long elapsed=701s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:18:58.410Z] [HB128] sampleFor P5-phaseB-long elapsed=706s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:19:03.413Z] [HB128] sampleFor P5-phaseB-long elapsed=711s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:19:08.414Z] [HB128] sampleFor P5-phaseB-long elapsed=716s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:19:13.416Z] [HB128] sampleFor P5-phaseB-long elapsed=721s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:19:18.421Z] [HB128] sampleFor P5-phaseB-long elapsed=726s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:19:23.423Z] [HB128] sampleFor P5-phaseB-long elapsed=731s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:19:28.428Z] [HB128] sampleFor P5-phaseB-long elapsed=736s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:19:33.433Z] [HB128] sampleFor P5-phaseB-long elapsed=741s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:19:38.437Z] [HB128] sampleFor P5-phaseB-long elapsed=746s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:19:43.439Z] [HB128] sampleFor P5-phaseB-long elapsed=751s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:19:48.439Z] [HB128] sampleFor P5-phaseB-long elapsed=756s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:19:53.442Z] [HB128] sampleFor P5-phaseB-long elapsed=761s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:19:58.447Z] [HB128] sampleFor P5-phaseB-long elapsed=766s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:20:03.452Z] [HB128] sampleFor P5-phaseB-long elapsed=771s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:20:08.457Z] [HB128] sampleFor P5-phaseB-long elapsed=776s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:20:13.459Z] [HB128] sampleFor P5-phaseB-long elapsed=781s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:20:18.464Z] [HB128] sampleFor P5-phaseB-long elapsed=786s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:20:23.469Z] [HB128] sampleFor P5-phaseB-long elapsed=791s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:20:28.474Z] [HB128] sampleFor P5-phaseB-long elapsed=796s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:20:33.479Z] [HB128] sampleFor P5-phaseB-long elapsed=801s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:20:38.484Z] [HB128] sampleFor P5-phaseB-long elapsed=806s n=7/200 lastCt=0.368 lastPlayhead=0.367 seeking=false
+[2026-12-04T04:20:40.799Z] [webkit] HARNESS/FAIL: page.evaluate: Target page, context or browser has been closed
+[2026-12-04T04:20:40.802Z] KẾT QUẢ: CÓ FAIL — xem /home/hatch/workspace/repo-1/hidden_files/round230-t8/n2-hb128-scratch/n2-webkit-w7-report.json
+
+!!! webkit 86n2-hb128 TIMEOUT 124 — goi diag-stall (buoc 4)
+/home/hatch/workspace/repo-1/hidden_files/round230-t8/smoke/stall-webkit-86n2-hb128-timeout124-1796358047
+vite-lock-v2: ĐÃ NHẢ (thread=t8-round230 2026-12-04T04:20:47Z, giữ 907s)
+--- webkit 86n2-hb128 released 04:20:47Z ---
+=== PHA DOI CHUNG CHROMIUM (buoc 3 — kiem H3) ===
+=== chromium 84l10 lock-acquire 04:20:47Z ===
+GATE-CHECK chromium 84l10 04:20:48Z — T4 khong giu lock, load5=0.86 — acquire
+vite-lock-v2: cooldown sau nhả, chờ 14738ms trước khi lấy ticket
+vite-lock-v2: đã lấy ticket 1-1796358062859770538-219049-t8-round230 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round230 port=5390 owner_pid=212716, chờ 14s, ticket 1-1796358062859770538-219049-t8-round230)
+--- chromium 84l10 acquire exit=0 04:21:02Z ---
+=== chromium 84l10 start 04:21:02Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        7138         370          91         815         795
+Swap:           1023         490         533
+--- chromium 84l10 exit=0 end 04:22:03Z live_diags=0 ---
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6451         834          89        1040        1482
+Swap:           1023         503         520
+[2026-12-04T04:21:13.555Z] [chromium] setup W1 (clip 30 s): {"mediaName":"h_h264_320x180_30s.mp4","mediaKind":"video","clips":[{"trackId":"v1","clipId":"c-l10","src":"h_h264_320x180_30s.mp4","start":0,"duration":30}]}
+[2026-12-04T04:21:16.910Z] [chromium] W1-lần1 PASS — restartEndedVideo 0→2 (delta=+2, gồm bắn lặp do ghi đè ended còn bật — artifact test, xem LIMITS, hạ-cánh-về-target=true); sau khi gỡ: playhead 1.2→2.433, ct=2.332, playing=true, errors=0
+[2026-12-04T04:21:19.318Z] [chromium] W1-lần2 PASS — restartEndedVideo 2→3 (delta=+1, hạ-cánh-về-target=true); sau khi gỡ: playhead 1→2.1, ct=2.088, playing=true, errors=0
+[2026-12-04T04:21:23.498Z] [chromium] W1-lần3 PASS — restartEndedVideo 4→5 (delta=+1, hạ-cánh-về-target=true); sau khi gỡ: playhead 1.5→2.6, ct=2.587, playing=true, errors=0
+[2026-12-04T04:21:29.324Z] [HB128] sampleFor W2 elapsed=5s n=24 lastPlayhead=5.067 lastCt=5.107 paused=false seeking=false playing=true
+[2026-12-04T04:21:34.324Z] [HB128] sampleFor W2 elapsed=10s n=49 lastPlayhead=10.2 lastCt=10.267 paused=false seeking=false playing=true
+[2026-12-04T04:21:39.324Z] [HB128] sampleFor W2 elapsed=15s n=73 lastPlayhead=15.167 lastCt=15.241 paused=false seeking=false playing=true
+[2026-12-04T04:21:44.324Z] [HB128] sampleFor W2 elapsed=20s n=97 lastPlayhead=20.2 lastCt=20.217 paused=false seeking=false playing=true
+[2026-12-04T04:21:49.324Z] [HB128] sampleFor W2 elapsed=25s n=121 lastPlayhead=25.1 lastCt=25.147 paused=false seeking=false playing=true
+[2026-12-04T04:21:54.142Z] [chromium] W2 PASS — playhead cuối=30 (tới cuối=true), restart tự nhiên Δ=0, errors=0
+[2026-12-04T04:22:02.544Z] [chromium] E4 PASS — tới cuối=true, playing cuối=false, restartEndedVideo tại cuối=6 → sau 3 s=6, ct cuối=4, ended=true, errors=0
+[2026-12-04T04:22:03.239Z] KẾT QUẢ: KHÔNG FAIL — xem /home/hatch/workspace/repo-1/hidden_files/round230-t8/l10-scratch-chromium/l10-webkit-loop-w1-report.json
+
+vite-lock-v2: ĐÃ NHẢ (thread=t8-round230 2026-12-04T04:22:03Z, giữ 61s)
+--- chromium 84l10 released 04:22:03Z ---
+=== chromium 85m4 lock-acquire 04:22:03Z ===
+GATE-CHECK chromium 85m4 04:22:03Z — T4 khong giu lock, load5=1.31 — acquire
+vite-lock-v2: cooldown sau nhả, chờ 14779ms trước khi lấy ticket
+vite-lock-v2: đã lấy ticket 1-1796358138723105476-219687-t8-round230 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round230 port=5490 owner_pid=212716, chờ 15s, ticket 1-1796358138723105476-219687-t8-round230)
+--- chromium 85m4 acquire exit=0 04:22:18Z ---
+=== chromium 85m4 start 04:22:18Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6458         755          91        1118        1476
+Swap:           1023         500         523
+--- chromium 85m4 exit=0 end 04:24:19Z live_diags=0 ---
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6583         645          86        1090        1350
+Swap:           1023         505         518
+[2026-12-04T04:22:35.059Z] [HB128] sampleFor P1-phaseA elapsed=5s n=24/100 lastCt=7.467 lastPlayhead=7.467 seeking=false
+[2026-12-04T04:22:40.059Z] [HB128] sampleFor P1-phaseA elapsed=10s n=49/100 lastCt=12.633 lastPlayhead=12.667 seeking=false
+[2026-12-04T04:22:45.059Z] [HB128] sampleFor P1-phaseA elapsed=15s n=73/100 lastCt=17.59 lastPlayhead=17.6 seeking=false
+[2026-12-04T04:22:50.059Z] [HB128] sampleFor P1-phaseA elapsed=20s n=97/100 lastCt=22.609 lastPlayhead=22.633 seeking=false
+[2026-12-04T04:22:50.215Z] [chromium] P1 PASS (không restart dư) — extraEvents=[]
+[2026-12-04T04:22:56.108Z] [HB128] sampleFor P2-phaseB elapsed=5s n=24/75 lastCt=5.351 lastPlayhead=5.333 seeking=false
+[2026-12-04T04:23:01.109Z] [HB128] sampleFor P2-phaseB elapsed=10s n=49/75 lastCt=10.518 lastPlayhead=10.5 seeking=false
+[2026-12-04T04:23:06.109Z] [HB128] sampleFor P2-phaseB elapsed=15s n=73/75 lastCt=15.456 lastPlayhead=15.4 seeking=false
+[2026-12-04T04:23:06.234Z] [chromium] P2 PASS (không restart dư) — reset lúc 2026-12-04T04:22:50.600Z (xong 508 ms), extraEvents=[]
+[2026-12-04T04:23:13.024Z] [HB128] sampleFor P3-control elapsed=5s n=25/100 lastCt=6.425 lastPlayhead=6.333 seeking=false
+[2026-12-04T04:23:18.024Z] [HB128] sampleFor P3-control elapsed=10s n=49/100 lastCt=11.373 lastPlayhead=11.333 seeking=false
+[2026-12-04T04:23:23.027Z] [HB128] sampleFor P3-control elapsed=15s n=73/100 lastCt=16.324 lastPlayhead=16.267 seeking=false
+[2026-12-04T04:23:28.025Z] [HB128] sampleFor P3-control elapsed=20s n=97/100 lastCt=21.29 lastPlayhead=21.233 seeking=false
+[2026-12-04T04:23:28.039Z] [chromium] P3 PASS (0 restart — phát thường ổn định) — extraEvents=[]
+[2026-12-04T04:23:29.403Z] [chromium] P4-lần1: element đồng bộ sau 0.5 s (playhead=0.9, ct=1.021)
+[2026-12-04T04:23:30.880Z] [chromium] P4-lần1 PASS — delta=+2, hạ-cánh-về-target=true, ct=2.283, playing=true, errors=0
+[2026-12-04T04:23:32.412Z] [chromium] P4-lần2: element đồng bộ sau 1.0 s (playhead=1.533, ct=1.506)
+[2026-12-04T04:23:33.768Z] [chromium] P4-lần2 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.667, playing=true, errors=0
+[2026-12-04T04:23:35.291Z] [chromium] P4-lần3: element đồng bộ sau 1.0 s (playhead=1.4, ct=1.469)
+[2026-12-04T04:23:36.618Z] [chromium] P4-lần3 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.578, playing=true, errors=0
+[2026-12-04T04:23:42.131Z] [HB128] sampleFor P5-phaseB-long elapsed=5s n=24/200 lastCt=5.315 lastPlayhead=5.3 seeking=false
+[2026-12-04T04:23:47.131Z] [HB128] sampleFor P5-phaseB-long elapsed=10s n=48/200 lastCt=10.304 lastPlayhead=10.267 seeking=false
+[2026-12-04T04:23:52.131Z] [HB128] sampleFor P5-phaseB-long elapsed=15s n=72/200 lastCt=15.331 lastPlayhead=15.3 seeking=false
+[2026-12-04T04:23:57.131Z] [HB128] sampleFor P5-phaseB-long elapsed=20s n=96/200 lastCt=20.329 lastPlayhead=20.3 seeking=false
+[2026-12-04T04:24:02.152Z] [HB128] sampleFor P5-phaseB-long elapsed=25s n=120/200 lastCt=25.35 lastPlayhead=25.3 seeking=false
+[2026-12-04T04:24:07.152Z] [HB128] sampleFor P5-phaseB-long elapsed=30s n=144/200 lastCt=30 lastPlayhead=30 seeking=false
+[2026-12-04T04:24:12.152Z] [HB128] sampleFor P5-phaseB-long elapsed=35s n=168/200 lastCt=30 lastPlayhead=30 seeking=false
+[2026-12-04T04:24:17.152Z] [HB128] sampleFor P5-phaseB-long elapsed=40s n=192/200 lastCt=30 lastPlayhead=30 seeking=false
+[2026-12-04T04:24:17.213Z] [chromium] P5 PASS (không restart dư trong 40 s sau reset) — seek kẹt dài nhất 0 mẫu (~0.0 s), extraEvents=[]
+[2026-12-04T04:24:18.032Z] KẾT QUẢ: KHÔNG FAIL — xem /home/hatch/workspace/repo-1/hidden_files/round230-t8/m4-scratch-chromium/m4-webkit-w7-report.json
+
+vite-lock-v2: ĐÃ NHẢ (thread=t8-round230 2026-12-04T04:24:19Z, giữ 121s)
+--- chromium 85m4 released 04:24:19Z ---
+=== chromium 86n2-hb128 lock-acquire 04:24:19Z ===
+GATE-CHECK chromium 86n2-hb128 04:24:20Z — T4 khong giu lock, load5=1.36 — acquire
+vite-lock-v2: cooldown sau nhả, chờ 14742ms trước khi lấy ticket
+vite-lock-v2: đã lấy ticket 1-1796358274816512589-220591-t8-round230 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round230 port=5490 owner_pid=212716, chờ 14s, ticket 1-1796358274816512589-220591-t8-round230)
+--- chromium 86n2-hb128 acquire exit=0 04:24:34Z ---
+=== chromium 86n2-hb128 start 04:24:34Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6565         630          86        1127        1368
+Swap:           1023         504         519
+--- chromium 86n2-hb128 exit=0 end 04:28:26Z live_diags=0 ---
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6785         470          89        1069        1148
+Swap:           1023         499         524
+[2026-12-04T04:25:33.615Z] [HB128] sampleFor P3-control elapsed=10s n=48/100 lastCt=10.861 lastPlayhead=10.8 seeking=false
+[2026-12-04T04:25:38.615Z] [HB128] sampleFor P3-control elapsed=15s n=72/100 lastCt=16.01 lastPlayhead=15.967 seeking=false
+[2026-12-04T04:25:43.615Z] [HB128] sampleFor P3-control elapsed=20s n=96/100 lastCt=21.02 lastPlayhead=20.967 seeking=false
+[2026-12-04T04:25:43.789Z] [chromium] P3 PASS (0 restart — phát thường ổn định) — extraEvents=[]
+[2026-12-04T04:25:45.701Z] [chromium] P4-lần1: element đồng bộ sau 1.0 s (playhead=1.433, ct=1.472)
+[2026-12-04T04:25:47.024Z] [chromium] P4-lần1 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.573, playing=true, errors=0
+[2026-12-04T04:25:48.579Z] [chromium] P4-lần2: element đồng bộ sau 1.0 s (playhead=1.4, ct=1.488)
+[2026-12-04T04:25:49.907Z] [chromium] P4-lần2 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.563, playing=true, errors=0
+[2026-12-04T04:25:50.935Z] [chromium] P4-lần3: element đồng bộ sau 0.5 s (playhead=0.967, ct=1.01)
+[2026-12-04T04:25:52.279Z] [chromium] P4-lần3 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.179, playing=true, errors=0
+[2026-12-04T04:25:57.795Z] [HB128] sampleFor P5-phaseB-long elapsed=5s n=25/200 lastCt=5.469 lastPlayhead=5.433 seeking=false
+[2026-12-04T04:26:02.795Z] [HB128] sampleFor P5-phaseB-long elapsed=10s n=49/200 lastCt=10.465 lastPlayhead=10.433 seeking=false
+[2026-12-04T04:26:07.795Z] [HB128] sampleFor P5-phaseB-long elapsed=15s n=72/200 lastCt=15.321 lastPlayhead=15.267 seeking=false
+[2026-12-04T04:26:12.795Z] [HB128] sampleFor P5-phaseB-long elapsed=20s n=96/200 lastCt=20.297 lastPlayhead=20.267 seeking=false
+[2026-12-04T04:26:17.796Z] [HB128] sampleFor P5-phaseB-long elapsed=25s n=120/200 lastCt=25.328 lastPlayhead=25.3 seeking=false
+[2026-12-04T04:26:22.796Z] [HB128] sampleFor P5-phaseB-long elapsed=30s n=144/200 lastCt=30 lastPlayhead=30 seeking=false
+[2026-12-04T04:26:27.796Z] [HB128] sampleFor P5-phaseB-long elapsed=35s n=168/200 lastCt=30 lastPlayhead=30 seeking=false
+[2026-12-04T04:26:32.797Z] [HB128] sampleFor P5-phaseB-long elapsed=40s n=193/200 lastCt=30 lastPlayhead=30 seeking=false
+[2026-12-04T04:26:32.949Z] [chromium] P5 PASS (không restart dư trong 40 s sau reset) — seek kẹt dài nhất 0 mẫu (~0.0 s), extraEvents=[]
+[2026-12-04T04:26:38.199Z] [HB128] P6-wait wait elapsed=5s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:26:43.199Z] [HB128] P6-wait wait elapsed=10s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:26:48.201Z] [HB128] P6-wait wait elapsed=15s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:26:53.201Z] [HB128] P6-wait wait elapsed=20s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:26:58.201Z] [HB128] P6-wait wait elapsed=25s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:27:03.201Z] [HB128] P6-wait wait elapsed=30s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:27:08.201Z] [HB128] P6-wait wait elapsed=35s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:27:13.201Z] [HB128] P6-wait wait elapsed=40s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:27:18.201Z] [HB128] P6-wait wait elapsed=45s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:27:23.202Z] [HB128] P6-wait wait elapsed=50s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:27:28.202Z] [HB128] P6-wait wait elapsed=55s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:27:33.202Z] [HB128] P6-wait wait elapsed=60s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:27:38.203Z] [HB128] P6-wait wait elapsed=65s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:27:43.203Z] [HB128] P6-wait wait elapsed=70s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:27:48.204Z] [HB128] P6-wait wait elapsed=75s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:27:53.204Z] [HB128] P6-wait wait elapsed=80s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:27:58.206Z] [HB128] P6-wait wait elapsed=85s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:28:03.206Z] [HB128] P6-wait wait elapsed=90s playhead=30 ct=30 paused=true seeking=false playing=false
+[2026-12-04T04:28:10.764Z] [HB128] sampleFor P6-after-landing elapsed=5s n=25/50 lastCt=30 lastPlayhead=30 seeking=false
+[2026-12-04T04:28:15.765Z] [HB128] sampleFor P6-after-landing elapsed=10s n=49/50 lastCt=30 lastPlayhead=30 seeking=false
+[2026-12-04T04:28:17.082Z] KẾT QUẢ: KHÔNG FAIL — xem /home/hatch/workspace/repo-1/hidden_files/round230-t8/n2-hb128-scratch-chromium/n2-webkit-w7-report.json
+
+vite-lock-v2: ĐÃ NHẢ (thread=t8-round230 2026-12-04T04:28:26Z, giữ 232s)
+--- chromium 86n2-hb128 released 04:28:26Z ---

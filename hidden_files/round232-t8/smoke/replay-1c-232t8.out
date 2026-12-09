@@ -1,0 +1,483 @@
+REPLAY OFFLINE (1c) — T8 đợt 185 (giữ nguyên (c') đã triển khai đợt 167)
+======================================================================
+
+--- 164-ket-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 174
+    max identical-run span: 811s (tag=waitForPlaySync P4-lần2, elapsed=816s, run_len=163, playhead=0.267 ct=0.267)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): TRIGGER elapsed=125s ts=2026-11-21T19:38:13.174Z tag=waitForPlaySync P4-lần2 playhead=0.267 ct=0.267 span=120s (run 5s..125s, 25 dòng)
+
+--- 163-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 20
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 165-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 165-ket-86n2 (smoke/run-webkit-86n2.log)
+    HB128 lines: 0
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 164-86n2 (smoke/run-webkit-86n2.log)
+    HB128 lines: 0
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 166-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 20
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 167-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 168-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 169-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 170-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 171-ket-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 174
+    max identical-run span: 811s (tag=waitForPlaySync P4-lần1, elapsed=816s, run_len=163, playhead=0.2 ct=0.2)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 172-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 173-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 174-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 175-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 176-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 177-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 178-ket-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 176
+    max identical-run span: 876s (tag=sampleFor P1-phaseA, elapsed=881s, run_len=176, playhead=1.533 ct=1.536)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): TRIGGER elapsed=125s ts=2026-11-23T13:47:33.378Z tag=sampleFor P1-phaseA playhead=1.533 ct=1.536 span=120s (run 5s..125s, 25 dòng)
+
+--- 179-ket-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 11
+    max identical-run span: 0s (tag=sampleFor P1-phaseA, elapsed=5s, run_len=1, playhead=7.7 ct=7.767)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 180-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 180-ket-86n2-std (smoke/run-webkit-86n2-std.log)
+    HB128 lines: 0
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 181-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 182-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 181-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 21
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 182-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 21
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 183-ket-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 177
+    max identical-run span: 881s (tag=waitForPlaySync P1, elapsed=886s, run_len=177, playhead=0 ct=0.468)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 183-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 21
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 185-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=29.867)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 185-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 21
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 186-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 186-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 39
+    max identical-run span: 85s (tag=P6-wait wait, elapsed=90s, run_len=18, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 187-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 187-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 39
+    max identical-run span: 85s (tag=P6-wait wait, elapsed=90s, run_len=18, playhead=30 ct=29.933)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 188-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=29.967)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 188-ket-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 172
+    max identical-run span: 801s (tag=sampleFor P5-phaseB-long, elapsed=806s, run_len=161, playhead=0.233 ct=0.234)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): TRIGGER elapsed=125s ts=2026-11-25T01:39:28.146Z tag=sampleFor P5-phaseB-long playhead=0.233 ct=0.234 span=120s (run 5s..125s, 25 dòng)
+
+--- 188-sach-86n2-chromium (smoke/run-chromium-86n2-hb128.log)
+    HB128 lines: 39
+    max identical-run span: 85s (tag=P6-wait wait, elapsed=90s, run_len=18, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 189-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 189-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 39
+    max identical-run span: 85s (tag=P6-wait wait, elapsed=90s, run_len=18, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 191-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 22
+    max identical-run span: 10s (tag=sampleFor P1-phaseA, elapsed=20s, run_len=3, playhead=6.633 ct=6.633)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 191-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 39
+    max identical-run span: 85s (tag=P6-wait wait, elapsed=90s, run_len=18, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 192-ket-84l10 (smoke/run-webkit-84l10.log)
+    HB128 lines: 0
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 192-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=29.867)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 192-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 39
+    max identical-run span: 85s (tag=P6-wait wait, elapsed=90s, run_len=18, playhead=30 ct=29.967)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 193-sach-84l10 (smoke/run-webkit-84l10.log)
+    HB128 lines: 6
+    max identical-run span: 0s (tag=sampleFor W2, elapsed=5s, run_len=1, playhead=4.233 ct=4.3)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 193-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 193-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 39
+    max identical-run span: 85s (tag=P6-wait wait, elapsed=90s, run_len=18, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 194-sach-84l10 (smoke/run-webkit-84l10.log)
+    HB128 lines: 12
+    max identical-run span: 0s (tag=sampleFor W2, elapsed=5s, run_len=1, playhead=2.167 ct=3.139)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 194-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 22
+    max identical-run span: 5s (tag=sampleFor P2-phaseB, elapsed=15s, run_len=2, playhead=7.467 ct=7.467)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 194-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 43
+    max identical-run span: 85s (tag=P6-wait wait, elapsed=90s, run_len=18, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 195-sach-84l10 (smoke/run-webkit-84l10.log)
+    HB128 lines: 6
+    max identical-run span: 0s (tag=sampleFor W2, elapsed=5s, run_len=1, playhead=3.867 ct=4.3)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 195-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 195-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 39
+    max identical-run span: 85s (tag=P6-wait wait, elapsed=90s, run_len=18, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 196-sach-84l10 (archive-196-boot123/run-webkit-84l10-boot123.log)
+    HB128 lines: 6
+    max identical-run span: 0s (tag=sampleFor W2, elapsed=5s, run_len=1, playhead=3.967 ct=4.176)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 196-ket-85m4 (archive-196-boot123/run-webkit-85m4-boot123-ket.log)
+    HB128 lines: 124
+    max identical-run span: 550s (tag=waitForPlaySync P4-lần1, elapsed=565s, run_len=111, playhead=0.533 ct=0.3)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 197-sach-84l10 (smoke/run-webkit-84l10.log)
+    HB128 lines: 6
+    max identical-run span: 0s (tag=sampleFor W2, elapsed=5s, run_len=1, playhead=4.5 ct=4.719)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 197-ket-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 7
+    max identical-run span: 5s (tag=sampleFor P2-phaseB, elapsed=10s, run_len=2, playhead=0.167 ct=0.167)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 198-ket-84l10 (smoke/run-webkit-84l10.log)
+    HB128 lines: 0
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 198-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 198-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 39
+    max identical-run span: 85s (tag=P6-wait wait, elapsed=90s, run_len=18, playhead=30 ct=29.933)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 200-sach-84l10 (smoke/run-webkit-84l10.log)
+    HB128 lines: 6
+    max identical-run span: 0s (tag=sampleFor W2, elapsed=5s, run_len=1, playhead=4.333 ct=4.433)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 200-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 21
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=29.967 ct=29.967)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 200-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 22
+    max identical-run span: 5s (tag=sampleFor P6-after-landing, elapsed=10s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 201-fail-84l10 (smoke/run-webkit-84l10.log)
+    HB128 lines: 12
+    max identical-run span: 5s (tag=sampleFor E4, elapsed=20s, run_len=2, playhead=3.667 ct=3.667)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 201-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 22
+    max identical-run span: 10s (tag=waitForPlaySync P3, elapsed=15s, run_len=3, playhead=0.3 ct=0.3)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 201-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 39
+    max identical-run span: 85s (tag=P6-wait wait, elapsed=90s, run_len=18, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 202-sach-84l10 (smoke/run-webkit-84l10.log)
+    HB128 lines: 7
+    max identical-run span: 0s (tag=sampleFor W2, elapsed=5s, run_len=1, playhead=4.2 ct=4.333)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 202-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 0s (tag=sampleFor P1-phaseA, elapsed=5s, run_len=1, playhead=8 ct=8.1)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 202-sach-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 39
+    max identical-run span: 85s (tag=P6-wait wait, elapsed=90s, run_len=18, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 203-ket-84l10 (smoke/run-webkit-84l10.log)
+    HB128 lines: 177
+    max identical-run span: 881s (tag=startPlaying start, elapsed=886s, run_len=177, playhead=? ct=?)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): TRIGGER elapsed=125s ts=2026-11-28T00:54:17.516Z tag=startPlaying start playhead=? ct=? span=120s (run 5s..125s, 25 dòng)
+
+--- 203-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 204-ket-86n2-hb128 (smoke/run-webkit-86n2-hb128.log)
+    HB128 lines: 173
+    max identical-run span: 806s (tag=resetPlayhead0 reset, elapsed=811s, run_len=162, playhead=? ct=?)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): TRIGGER elapsed=125s ts=2026-11-28T06:52:24.610Z tag=resetPlayhead0 reset playhead=? ct=? span=120s (run 5s..125s, 25 dòng)
+
+--- 204-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 205-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 0s (tag=sampleFor P1-phaseA, elapsed=5s, run_len=1, playhead=6.133 ct=6.324)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 206-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 20
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 207-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 23
+    max identical-run span: 5s (tag=sampleFor P2-phaseB, elapsed=10s, run_len=2, playhead=0.333 ct=0.333)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 208-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 18
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 209-sach-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 19
+    max identical-run span: 5s (tag=sampleFor P5-phaseB-long, elapsed=40s, run_len=2, playhead=30 ct=30)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+--- 213-ket-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 172
+    max identical-run span: 796s (tag=sampleFor P5-phaseB-long, elapsed=806s, run_len=160, playhead=3.333 ct=3.335)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): TRIGGER elapsed=130s ts=2026-11-29T09:55:46.733Z tag=sampleFor P5-phaseB-long playhead=3.333 ct=3.335 span=120s (run 10s..130s, 25 dòng)
+
+--- 214-ket-85m4 (smoke/run-webkit-85m4.log)
+    HB128 lines: 175
+    max identical-run span: 821s (tag=waitForPlaySync P3, elapsed=841s, run_len=165, playhead=0.633 ct=0.233)
+    LITERAL  (§C2 nguyên văn): KHÔNG kích hoạt
+    RUNSPAN  (ngữ nghĩa C3): KHÔNG kích hoạt
+
+======================================================================
+KẾT LUẬN REPLAY:
+  LITERAL: kẹt-164=KHÔNG, sạch-163=KHÔNG, sạch-165=KHÔNG
+    -> tiêu chí C5.1 (kẹt-164 PHẢI kích hoạt ≈125s): KHÔNG ĐẠT — (c) nguyên văn không bao giờ thỏa (3 dòng liên tiếp cách nhau 5s, span tối đa 10s < 120s)
+  RUNSPAN đợt 182: sạch-182-85m4=KHÔNG, sạch-182-86n2-hb128=KHÔNG
+  RUNSPAN đợt 183: kẹt-183-85m4=KHÔNG, sạch-183-86n2-hb128=KHÔNG
+  RUNSPAN đợt 181: sạch-181-85m4=KHÔNG, sạch-181-86n2-hb128=KHÔNG
+  RUNSPAN: kẹt-164=TRIGGER elapsed=125s, sạch-163=KHÔNG, sạch-165=KHÔNG, sạch-166=KHÔNG, sạch-167=KHÔNG, sạch-168=KHÔNG, sạch-169=KHÔNG, sạch-170=KHÔNG, kẹt-171=KHÔNG (BỎ LỠ — xem chú thích), sạch-172=KHÔNG, sạch-173=KHÔNG, sạch-174=KHÔNG, sạch-175=KHÔNG, sạch-176=KHÔNG, sạch-177=KHÔNG, kẹt-178=TRIGGER, kẹt-179=KHÔNG (BỎ LỠ — xem F-179-T8-5)
+    -> tiêu chí C5.1: ĐẠT (kích hoạt đúng elapsed≈125s, 0 false-positive trên các log sạch)
+    CHÚ THÍCH BẮT BUỘC (F-178-T8-9 — DUYỆT đợt 178 (p): entry '178-sach-85m4' ĐÃ ĐỔI TÊN thành '178-ket-85m4' ở đợt 179: log 85m4 đợt 178 là LOG KẸT THẬT (exit 124), trigger @125 s là TRUE POSITIVE, tính vào nhóm kẹt (PHẢI kích hoạt), không tính vào 0-FP. Log 179 là LOG KẸT (exit 124, kẹt resetPlayhead0:320) nhưng (c') KHÔNG kích hoạt — BỎ LỠ (F-179-T8-5: kẹt nằm GIỮA các vùng có heartbeat, không có dòng HB128 nào trong lúc kẹt); không tính vào 0-FP, không làm C5.1 KHÔNG ĐẠT (C5.1 chỉ xét kẹt-164 + log sạch), nhưng là lỗ hổng phủ sóng thứ hai sau F-178-T8-6.
+    CHÚ THÍCH BẮT BUỘC (sửa nhãn sai đợt 171 — F-171-T8-7): entry '171-ket-85m4' là LOG KẸT THẬT (P4-lần1 đóng băng 163 dòng, span 811 s), KHÔNG phải log sạch; 'KHÔNG kích hoạt' ở đây là (c') BỎ LỠ kẹt thật (điều kiện (f) chặn vì paused+seeking=true toàn run), không tính vào 0-FP và không làm C5.1 KHÔNG ĐẠT. Đề xuất sửa (f) xem replay-f-fix-232t8.py.

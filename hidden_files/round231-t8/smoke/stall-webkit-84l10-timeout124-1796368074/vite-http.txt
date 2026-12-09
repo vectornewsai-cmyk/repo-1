@@ -1,0 +1,2 @@
+http_code=000 time_total=0.000312s
+curl loi exit=7

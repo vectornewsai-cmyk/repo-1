@@ -1,0 +1,137 @@
+CHECK-FRESH-OK: /home/hatch/workspace/repo-1/hidden_files/round231-t8/check-fresh-231t8.py ton tai + chay duoc (smoke: OK maxspan=0s wd=0 maxgap=0s)
+BOOT-CHECK-OK: boot 2da672dd-e1ee-4706-8509-ea6879672d10 btime 1796361145 khop ky vong (F-226-T8-10)
+=== start 06:52:45Z boot 2da672dd-e1ee-4706-8509-ea6879672d10 btime 05:12:25Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6998         143         143        1234         935
+Swap:           1023         403         620
+Balloon:         5574352 kB
+drwxr-xr-x 1 root root 8902 Dec  4 06:03 /usr/lib/x86_64-linux-gnu/gstreamer-1.0
+RAM sampler pgid=471516 (co cot balloon_kb — buoc 2)
+Xvfb :199 pid=471519
+baseline dmesg/journalctl -k da luu (dmesg co the EPERM trong cell nay — xem file)
+=== PHA WEBKIT ===
+=== webkit 84l10 lock-acquire 06:52:48Z ===
+GATE-CHECK webkit 84l10 06:52:48Z — T4 khong giu lock, load5=0.54 — acquire
+vite-lock-v2: đã lấy ticket 1-1796367168337571194-471564-t8-round231 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round231 port=5390 owner_pid=471494, chờ 0s, ticket 1-1796367168337571194-471564-t8-round231)
+--- webkit 84l10 acquire exit=0 06:52:48Z ---
+=== webkit 84l10 start 06:52:48Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6931         213         143        1231        1002
+Swap:           1023         405         618
+B1-TRIGGER-199: webkit 84l10 TRIGGER elapsed=125s span=120s run_len=25 via=f run=5s..125s tag=sampleFor E4 playhead=0.733 ct=0.736 ts=2026-12-04T06:55:57.258Z (poll 06:55:59Z)
+FRESH-CONTENT-189: webkit 84l10 TRIGGER elapsed=125s span=120s run_len=25 via=f run=5s..125s tag=sampleFor E4 playhead=0.733 ct=0.736 ts=2026-12-04T06:55:57.258Z — goi diag-stall (lan 1/2, devUrl=http://127.0.0.1:5390/) 06:55:59Z
+/home/hatch/workspace/repo-1/hidden_files/round231-t8/smoke/stall-freshcontent-webkit-84l10-1796367359
+FRESH-CONTENT-189: webkit 84l10 TRIGGER elapsed=125s span=120s run_len=25 via=f run=5s..125s tag=sampleFor E4 playhead=0.733 ct=0.736 ts=2026-12-04T06:55:57.258Z — goi diag-stall (lan 2/2, devUrl=http://127.0.0.1:5390/) 07:00:01Z
+/home/hatch/workspace/repo-1/hidden_files/round231-t8/smoke/stall-freshcontent-webkit-84l10-1796367601
+--- webkit 84l10 exit=124 end 07:07:54Z live_diags=2 ---
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6950         618          93         756         983
+Swap:           1023         501         522
+[2026-12-04T07:04:42.656Z] [HB128] sampleFor E4 elapsed=650s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:04:47.657Z] [HB128] sampleFor E4 elapsed=655s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:04:52.661Z] [HB128] sampleFor E4 elapsed=660s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:04:57.666Z] [HB128] sampleFor E4 elapsed=665s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:05:02.672Z] [HB128] sampleFor E4 elapsed=670s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:05:07.676Z] [HB128] sampleFor E4 elapsed=675s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:05:12.682Z] [HB128] sampleFor E4 elapsed=680s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:05:17.683Z] [HB128] sampleFor E4 elapsed=685s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:05:22.687Z] [HB128] sampleFor E4 elapsed=690s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:05:27.691Z] [HB128] sampleFor E4 elapsed=695s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:05:32.695Z] [HB128] sampleFor E4 elapsed=700s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:05:37.699Z] [HB128] sampleFor E4 elapsed=705s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:05:42.703Z] [HB128] sampleFor E4 elapsed=711s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:05:47.708Z] [HB128] sampleFor E4 elapsed=716s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:05:52.711Z] [HB128] sampleFor E4 elapsed=721s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:05:57.716Z] [HB128] sampleFor E4 elapsed=726s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:06:02.722Z] [HB128] sampleFor E4 elapsed=731s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:06:07.726Z] [HB128] sampleFor E4 elapsed=736s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:06:12.732Z] [HB128] sampleFor E4 elapsed=741s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:06:17.733Z] [HB128] sampleFor E4 elapsed=746s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:06:22.737Z] [HB128] sampleFor E4 elapsed=751s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:06:27.741Z] [HB128] sampleFor E4 elapsed=756s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:06:32.746Z] [HB128] sampleFor E4 elapsed=761s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:06:37.752Z] [HB128] sampleFor E4 elapsed=766s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:06:42.757Z] [HB128] sampleFor E4 elapsed=771s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:06:47.763Z] [HB128] sampleFor E4 elapsed=776s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:06:52.765Z] [HB128] sampleFor E4 elapsed=781s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:06:57.771Z] [HB128] sampleFor E4 elapsed=786s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:07:02.776Z] [HB128] sampleFor E4 elapsed=791s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:07:07.780Z] [HB128] sampleFor E4 elapsed=796s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:07:12.782Z] [HB128] sampleFor E4 elapsed=801s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:07:17.786Z] [HB128] sampleFor E4 elapsed=806s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:07:22.790Z] [HB128] sampleFor E4 elapsed=811s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:07:27.794Z] [HB128] sampleFor E4 elapsed=816s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:07:32.795Z] [HB128] sampleFor E4 elapsed=821s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:07:37.799Z] [HB128] sampleFor E4 elapsed=826s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:07:42.806Z] [HB128] sampleFor E4 elapsed=831s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:07:47.810Z] [HB128] sampleFor E4 elapsed=836s n=8 lastPlayhead=0.733 lastCt=0.736 paused=false seeking=false playing=true
+[2026-12-04T07:07:48.544Z] [webkit] HARNESS/FAIL: page.evaluate: Target page, context or browser has been closed
+[2026-12-04T07:07:48.546Z] KẾT QUẢ: CÓ FAIL — xem /home/hatch/workspace/repo-1/hidden_files/round231-t8/l10-scratch/l10-webkit-loop-w1-report.json
+
+!!! webkit 84l10 TIMEOUT 124 — goi diag-stall (buoc 4)
+/home/hatch/workspace/repo-1/hidden_files/round231-t8/smoke/stall-webkit-84l10-timeout124-1796368074
+vite-lock-v2: ĐÃ NHẢ (thread=t8-round231 2026-12-04T07:07:54Z, giữ 906s)
+--- webkit 84l10 released 07:07:54Z ---
+=== webkit 85m4 lock-acquire 07:07:54Z ===
+GATE-CHECK webkit 85m4 07:07:55Z — T4 khong giu lock, load5=0.75 — acquire
+vite-lock-v2: cooldown sau nhả, chờ 14661ms trước khi lấy ticket
+vite-lock-v2: đã lấy ticket 1-1796368089749832618-476074-t8-round231 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round231 port=5490 owner_pid=471494, chờ 14s, ticket 1-1796368089749832618-476074-t8-round231)
+--- webkit 85m4 acquire exit=0 07:08:09Z ---
+=== webkit 85m4 start 07:08:09Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6982         484          94         860         951
+Swap:           1023         500         523
+--- webkit 85m4 exit=0 end 07:10:31Z live_diags=0 ---
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6617         505         100        1210        1316
+Swap:           1023         502         521
+[2026-12-04T07:08:32.438Z] [HB128] sampleFor P1-phaseA elapsed=5s n=17/100 lastCt=7.667 lastPlayhead=7.5 seeking=false
+[2026-12-04T07:08:37.438Z] [HB128] sampleFor P1-phaseA elapsed=10s n=36/100 lastCt=12.9 lastPlayhead=12.733 seeking=false
+[2026-12-04T07:08:42.438Z] [HB128] sampleFor P1-phaseA elapsed=15s n=53/100 lastCt=17.733 lastPlayhead=17.6 seeking=false
+[2026-12-04T07:08:47.437Z] [HB128] sampleFor P1-phaseA elapsed=20s n=73/100 lastCt=22.9 lastPlayhead=22.767 seeking=false
+[2026-12-04T07:08:47.701Z] [webkit] P1 PASS (không restart dư) — extraEvents=[]
+[2026-12-04T07:08:54.476Z] [HB128] sampleFor P2-phaseB elapsed=5s n=19/75 lastCt=4.233 lastPlayhead=4.167 seeking=false
+[2026-12-04T07:08:59.476Z] [HB128] sampleFor P2-phaseB elapsed=10s n=37/75 lastCt=9.381 lastPlayhead=9.233 seeking=false
+[2026-12-04T07:09:04.475Z] [HB128] sampleFor P2-phaseB elapsed=15s n=56/75 lastCt=14.5 lastPlayhead=14.367 seeking=false
+[2026-12-04T07:09:04.705Z] [webkit] P2 PASS (không restart dư) — reset lúc 2026-12-04T07:08:48.773Z (xong 703 ms), extraEvents=[]
+[2026-12-04T07:09:12.573Z] [HB128] sampleFor P3-control elapsed=5s n=19/100 lastCt=6.033 lastPlayhead=5.967 seeking=false
+[2026-12-04T07:09:17.573Z] [HB128] sampleFor P3-control elapsed=10s n=36/100 lastCt=11.1 lastPlayhead=11 seeking=false
+[2026-12-04T07:09:22.574Z] [HB128] sampleFor P3-control elapsed=15s n=55/100 lastCt=16.2 lastPlayhead=16.133 seeking=false
+[2026-12-04T07:09:27.574Z] [HB128] sampleFor P3-control elapsed=20s n=74/100 lastCt=21.2 lastPlayhead=21.133 seeking=false
+[2026-12-04T07:09:27.795Z] [webkit] P3 PASS (0 restart — phát thường ổn định) — extraEvents=[]
+[2026-12-04T07:09:31.406Z] [webkit] P4-lần1: element đồng bộ sau 2.0 s (playhead=1.467, ct=1.6)
+[2026-12-04T07:09:33.488Z] [webkit] P4-lần1 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.833, playing=true, errors=0
+[2026-12-04T07:09:36.118Z] [webkit] P4-lần2: element đồng bộ sau 2.0 s (playhead=1.333, ct=1.3)
+[2026-12-04T07:09:38.227Z] [webkit] P4-lần2 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.633, playing=true, errors=0
+[2026-12-04T07:09:43.256Z] [webkit] P4-lần3: element đồng bộ sau 4.3 s (playhead=3.9, ct=4.033)
+[2026-12-04T07:09:45.418Z] [webkit] P4-lần3 PASS — delta=+1, hạ-cánh-về-target=true, ct=4.967, playing=true, errors=0
+[2026-12-04T07:09:51.293Z] [HB128] sampleFor P5-phaseB-long elapsed=5s n=19/200 lastCt=4.593 lastPlayhead=4.367 seeking=false
+[2026-12-04T07:09:56.294Z] [HB128] sampleFor P5-phaseB-long elapsed=10s n=37/200 lastCt=9.333 lastPlayhead=9.2 seeking=false
+[2026-12-04T07:10:01.294Z] [HB128] sampleFor P5-phaseB-long elapsed=15s n=56/200 lastCt=14.572 lastPlayhead=14.333 seeking=false
+[2026-12-04T07:10:06.294Z] [HB128] sampleFor P5-phaseB-long elapsed=20s n=76/200 lastCt=19.467 lastPlayhead=19.3 seeking=false
+[2026-12-04T07:10:11.295Z] [HB128] sampleFor P5-phaseB-long elapsed=25s n=95/200 lastCt=24.333 lastPlayhead=24.2 seeking=false
+[2026-12-04T07:10:16.295Z] [HB128] sampleFor P5-phaseB-long elapsed=30s n=115/200 lastCt=29.526 lastPlayhead=29.3 seeking=false
+[2026-12-04T07:10:21.296Z] [HB128] sampleFor P5-phaseB-long elapsed=35s n=139/200 lastCt=29.9 lastPlayhead=30 seeking=false
+[2026-12-04T07:10:26.295Z] [HB128] sampleFor P5-phaseB-long elapsed=40s n=163/200 lastCt=29.9 lastPlayhead=30 seeking=false
+[2026-12-04T07:10:26.382Z] [webkit] P5 PASS (không restart dư trong 40 s sau reset) — seek kẹt dài nhất 0 mẫu (~0.0 s), extraEvents=[]
+[2026-12-04T07:10:27.527Z] KẾT QUẢ: KHÔNG FAIL — xem /home/hatch/workspace/repo-1/hidden_files/round231-t8/m4-scratch/m4-webkit-w7-report.json
+
+vite-lock-v2: ĐÃ NHẢ (thread=t8-round231 2026-12-04T07:10:31Z, giữ 142s)
+--- webkit 85m4 released 07:10:31Z ---
+=== webkit 86n2-hb128 lock-acquire 07:10:31Z ===
+GATE-CHECK webkit 86n2-hb128 07:10:31Z — T4 khong giu lock, load5=1.43 — acquire
+vite-lock-v2: cooldown sau nhả, chờ 14766ms trước khi lấy ticket
+vite-lock-v2: đã lấy ticket 1-1796368246242747317-477050-t8-round231 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round231 port=5490 owner_pid=471494, chờ 15s, ticket 1-1796368246242747317-477050-t8-round231)
+--- webkit 86n2-hb128 acquire exit=0 07:10:46Z ---
+=== webkit 86n2-hb128 start 07:10:46Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6709         402         101        1221        1224
+Swap:           1023         501         522
+B1-TRIGGER-199: webkit 86n2-hb128 TRIGGER elapsed=125s span=120s run_len=25 via=wd run=5s..125s tag=waitForPlaySync P4-lần1 playhead=0.233 ct=0.233 ts=2026-12-04T07:14:06.581Z (poll 07:14:08Z)
+FRESH-CONTENT-189: webkit 86n2-hb128 TRIGGER elapsed=125s span=120s run_len=25 via=wd run=5s..125s tag=waitForPlaySync P4-lần1 playhead=0.233 ct=0.233 ts=2026-12-04T07:14:06.581Z — goi diag-stall (lan 1/2, devUrl=http://127.0.0.1:5490/) 07:14:08Z
+/home/hatch/workspace/repo-1/hidden_files/round231-t8/smoke/stall-freshcontent-webkit-86n2-hb128-1796368448
+FRESH-CONTENT-189: webkit 86n2-hb128 TRIGGER elapsed=125s span=120s run_len=25 via=wd run=5s..125s tag=waitForPlaySync P4-lần1 playhead=0.233 ct=0.233 ts=2026-12-04T07:14:06.581Z — goi diag-stall (lan 2/2, devUrl=http://127.0.0.1:5490/) 07:18:10Z
+/home/hatch/workspace/repo-1/hidden_files/round231-t8/smoke/stall-freshcontent-webkit-86n2-hb128-1796368690
