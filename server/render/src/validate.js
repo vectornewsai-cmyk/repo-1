@@ -258,8 +258,9 @@ function validateSpec(spec) {
       err(`${tw}.kind`, `phải là "video" | "audio" | "text" | "sticker" | "image", nhận được: ${JSON.stringify(track.kind)}`);
       continue;
     }
-    // R1-054: track controls — 3 flag boolean tùy chọn.
-    for (const flag of ["muted", "locked", "hidden"]) {
+    // R1-054: track controls — 4 flag boolean tùy chọn (solo thêm đợt 213 P1:
+    // phải là boolean như muted; render áp mặt nạ solo theo effectiveTrackMuted).
+    for (const flag of ["muted", "locked", "hidden", "solo"]) {
       if (track[flag] !== undefined && typeof track[flag] !== "boolean") {
         err(`${tw}.${flag}`, "phải là boolean");
       }
@@ -268,6 +269,13 @@ function validateSpec(spec) {
     if (track.volume !== undefined &&
         (!isFiniteNumber(track.volume) || track.volume < 0 || track.volume > 2)) {
       err(`${tw}.volume`, `phải trong khoảng 0..2, nhận được: ${track.volume}`);
+    }
+    // Đợt 212 P1: track pan (-1..1, mặc định 0) — pan mặc định cho mọi clip
+    // trên track, CỘNG rồi kẹp với clip.pan (effectivePan, không phải thắng).
+    // Áp cho track audio + audio kế thừa của track video; track hình khác bỏ qua.
+    if (track.pan !== undefined &&
+        (!isFiniteNumber(track.pan) || track.pan < -1 || track.pan > 1)) {
+      err(`${tw}.pan`, `phải trong khoảng -1..1, nhận được: ${track.pan}`);
     }
     if (track.kind === "audio" && track.hidden === true) {
       warn(tw, "hidden không có tác dụng với track audio (chỉ mute mới tắt tiếng)");
@@ -694,6 +702,9 @@ function validateClip(track, clip, where, err, warn, projectFps) {
       for (const m of validateAudioEffects(clip.audioEffects))
         err(where, m);
     }
+    // Đợt 212 P1: clip pan cho tiếng kế thừa (-1..1, thắng track.pan).
+    if (clip.pan !== undefined && (!isFiniteNumber(clip.pan) || clip.pan < -1 || clip.pan > 1))
+      err(where, `pan phải trong khoảng -1..1, nhận được: ${clip.pan}`);
   }
 
   if (track.kind === "sticker") {
@@ -761,6 +772,9 @@ function validateClip(track, clip, where, err, warn, projectFps) {
     const vol = clip.volume === undefined ? 1 : clip.volume;
     if (!isFiniteNumber(vol) || vol < 0 || vol > 1)
       err(where, `volume phải trong khoảng 0..1, nhận được: ${clip.volume}`);
+    // Đợt 212 P1: clip pan (-1..1, mặc định 0 = giữa; thắng track.pan).
+    if (clip.pan !== undefined && (!isFiniteNumber(clip.pan) || clip.pan < -1 || clip.pan > 1))
+      err(where, `pan phải trong khoảng -1..1, nhận được: ${clip.pan}`);
     for (const key of ["fadeIn", "fadeOut"]) {
       const f = clip[key] === undefined ? 0 : clip[key];
       if (!isFiniteNumber(f) || f < 0)

@@ -83,7 +83,7 @@ const { buildSpeedRampVideo, buildSpeedRampAudio, buildMotionPostChain } = requi
 const { buildFitChain } = require("./fitChain");
 // Phase 9 đợt 8 S2: slow-mo mượt / nội suy frame / motion blur (chỉ nhánh thường).
 const { buildMotionChain } = require("./motion");
-const { buildGainFilter, buildNormalizeFilter } = require("./audiomix");
+const { buildGainFilter, buildPanFilter, buildNormalizeFilter } = require("./audiomix");
 // Đợt 50 F1: sanitize keyframe array ở cổng render (mirror cổng load web
 // đợt 49 E4) — xem keyframeSanitize.js; nối vào main() trước flatten + validate.
 const { sanitizeKeyframeArrays } = require("./keyframeSanitize");
@@ -1242,6 +1242,14 @@ function buildFilterGraph(spec, ctx) {
   // (tắt / track giọng không tìm thấy / không phải audio / bị muted / trống
   // / không có nhánh nhạc) → filtergraph Y HỆT cũ, chỉ khác 1 cảnh báo stderr.
   // Param sai khoảng → fail fast (throw), không im lặng render sai.
+  // Đợt 213 P1 — Solo render (mirror effectiveTrackMuted, video-spec/audio.ts,
+  // P2-212; y hệt preview.tsx:5553): anySolo tính trên TOÀN BỘ tracks; track
+  // bị câm hiệu dụng khi muted, hoặc có track khác solo mà track này không
+  // solo; track vừa solo vừa muted vẫn câm. Solo chỉ là công tắc NGHE: chỉ
+  // áp cho ÂM THANH (track audio + audio kế thừa của video); hình video vẫn
+  // render bình thường. Không solo nào bật → mặt nạ = muted, y hệt cũ.
+  const anySolo = spec.tracks.some((t) => t.solo);
+  const isTrackAudiblyMuted = (t) => !!t.muted || (anySolo && !t.solo);
   const ducking = spec.ducking;
   let duckingActive = false;
   const voiceSeg = [];
@@ -1261,12 +1269,13 @@ function buildFilterGraph(spec, ctx) {
     dkNum("attackMs", 0.1, 2000);
     dkNum("releaseMs", 10, 9000);
     dkNum("duckAmountDb", 0, 24);
+    dkNum("sidechainHpHz", 0, 2000);
     if (dkErrs.length > 0)
       throw new Error(`audio ducking không hợp lệ:\n  - ${dkErrs.join("\n  - ")}`);
     const vt = spec.tracks.find((t) => t.id === ducking.voiceTrackId);
     if (!vt) console.error(`⚠️  ducking: không tìm thấy track giọng "${ducking.voiceTrackId}" → bỏ qua ducking, render mix cũ`);
     else if (vt.kind !== "audio") console.error(`⚠️  ducking: track giọng "${ducking.voiceTrackId}" không phải track audio (kind="${vt.kind}") → bỏ qua ducking, render mix cũ`);
-    else if (vt.muted) console.error(`⚠️  ducking: track giọng "${ducking.voiceTrackId}" đang bị muted → bỏ qua ducking, render mix cũ`);
+    else if (isTrackAudiblyMuted(vt)) console.error(`⚠️  ducking: track giọng "${ducking.voiceTrackId}" đang bị muted/solo-mask → bỏ qua ducking, render mix cũ`);
     else if (!vt.clips || vt.clips.length === 0) console.error(`⚠️  ducking: track giọng "${ducking.voiceTrackId}" không có clip → bỏ qua ducking, render mix cũ`);
     else duckingActive = true;
   }
@@ -1288,7 +1297,9 @@ function buildFilterGraph(spec, ctx) {
   // Phase 7 P3: thêm trackVolume (nhân vào gain) + speed ramp (segment concat)
   // + gain expression (volumeKeyframes / fade cong). Không ramp, không keyframes,
   // không fade cong → chain cũ 100% (volume + afade tĩnh).
-  const buildAudioChain = (streamRef, clip, label, trackVolume = 1, branchSeg, pitchDone = false) => {
+  // Đợt 212 P1: thêm trackPan — pan hiệu dụng cộng-kẹp theo effectivePan
+  // (video-spec/audio.ts, P2-212): eff = clamp(clip.pan + track.pan).
+  const buildAudioChain = (streamRef, clip, label, trackVolume = 1, branchSeg, pitchDone = false, trackPan = 0) => {
     const a = lbl(label);
     const isRamp = clip.speedKeyframes && clip.speedKeyframes.keyframes &&
       clip.speedKeyframes.keyframes.length > 0;
@@ -1321,6 +1332,10 @@ function buildFilterGraph(spec, ctx) {
       if ((clip.fadeOut ?? 0) > EPS)
         chain += `,afade=t=out:st=${num(clip.duration - clip.fadeOut)}:d=${num(clip.fadeOut)}`;
     }
+    // Đợt 212 P1: pan (sau gain, trước adelay) — null khi pan ≈ 0 nên chain
+    // cũ không đổi một ký tự khi không dùng pan.
+    const panFilter = buildPanFilter(clip.pan, trackPan);
+    if (panFilter) chain += `,${panFilter}`;
     chain += `,adelay=${Math.round(clip.start * 1000)}:all=1[${a}]`;
     fc.push(chain);
     aseg.push(`[${a}]`);
@@ -1328,15 +1343,16 @@ function buildFilterGraph(spec, ctx) {
     // fallback về mix cũ khi ducking không kích hoạt được).
     if (branchSeg) branchSeg.push(`[${a}]`);
   };
-  // R1-054: track audio bị muted → bỏ qua toàn bộ (câm).
+  // R1-054 + đợt 213 P1: track audio bị câm hiệu dụng (muted hoặc solo-mask)
+  // → bỏ qua toàn bộ (câm). Không solo nào bật → y hệt cũ.
   // Ducking: track giọng → voiceSeg, các track audio còn lại → musicSeg.
-  for (const track of spec.tracks.filter((t) => t.kind === "audio" && !t.muted)) {
+  for (const track of spec.tracks.filter((t) => t.kind === "audio" && !isTrackAudiblyMuted(t))) {
     for (const clip of track.clips) {
       const idx = mediaIndex.get(absOf(clip.src));
       const sref = audioStreamRefFor(clip, absOf(clip.src), idx);
       buildAudioChain(sref.ref, clip, "ac", track.volume ?? 1,
         duckingActive ? (track.id === ducking.voiceTrackId ? voiceSeg : musicSeg) : undefined,
-        sref.pitchDone);
+        sref.pitchDone, track.pan ?? 0);
     }
   }
   // Audio inherit từ video clip (R1-015).
@@ -1349,8 +1365,9 @@ function buildFilterGraph(spec, ctx) {
     if (!probe || !probe.streams) return false;
     return probe.streams.some((s) => s.codec_type === "audio");
   };
-  // R1-054: track video bị muted → bỏ qua audio kế thừa (vẫn render hình ở trên).
-  for (const track of spec.tracks.filter((t) => t.kind === "video" && !t.muted)) {
+  // R1-054 + đợt 213 P1: track video bị câm hiệu dụng (muted hoặc solo-mask)
+  // → bỏ qua audio kế thừa (vẫn render hình ở trên).
+  for (const track of spec.tracks.filter((t) => t.kind === "video" && !isTrackAudiblyMuted(t))) {
     for (const clip of track.clips) {
       const mode = clip.sourceAudioMode ?? "inherit";
       if (mode === "mute") continue;
@@ -1366,7 +1383,7 @@ function buildFilterGraph(spec, ctx) {
       const idx = mediaIndex.get(abs);
       const sref = audioStreamRefFor(clip, abs, idx);
       // Ducking: audio kế thừa của video luôn thuộc nhánh nhạc.
-      buildAudioChain(sref.ref, clip, "va", track.volume ?? 1, duckingActive ? musicSeg : undefined, sref.pitchDone);
+      buildAudioChain(sref.ref, clip, "va", track.volume ?? 1, duckingActive ? musicSeg : undefined, sref.pitchDone, track.pan ?? 0);
     }
   }
   let aout;
@@ -1378,6 +1395,20 @@ function buildFilterGraph(spec, ctx) {
     // DUCKING: music mix + voice mix → sidechaincompress → amix lại với voice.
     // Cả 2 nhánh đều apad tới D: nếu 1 nhánh hết sớm, sidechain sẽ EOF và
     // cắt luôn đầu ra — apad giữ cả 2 nhánh dài đúng D như mix cũ.
+    // Đợt 234 (F-232-P1-2): nhánh NHẠC apad tới D+0,3 s TRƯỚC sidechaincompress
+    // rồi atrim về D SAU nó — sidechaincompress (FFmpeg af_sidechaincompress.c
+    // activate(): nb_samples = min(fifo[0], fifo[1]), KHÔNG xả fifo thừa lúc
+    // EOF, uninit() chỉ free fifo) làm rơi 75–245 ms cuối của [ddk] (lượng tử
+    // 3.600 + 4.080×k mẫu, đo đợt 233: [ddk] cắt 6/10); đệm 0,3 s đẩy phần rơi
+    // vào vùng đệm, atrim khôi phục đúng D.
+    // Đợt 235 (mở rộng fix, chẩn đoán G đợt 234): chỉ đệm nhạc GIẢM RÕ nhưng
+    // chưa về 0 ([ddk] cắt 2/10, full-mix bước 1/10) — phần rơi vẫn có thể rơi
+    // vào vùng [0, D] khi sidechain (giọng, hết ở D) EOF trước. Đệm CẢ nhánh
+    // GIỌNG tới D+0,3 (như biến thể G đợt 234: [ddk] đủ 10/10 ở đo nhánh);
+    // atrim về D SAU sidechaincompress + atrim của amix cuối vẫn khôi phục
+    // đúng D (nhánh giọng [dvo] 4,3 s vào amix cuối có apad D + atrim D riêng).
+    // Trong [0, D] tín hiệu sidechain không đổi (đệm chỉ thêm câm sau D) nên
+    // độ sâu ducking phẳng không đổi — E23 kiểm lại ở 235.
     const mus = lbl("dmus");
     const voi = lbl("dvoi");
     const dk = lbl("ddk");
@@ -1395,28 +1426,42 @@ function buildFilterGraph(spec, ctx) {
     // (1-mix) phần dry → giảm đúng duckAmountDb. Đây là mức trần xấp xỉ,
     // không phải knee cứng — xem DUCKING_LIMITS.md.
     const mix = 1 - Math.pow(10, -(ducking.duckAmountDb ?? 12) / 20);
-    const branch = (seg, label) => {
+    const branch = (seg, label, padDur, trim) => {
       fc.push(
-        `${seg.join("")}amix=inputs=${seg.length}:duration=longest:dropout_transition=0,` +
-        `apad=whole_dur=${num(D)},atrim=0:${num(D)},aresample=48000,` +
+        `${seg.join("")}amix=inputs=${seg.length}:duration=longest:dropout_transition=0:normalize=0,` +
+        `apad=whole_dur=${num(padDur)}${trim ? `,aselect='gte(t,0)*lte(t,${num(D)})'` : ""},aresample=48000,` +
         `aformat=sample_fmts=fltp:channel_layouts=stereo[${label}]`
       );
       return `[${label}]`;
     };
-    const musRef = branch(musicSeg, mus);
-    const voiRef = branch(voiceSeg, voi);
+    // Nhánh nhạc + nhánh giọng: cả hai đều đệm tới D+0,3 (không atrim ở đây —
+    // atrim về D nằm SAU sidechaincompress, xem dưới; amix cuối atrim riêng).
+    const musRef = branch(musicSeg, mus, D + 0.3, false);
+    const voiRef = branch(voiceSeg, voi, D + 0.3, false);
     // Nhánh giọng dùng 2 lần (sidechain + mix cuối) → bắt buộc asplit,
     // vì 1 label output của FFmpeg chỉ được tiêu thụ 1 lần.
     const voiSc = lbl("dvs");
     const voiOut = lbl("dvo");
     fc.push(`${voiRef}asplit=2[${voiSc}][${voiOut}]`);
+    // Đợt 236 P1 — sidechain EQ (highpass trên bản sao sidechain):
+    // sidechainHpHz > 0 → lọc highpass bản sao sidechain TRƯỚC
+    // sidechaincompress, chỉ ảnh hưởng detector (không động tới [dvo] mix
+    // cuối, không động tới giọng phẳng). Mặc định 0 = tắt → graph y hệt cũ
+    // (không thêm filter). Dải 0..2000 Hz — xem DUCKING_LIMITS.md §12.
+    const hpHz = ducking.sidechainHpHz ?? 0;
+    let scInput = `[${voiSc}]`;
+    if (hpHz > 0) {
+      const scHp = lbl("dsh");
+      fc.push(`[${voiSc}]highpass=f=${num(hpHz)}[${scHp}]`);
+      scInput = `[${scHp}]`;
+    }
     fc.push(
-      `${musRef}[${voiSc}]sidechaincompress=threshold=${num(th)}:ratio=${num(ratio)}:` +
-      `attack=${num(atk)}:release=${num(rel)}:mix=${num(mix)}[${dk}]`
+      `${musRef}${scInput}sidechaincompress=threshold=${num(th)}:ratio=${num(ratio)}:` +
+      `attack=${num(atk)}:release=${num(rel)}:mix=${num(mix)},aselect='gte(t,0)*lte(t,${num(D)})'[${dk}]`
     );
     fc.push(
-      `[${dk}][${voiOut}]amix=inputs=2:duration=longest:dropout_transition=0,` +
-      `apad=whole_dur=${num(D)},atrim=0:${num(D)}${normChain}[${mixed}]`
+      `[${dk}][${voiOut}]amix=inputs=2:duration=longest:dropout_transition=0:normalize=0,` +
+      `apad=whole_dur=${num(D)},aselect='gte(t,0)*lte(t,${num(D)})'${normChain}[${mixed}]`
     );
     aout = `[${mixed}]`;
   } else {
@@ -1428,8 +1473,8 @@ function buildFilterGraph(spec, ctx) {
     const normFilter = buildNormalizeFilter(ctx.normalize || null);
     const normChain = normFilter ? `,${normFilter}` : "";
     fc.push(
-      `${aseg.join("")}amix=inputs=${aseg.length}:duration=longest:dropout_transition=0,` +
-      `apad=whole_dur=${num(D)},atrim=0:${num(D)}${normChain}[${mixed}]`
+      `${aseg.join("")}amix=inputs=${aseg.length}:duration=longest:dropout_transition=0:normalize=0,` +
+      `apad=whole_dur=${num(D)},aselect='gte(t,0)*lte(t,${num(D)})'${normChain}[${mixed}]`
     );
     aout = `[${mixed}]`;
   }

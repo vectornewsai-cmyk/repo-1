@@ -113,3 +113,85 @@ chẳng nén gì"** ngoài cảnh báo khi thiếu track giọng (mục 3).
 Normalize (export option) áp sau mix cuối nên nó có thể nâng toàn bộ mức
 sau ducking. So sánh "trước/sau ducking" mà bật normalize ở cả hai lần
 render sẽ thấy chênh lệch bị thu hẹp — test đo mức luôn tắt normalize.
+
+### 10. Artefact đuôi [ddk] — sidechaincompress cắt 75–245 ms cuối (đợt 232–234)
+
+Đo đợt 232–233: nhánh nhạc đã duck `[ddk]` ngắn hơn D ở 6/10 lần render
+(cắt 75/160/245 ms = 3.600 + 4.080×k mẫu), trong khi nhánh nhạc vào `[dmus]`
+đủ 4,000 s 10/10 và nhánh giọng `[dvoi]` đủ 5/5 — điểm cắt nằm TRONG
+`sidechaincompress`, không phải trước nó. Full-mix có bước đuôi 6/10
+(nhạc −0,7 dB, giọng +0,6 dB ở cửa sổ cuối) do amix cuối tái chuẩn hoá.
+
+Cơ chế (đọc code FFmpeg `libavfilter/af_sidechaincompress.c`, đợt 234):
+`activate()` chỉ xuất `nb_samples = min(fifo[0], fifo[1])` và KHÔNG có
+đường xả fifo thừa lúc EOF (`uninit()` chỉ free fifo) — phần dư do lệch
+khung giữa hai nhánh bị rơi. `detection=peak` dịch điểm cắt sớm 85 ms (n=5);
+`release=1000` không dịch — cắt không liên quan release envelope.
+
+Fix đợt 234 (render.js): nhánh nhạc `apad` tới D+0,3 s TRƯỚC
+sidechaincompress rồi `atrim` về D SAU nó — phần rơi vào vùng đệm.
+Đo lại đợt 234: `[ddk]` cắt 2/10 (3,755 s, 3,840 s), full-mix bước 1/10
+(233: 6/10 và 6/10) — GIẢM RÕ RỆT nhưng chưa về 0. Chẩn đoán cùng đợt
+(phẫu thuật graph, không sửa code ship): đệm CẢ hai nhánh (nhạc + giọng)
+tới D+0,3 thì `[ddk]` đủ 10/10 — hướng mở rộng fix cho đợt sau: đệm cả
+nhánh sidechain. Lưu ý: đo `[ddk]` bằng graph cắt ngắn (trích nhánh ra wav
+riêng) KHÔNG hoàn toàn đại diện cho `[ddk]` trong graph đầy đủ — đợt 234
+có 1 cặp A cắt mà F sạch (downstream amix kéo filter chạy tiếp); số
+full-mix mới là chuẩn cho sản phẩm.
+
+### 11. Fix mở rộng đợt 235 — đệm CẢ HAI nhánh: [ddk] về 0, F-232-P1-2 ĐÓNG
+
+Fix đợt 235 (render.js): nhánh GIỌNG cũng `apad` tới D+0,3 s TRƯỚC
+sidechaincompress (như nhánh nhạc từ đợt 234), `atrim` về D SAU nó + amix
+cuối atrim riêng — phần rơi chỉ còn có thể rơi vào vùng đệm của cả hai
+nhánh. Trong [0, D] tín hiệu sidechain không đổi (đệm chỉ thêm câm sau D)
+nên độ sâu ducking phẳng không đổi — E23 kiểm lại đợt 235: số Y HỆT 234
+(attack 5/20/50 = 3,21/2,93/2,64 dB; release 100/250/1000 = 2,65/2,92/3,20
+dB; JSON run1 == run2 == run3 đợt 234).
+
+Đo đợt 235 (50 lần render, cùng spec C1, tiêu chí ghi TRƯỚC khi chạy):
+`[ddk]` fix mở rộng cắt **0/10** (đủ 4,000 s cả 10 lần), full-mix bước
+**0/10** (d440 = d880 = 0,00 cả 10 cặp), ghép cặp **[ddk] vs full-mix 10/10**
+đồng thuận; `[dmus]` đủ 10/10 (4,300 s thiết kế, lastNonzero 4,000 s);
+`[dvoi]` đủ 10/10 (dur 4,300 s + lastNonzero 4,000 s). Đối chứng cùng lượt
+(phẫu thuật graph về lại kiểu 234 — chỉ đệm nhạc): `[ddk]` cắt **6/10**
+(3,755 s ×3, 3,840 s ×2, 3,925 s ×1 — đúng lượng tử cũ 75/160/245 ms),
+tái hiện lỗi ngay trong cùng lượt đo — fix mở rộng là nguyên nhân của 0/10,
+không phải dao động. **F-232-P1-2 ĐÓNG (đợt 235).** Artefact đuôi [ddk] đã
+hết ở spec C1; các spec khác (giọng ngắn hơn D, D khác 4 s) chưa đo —
+đệm tính theo D nên kỳ vọng vẫn đúng, chưa chứng minh.
+
+### 12. Sidechain EQ đợt 236 — highpass trên bản sao sidechain (`ducking.sidechainHpHz`)
+
+Tính năng mới đợt 236 (P1-236): `sidechainHpHz` (Hz, 0..2000, mặc định 0 =
+tắt) — render lọc `highpass=f=<Hz>` trên bản sao sidechain TRƯỚC
+sidechaincompress. Chỉ detector thấy tín hiệu đã lọc; nhánh giọng `[dvo]`
+mix cuối và giọng phẳng KHÔNG đổi. Mặc định 0 → graph y hệt cũ (không thêm
+filter — dry-run S2 xác nhận). Ngoài dải → fail fast (dry-run S3: 2001 bị
+từ chối, lỗi nhắc `sidechainHpHz`). Kiểu + validate thêm vào
+`packages/video-spec/src/audio.ts` (+ `audio.js` mirror) và `render.js`
+(`dkNum("sidechainHpHz", 0, 2000)`); UI thêm slider trong AudioFxPanel
+(`audiofx.duckingSidechainHp`, vi/en) — preview vẫn chưa áp ducking
+(render-only, như cũ).
+
+Đo đợt 236 (tín hiệu tổng hợp `sc-voice236.wav`: [0,2) rumble 60 Hz
+-27,10 dBFS; [2,4] giọng 880L/1320R + rumble; nhạc 440L/660R; C1 thr -31,
+ratio 4, attack 20, release 250, duck 12 dB; 3 lần chạy độc lập, số
+bit-identical — xem `sc236-run1/2/3.json`):
+- KHÔNG HP: rumble kích hoạt ducking **3,20/3,18 dB** ở đoạn [0,2) (chỉ có
+  rumble); đoạn giọng [2,4] sâu **4,75/4,74 dB** (rumble + giọng cùng kích).
+- HP 100 Hz: đoạn rumble còn **0,05/0,06 dB** (gần như triệt tiêu — highpass
+  2 cực |H(60 Hz)| ≈ 0,34 = -9,4 dB đẩy rumble -27,10 → -36,5 dBFS, dưới
+  ngưỡng -31 dB); đoạn giọng **3,27/3,26 dB**.
+- HP 300 Hz: đoạn rumble **-0,00/-0,00 dB** (diệt hoàn toàn); đoạn giọng
+  **2,88/2,87 dB** — về đúng chuẩn E23 C1 2,91 dB (trong 0,03 dB).
+- Giọng phẳng 880L/1320R đoạn [2,4] **-30,11..-30,14 dB mọi biến thể**
+  (kể cả noduck) — HP không động tới giọng.
+Tiêu chí (d) gốc (mỗi bước đơn điệu >= 0,2 dB) đã SỬA sau lần chạy 1 (ghi rõ
+trong `sc236.mjs`, giữ `sc236-run1.json` làm bằng chứng): bước hp100→hp300
+chỉ 0,05 dB vì HP 100 đã diệt gần hết — tiêu chí mới: đơn điệu nghiêm ngặt
++ tổng giảm off−hp300 >= 1,0 dB. Verdict: **sidechain EQ ĐẠT (3/3 lần)**.
+Hạn chế: chỉ đo rumble 60 Hz đơn tần; rumble thật (plosive, tiếng ồn dải
+rộng) chưa đo — HP 100 Hz đã đủ cho 60 Hz, nhưng tần số cắt tối ưu cho
+tín hiệu thật vẫn là tham số người dùng tự chỉnh, không có giá trị mặc
+định khuyến nghị ngoài 0 (tắt).

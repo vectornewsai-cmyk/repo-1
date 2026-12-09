@@ -28,8 +28,15 @@ hạn dưới đây đều là hành vi thật của `nested.js` + điểm nối
   `captionOf.clipId` trong cùng đợt mở rộng được viết lại theo.
 - Audio trong project con: clip audio con được làm phẳng như clip media
   (kể cả `in`/`speed`/fade rút ngắn theo phần bị cắt) và trộn bằng `amix`
-  hiện có — đã test ở cấp flatten (fadeOut rút ngắn), chưa test render MP4
-  có tiếng lồng nhau (xem "Chưa đo").
+  hiện có — **ĐÃ ĐO RA MP4 THẬT đợt 240 P1** (xem dưới): nested vs phẳng
+  viết tay cho ra MP4 byte-identical (audio MD5 giống hệt, RMS Δ 0,0000 dB).
+- **Ducking trỏ vào track trong project con — ĐÃ HỖ TRỢ từ đợt 240 P1**
+  (`flattenSpecForRender` remap `ducking.voiceTrackId` sang id track phẳng
+  `<nestedId>__<subTrackId>`, kèm lineage nguồn gốc track; xem
+  `test_nested_duck240.js` 17/17 + đo MP4 thật §B LIMITS đợt 240 P1).
+  Quy tắc: track phẳng trùng id mà là audio thì giữ nguyên (outer thắng);
+  trùng id nhưng không phải audio thì remap vào track con; nhiều ứng viên
+  → throw mơ hồ; không ứng viên → giữ nguyên, render.js cảnh báo như cũ.
 - Spec phẳng cũ: `hasNestedClips === false` nên không đi qua nhánh flatten —
   `flattenSpecForRender(spec_phẳng)` deep-equal chính spec đó (test A4),
   render phẳng và dry-run phẳng vẫn chạy như cũ (test B10).
@@ -50,9 +57,15 @@ với message rõ ràng, thay vì render ra video sai:
   `transitionIn`/`transitionOut` type `"fade"` (nối qua biên bằng fade
   opacity; type khác vẫn throw).
 - **Clip con bị cắt bên trái hoặc phát ở `speed != 1` mà mang "đồ gắn theo
-  thời gian"**: keyframes `animations`, `track` (motion tracking),
-  `speedKeyframes`, `karaoke`, `volumeKeyframes`. Thời gian của chúng tính
-  từ đầu clip nên dịch/scale cần nội suy lại — chưa làm.
+  thời gian" — ĐÃ HỖ TRỢ từ đợt 241 (chỉ còn ramp + đồ gắn thời gian là
+  fail)**: keyframes `animations`, `track` (motion tracking), `mask`,
+  `karaoke`, `volumeKeyframes` được dịch theo `t' = (t − cắt trái)/speed`
+  (tốc độ hằng), keyframe trước cửa sổ được nội suy tại mép cắt và chèn
+  keyframe biên t' = 0 (easing-aware cho {t,v}, tuyến tính cho track/mask);
+  cắt phải giữ 1 keyframe hold t = 0 khi mọi keyframe vượt quá duration
+  mới (test `test_nested_shift241.js` 17/17). **Ramp (`speedKeyframes`
+  biến thiên) + đồ gắn thời gian VẪN fail-fast** (τ phi tuyến — easing
+  giữa các keyframe sẽ méo), kể cả lá nằm dưới tổ tiên ramp.
 - **Clip media có `reverse` mà bị cửa sổ cắt** (trái hoặc phải): thứ tự đảo
   làm công thức `in'` sai. Clip reverse KHÔNG bị cắt thì giữ nguyên.
 - **Transition qua biên clip lồng nhau — ĐÃ HỖ TRỢ từ R3 (chỉ type
@@ -86,10 +99,6 @@ với message rõ ràng, thay vì render ra video sai:
   không claim con số. Render MP4 sau flatten chạy đúng tốc độ pipeline cũ
   (không có overhead riêng — flatten xong thì graph FFmpeg giống hệt project
   phẳng tương đương, chỉ khác tên track/label nội bộ).
-- **Audio lồng nhau ra MP4 thật**: mới chỉ test flatten (số học `in`/`fade`),
-  chưa render MP4 có track audio con để đo waveform/duration thực tế.
-  `ducking.voiceTrackId` trỏ vào track con cũng KHÔNG được remap (id track
-  mới khác id gốc) nên ducking không nhắm vào trong project con được.
 - **Mask/effect áp cho toàn bộ sequence**: chưa hỗ trợ (throw, xem trên) —
   muốn hiệu ứng toàn sequence thì gắn effect cho từng clip con thay vì cho
   clip lồng nhau.

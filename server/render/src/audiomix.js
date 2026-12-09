@@ -128,6 +128,50 @@ function buildGainFilter(clip, trackVolume = 1) {
 }
 
 /**
+ * Đợt 212 P1 — Pan stereo phía render (Audio Mixer).
+ *
+ * Luật pan = equal-power, Y HỆT Web Audio StereoPannerNode (chuẩn W3C) mà
+ * preview dùng (P2-212 nối StereoPannerNode phía preview theo cùng luật):
+ *   gL = cos((pan+1)·π/4), gR = sin((pan+1)·π/4), pan ∈ [-1, 1].
+ *   pan=-1 → (1, 0) trái hoàn toàn; pan=0 → (0.7071, 0.7071);
+ *   pan=+1 → (0, 1) phải hoàn toàn.
+ * Vì pan=0 vẫn có gain 0.7071 mỗi kênh, buildPanFilter TRẢ NULL khi pan
+ * hiệu dụng ≈ 0 — KHÔNG được áp filter lúc pan=0 (kẻo mất -3 dB vô cớ).
+ * Pan hiệu dụng: CỘNG rồi kẹp (theo effectivePan trong video-spec/audio.ts,
+ * do P2-212 định nghĩa): eff = clamp(clampPan(clip.pan) + clampPan(track.pan)).
+ * KHÔNG override, KHÔNG nhân (nhân với mặc định 0 sẽ xóa pan của clip).
+ * Pan là filter TĨNH theo clip (không keyframe pan đợt này); áp SAU gain
+ * (volume/keyframes/fade) và TRƯỚC adelay. Dùng filter `pan` với hệ số
+ * hằng — không trộn chéo kênh (c0 chỉ nhân c0, c1 chỉ nhân c1). Hệ số hằng
+ * chính là equal-power nên đầu ra tuân đúng luật StereoPannerNode (không
+ * có "luật linear của filter pan" — filter `pan` không có luật pan riêng,
+ * nó chỉ áp hệ số được cho; xem §4 LIMITS P1-212 để biết số đo đối chiếu).
+ */
+function panGains(pan) {
+  const p = Math.min(1, Math.max(-1, Number.isFinite(pan) ? pan : 0));
+  const a = ((p + 1) * Math.PI) / 4;
+  return { left: Math.cos(a), right: Math.sin(a) };
+}
+
+/**
+ * Dựng filter `pan=stereo|c0=gL*c0|c1=gR*c1` cho 1 clip.
+ * @param {number|undefined} clipPan clip.pan (-1..1, undefined = không khai)
+ * @param {number} trackPan track.pan (mặc định 0)
+ * @returns {string|null} chuỗi filter (chưa có dấu phẩy đầu) hoặc null khi pan ≈ 0.
+ */
+function buildPanFilter(clipPan, trackPan = 0) {
+  const clampPan = (v) => {
+    const n = typeof v === "number" && Number.isFinite(v) ? v : 0;
+    return Math.min(1, Math.max(-1, n));
+  };
+  // Cộng-kẹp theo effectivePan (video-spec/audio.ts, P2-212).
+  const p = Math.min(1, Math.max(-1, clampPan(clipPan) + clampPan(trackPan)));
+  if (Math.abs(p) <= 1e-9) return null;
+  const { left, right } = panGains(p);
+  return `pan=stereo|c0=${ffNum(left)}*c0|c1=${ffNum(right)}*c1`;
+}
+
+/**
  * Filter normalize áp sau amix (trên stream đã mix).
  * @param {object} opts { mode: "loudnorm"|"dynaudnorm", target?: number, tp?: number, lra?: number }
  * @returns {string|null} chuỗi filter (không có dấu phẩy đầu) hoặc null nếu off.
@@ -153,6 +197,8 @@ module.exports = {
   buildVolumeInterpExpr,
   needsGainExpr,
   buildGainFilter,
+  buildPanFilter,
+  panGains,
   buildNormalizeFilter,
 };
 
@@ -168,6 +214,11 @@ if (require.main === module) {
   };
   console.log(buildGainFilter(clip, 0.5));
   console.log(buildGainFilter({ duration: 4, volume: 0.8 }));
+  console.log(buildPanFilter(undefined, 0));
+  console.log(buildPanFilter(1, 0));
+  console.log(buildPanFilter(undefined, -0.5));
+  console.log(buildPanFilter(0.5, -1)); // cong-kep: 0.5 + (-1) = -0.5
+  console.log(buildPanFilter(0.5, 0.5)); // cong-kep: 0.5 + 0.5 = 1
   console.log(buildNormalizeFilter({ mode: "loudnorm" }));
   console.log(buildNormalizeFilter({ mode: "dynaudnorm" }));
 }

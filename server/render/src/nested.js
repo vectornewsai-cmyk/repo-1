@@ -139,8 +139,10 @@
  *     (fadeIn' = max(0, fadeIn - cắt trái), fadeOut' = max(0, fadeOut - cắt phải)).
  *
  * KHÔNG HỖ TRỢ (xem NESTED_RENDER_LIMITS.md): transition qua biên loại
- * khác "fade", ducking trỏ vào trong project con (voiceTrackId không được
- * remap), mask/effect áp cho toàn bộ sequence.
+ * khác "fade", mask/effect áp cho toàn bộ sequence.
+ * ĐÃ HỖ TRỢ TỪ ĐỢT 240 P1: ducking trỏ vào track trong project con —
+ * flatten remap `ducking.voiceTrackId` sang id track phẳng (xem
+ * flattenSpecForRender + test_nested_duck240.js).
  *
  * ĐÃ HỖ TRỢ TỪ R3: transition qua biên type "fade" (fade opacity, xem
  * resolveTrackBoundaries) và opacity trên clip lồng nhau (nhân vào clip lá,
@@ -177,6 +179,10 @@ const { validateAdjustmentLayer } = require("./adjustment");
 // thường nên không có 2 công thức song song; speedramp chỉ phụ thuộc
 // speed.js + motion.js nên không tạo vòng với nested.js).
 const { speedAt, integrateSpeed, normalizeSpeedKeyframes } = require("./speedramp");
+// Đợt 241 P1: nội suy easing-aware cho keyframe {t,v} khi chèn điểm biên
+// ở mép cắt trái (xem shiftTimedFields). keyframes.js không phụ thuộc
+// nested.js nên không tạo vòng.
+const { interpolateKeyframes } = require("./keyframes");
 
 const EPS = 1e-6;
 /** Độ sâu lồng nhau tối đa (clip lồng nhau cấp 1 = depth 1). */
@@ -380,17 +386,156 @@ function hasTimeAttachments(clip) {
     }
   }
   if (clip.volumeKeyframes !== undefined) return true;
+  // Đợt 241 P1: mask keyframes cũng là đồ gắn theo thời gian (t đo từ
+  // clip.start) — trước đây không có trong danh sách này nên mask bị cắt
+  // trái vẫn giữ nguyên t, render sai lặng lẽ.
+  if (hasMaskKeyframesLocal(clip.mask)) return true;
   return false;
 }
 
-/** Cắt keyframe/điểm track vượt quá duration mới; trả về số phần tử đã bỏ. */
+/** Mask có keyframe hình học không (bản local, tránh require mask.js). */
+function hasMaskKeyframesLocal(m) {
+  return !!m && Array.isArray(m.keyframes) && m.keyframes.length > 0;
+}
+
+/**
+ * Đợt 241 P1 — dịch thời gian các field gắn theo thời gian cục bộ của
+ * clip lá khi bị cắt trái (leftCut, theo thời gian timeline con) và/hoặc
+ * clip lồng nhau phát ở tốc độ hằng != 1. Mọi t (animations keyframes,
+ * track.points, mask.keyframes, volumeKeyframes.keyframes) và karaoke
+ * (start/end) đều đo từ clip.start nên ánh xạ t' = (t − leftCut)/speed;
+ * speed ở đây là tốc độ của clip lồng nhau (win.speed), KHÔNG phải tốc
+ * độ riêng của lá (keyframe chạy theo thời gian timeline, không theo
+ * thời gian nguồn). Keyframe rơi trước cửa sổ thì bỏ, nhưng giá trị tại
+ * mép cắt được nội suy (easing-aware cho {t,v}, tuyến tính cho
+ * track/mask) rồi chèn thành keyframe t' = 0 để hình học tại đầu đoạn
+ * mới đúng — không lặng lẽ rơi về giá trị của keyframe đầu tiên còn lại.
+ * Chỉ chạy khi thật sự có cắt trái hoặc đổi tốc độ (không đụng float khi
+ * speed == 1 và leftCut == 0). Trả về số keyframe/điểm/từ đã bỏ do cắt
+ * trái (không tính keyframe vượt phải — trimTimedFields cắt tiếp sau).
+ * Ramp (τ phi tuyến) KHÔNG đi đường này: mapClip giữ fail-fast.
+ */
+function shiftTimedFields(clip, leftCut, speed, warnings, where) {
+  if (leftCut <= EPS && Math.abs(speed - 1) <= 1e-12) return 0;
+  const mapT = (t) => (t - leftCut) / speed;
+  let dropped = 0;
+  // Nội suy tuyến tính 1 field số tại leftCut trên danh sách đã sort theo t.
+  const lerpAt = (pts, key) => {
+    if (pts.length === 0) return undefined;
+    if (leftCut <= pts[0].t) return pts[0][key];
+    const last = pts[pts.length - 1];
+    if (leftCut >= last.t) return last[key];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1];
+      if (leftCut >= a.t && leftCut <= b.t) {
+        const span = b.t - a.t;
+        const p = span <= 0 ? 0 : (leftCut - a.t) / span;
+        return a[key] + (b[key] - a[key]) * p;
+      }
+    }
+    return last[key];
+  };
+  // Dịch 1 danh sách keyframe {t, ...}: bỏ phần trước cửa sổ, chèn điểm
+  // biên t' = 0 khi cần, dịch t còn lại. `boundaryValue` là hàm
+  // (sorted, base) => keyframe t' = 0 (chưa gắn t) với giá trị nội suy
+  // tại mép cắt; base = keyframe ngay trước mép cắt (easing của đoạn
+  // cắt dở thuộc về nó). Mọi keyframe đều trước cửa sổ thì giữ 1
+  // keyframe hold t' = 0 với giá trị tại mép cắt (render giữ giá trị
+  // keyframe cuối khi t vượt đoạn — xóa hết sẽ rơi về giá trị tĩnh,
+  // sai); không có keyframe nào còn lại thì không chèn.
+  const shiftList = (list, boundaryValue) => {
+    const sorted = [...list].sort((a, b) => a.t - b.t);
+    const droppedList = sorted.filter((k) => k && isFiniteNumber(k.t) && mapT(k.t) < -EPS);
+    const kept = sorted.filter((k) => k && isFiniteNumber(k.t) && mapT(k.t) >= -EPS);
+    dropped += droppedList.length;
+    const shifted = kept.map((k) => ({ ...k, t: Math.max(0, mapT(k.t)) }));
+    if (droppedList.length > 0) {
+      const base = droppedList[droppedList.length - 1];
+      const b = boundaryValue(sorted, base);
+      if (b) {
+        if (shifted.length === 0) shifted.push({ ...b, t: 0 });
+        else if (shifted[0].t > EPS) shifted.unshift({ ...b, t: 0 });
+      }
+    }
+    // Keyframe đúng tại mép cắt (t' == 0) đã mang đúng giá trị biên nên
+    // không chèn thêm.
+    return shifted;
+  };
+  if (clip.animations && typeof clip.animations === "object") {
+    for (const [key, v] of Object.entries(clip.animations)) {
+      if (v && typeof v === "object" && Array.isArray(v.keyframes) && v.keyframes.length > 0) {
+        v.keyframes = shiftList(v.keyframes, (sorted, base) => ({
+          ...base,
+          v: interpolateKeyframes(sorted, leftCut),
+        }));
+        if (v.keyframes.length === 0) delete clip.animations[key];
+      }
+    }
+    if (Object.keys(clip.animations).length === 0) delete clip.animations;
+  }
+  if (clip.volumeKeyframes && Array.isArray(clip.volumeKeyframes.keyframes) &&
+      clip.volumeKeyframes.keyframes.length > 0) {
+    clip.volumeKeyframes.keyframes = shiftList(clip.volumeKeyframes.keyframes, (sorted, base) => ({
+      ...base,
+      v: interpolateKeyframes(sorted, leftCut),
+    }));
+    if (clip.volumeKeyframes.keyframes.length === 0) delete clip.volumeKeyframes;
+  }
+  if (clip.track && Array.isArray(clip.track.points) && clip.track.points.length > 0) {
+    clip.track.points = shiftList(clip.track.points, (sorted, base) => ({
+      ...base,
+      x: lerpAt(sorted, "x"),
+      y: lerpAt(sorted, "y"),
+    }));
+    if (clip.track.points.length === 0) delete clip.track;
+  }
+  if (hasMaskKeyframesLocal(clip.mask)) {
+    clip.mask.keyframes = shiftList(clip.mask.keyframes, (sorted, base) => ({
+      ...base,
+      x: lerpAt(sorted, "x"),
+      y: lerpAt(sorted, "y"),
+      w: lerpAt(sorted, "w"),
+      h: lerpAt(sorted, "h"),
+    }));
+    if (clip.mask.keyframes.length === 0) delete clip.mask.keyframes;
+  }
+  if (Array.isArray(clip.karaoke) && clip.karaoke.length > 0) {
+    const kept = [];
+    for (const w of clip.karaoke) {
+      if (!w || !isFiniteNumber(w.end)) { dropped += 1; continue; }
+      if (w.end <= leftCut + EPS) { dropped += 1; continue; }
+      const s = isFiniteNumber(w.start) ? Math.max(w.start, leftCut) : leftCut;
+      kept.push({ ...w, start: Math.max(0, mapT(s)), end: Math.max(0, mapT(w.end)) });
+    }
+    clip.karaoke = kept;
+    if (clip.karaoke.length === 0) delete clip.karaoke;
+  }
+  if (dropped > 0)
+    warnings.push(`${where}: cắt trái ${leftCut.toFixed(3)}s (speed ${speed}) bỏ ` +
+      `${dropped} keyframe/điểm track/từ karaoke trước cửa sổ, giá trị tại mép cắt đã nội suy`);
+  return dropped;
+}
+
+/** Cắt keyframe/điểm track vượt quá duration mới; trả về số phần tử đã bỏ.
+ * Đợt 241 P1: giữ ngữ nghĩa hold của render — keyframe/điểm vượt phải
+ * không làm mất giá trị trong cửa sổ: nếu MỌI keyframe đều vượt phải thì
+ * giữ 1 keyframe t = 0 với giá trị của keyframe ĐẦU (render giữ giá trị
+ * keyframe đầu khi t <= t đầu); từ karaoke chạm biên phải thì kẹp end về
+ * duration mới thay vì bỏ cả từ. */
 function trimTimedFields(clip, newDuration, warnings, where) {
   let dropped = 0;
+  // Giữ 1 keyframe hold t = 0 khi mọi keyframe đều vượt phải.
+  const trimList = (list) => {
+    const sorted = [...list].sort((a, b) => a.t - b.t);
+    const kept = sorted.filter((k) => k && isFiniteNumber(k.t) && k.t <= newDuration + EPS);
+    dropped += sorted.length - kept.length;
+    if (kept.length === 0 && sorted.length > 0 && isFiniteNumber(sorted[0].t)) return [{ ...sorted[0], t: 0 }];
+    return kept;
+  };
   if (clip.animations && typeof clip.animations === "object") {
     for (const [key, v] of Object.entries(clip.animations)) {
       if (v && typeof v === "object" && Array.isArray(v.keyframes)) {
-        const kept = v.keyframes.filter((k) => k && isFiniteNumber(k.t) && k.t <= newDuration + EPS);
-        dropped += v.keyframes.length - kept.length;
+        const kept = trimList(v.keyframes);
         if (kept.length === 0) delete clip.animations[key];
         else v.keyframes = kept;
       }
@@ -398,16 +543,33 @@ function trimTimedFields(clip, newDuration, warnings, where) {
     if (Object.keys(clip.animations).length === 0) delete clip.animations;
   }
   if (clip.track && Array.isArray(clip.track.points)) {
-    const kept = clip.track.points.filter((p) => p && isFiniteNumber(p.t) && p.t <= newDuration + EPS);
-    dropped += clip.track.points.length - kept.length;
+    const kept = trimList(clip.track.points);
     if (kept.length === 0) delete clip.track;
     else clip.track.points = kept;
   }
   if (Array.isArray(clip.karaoke)) {
-    const kept = clip.karaoke.filter((w) => w && isFiniteNumber(w.end) && w.end <= newDuration + EPS);
-    dropped += clip.karaoke.length - kept.length;
+    const kept = [];
+    for (const w of clip.karaoke) {
+      if (!w || !isFiniteNumber(w.end)) { dropped += 1; continue; }
+      if (isFiniteNumber(w.start) && w.start >= newDuration - EPS) { dropped += 1; continue; }
+      if (w.end > newDuration + EPS) kept.push({ ...w, end: newDuration });
+      else kept.push(w);
+    }
     if (kept.length === 0) delete clip.karaoke;
     else clip.karaoke = kept;
+  }
+  // Đợt 241 P1: mask + volumeKeyframes cũng phải cắt phải như các field
+  // trên (trước đây trimTimedFields không đụng tới 2 field này nên
+  // keyframe vượt duration mới vẫn nằm lại trong spec phẳng).
+  if (hasMaskKeyframesLocal(clip.mask)) {
+    const kept = trimList(clip.mask.keyframes);
+    if (kept.length === 0) delete clip.mask.keyframes;
+    else clip.mask.keyframes = kept;
+  }
+  if (clip.volumeKeyframes && Array.isArray(clip.volumeKeyframes.keyframes)) {
+    const kept = trimList(clip.volumeKeyframes.keyframes);
+    if (kept.length === 0) delete clip.volumeKeyframes;
+    else clip.volumeKeyframes.keyframes = kept;
   }
   if (dropped > 0)
     warnings.push(`${where}: cắt phải bỏ ${dropped} keyframe/điểm track/từ karaoke ` +
@@ -723,6 +885,10 @@ function hasNonCurveAttachments(clip) {
     }
   }
   if (clip.volumeKeyframes !== undefined) return true;
+  // Đợt 241 P1: mask keyframes cũng là attachment thời gian — trước đây
+  // không có ở đây nên mask đi qua cả cổng ramp lẫn cổng cắt trái mà
+  // không bị chặn cũng không được dịch (render sai lặng lẽ).
+  if (hasMaskKeyframesLocal(clip.mask)) return true;
   return false;
 }
 
@@ -980,7 +1146,7 @@ function mapClip(clip, win, warnings) {
         "đảo + ramp chưa được hỗ trợ");
     if (otherAttached)
       fail(where, "clip lồng nhau có speedKeyframes mà clip con mang " +
-        "keyframes/track/karaoke/volumeKeyframes — nội suy attachment qua τ phi tuyến " +
+        "keyframes/track/mask/karaoke/volumeKeyframes — nội suy attachment qua τ phi tuyến " +
         "chưa được hỗ trợ, không render sai lặng lẽ");
     if (leafHasCurve && !isMediaLeaf)
       fail(where, "clip lồng nhau có speedKeyframes mà clip con (không phải video/audio) " +
@@ -989,12 +1155,10 @@ function mapClip(clip, win, warnings) {
     // Lá không curve mà mang attachment khác đã bị chặn ở trên; lá không
     // curve không attachment thì đi đường ramp đợt 18 như cũ.
   } else {
-    if (otherAttached && leftCut > EPS)
-      fail(where, "clip bị cắt bên trái mà mang keyframes/track/karaoke/volumeKeyframes — " +
-        "dịch thời gian keyframe chưa được hỗ trợ, không render sai lặng lẽ");
-    if (otherAttached && win.speed !== 1)
-      fail(where, "clip mang keyframes/track/karaoke/volumeKeyframes mà clip lồng nhau " +
-        "phát ở speed != 1 — scale thời gian keyframe chưa được hỗ trợ");
+    // Đợt 241 P1: cắt trái / speed != 1 với attachment thời gian nay ĐƯỢC
+    // DỊCH qua shiftTimedFields (bên dưới) thay vì fail — hai fail cũ đã
+    // bỏ. Chỉ còn fail khi lá phi-media mang curve riêng (hợp curve chỉ
+    // hỗ trợ lá video/audio) và khi reverse bị cắt.
     if (leafHasCurve && !isMediaLeaf && (leftCut > EPS || win.speed !== 1))
       fail(where, "clip con (không phải video/audio) mang speedKeyframes mà clip lồng nhau " +
         "phát ở speed != 1 hoặc bị cắt trái — hợp curve chỉ hỗ trợ lá video/audio");
@@ -1016,6 +1180,9 @@ function mapClip(clip, win, warnings) {
   if (out.animations) out.animations = JSON.parse(JSON.stringify(out.animations));
   if (out.track) out.track = JSON.parse(JSON.stringify(out.track));
   if (Array.isArray(out.karaoke)) out.karaoke = JSON.parse(JSON.stringify(out.karaoke));
+  // Đợt 241 P1: mask + volumeKeyframes cũng bị shift/trim bên dưới.
+  if (out.mask) out.mask = JSON.parse(JSON.stringify(out.mask));
+  if (out.volumeKeyframes) out.volumeKeyframes = JSON.parse(JSON.stringify(out.volumeKeyframes));
 
   const isMedia = (clip.kind === "video" || clip.kind === "audio") &&
     typeof clip.src === "string" && isFiniteNumber(clip.in) && isFiniteNumber(clip.out);
@@ -1123,8 +1290,16 @@ function mapClip(clip, win, warnings) {
         out.fadeOut = Math.max(0, clip.fadeOut - rightOut);
     }
   }
-  // Cắt phải: bỏ keyframe/điểm/track word vượt quá duration mới.
-  if (rightCut > EPS) trimTimedFields(out, newDuration, warnings, where);
+  // Đợt 241 P1: dịch keyframe/track/mask/karaoke/volume theo cắt trái /
+  // tốc độ hằng (chỉ khi không phải ramp — ramp + attachment đã fail ở
+  // trên). Sau đó cắt phải như cũ (mask + volumeKeyframes nay cũng được
+  // trimTimedFields cắt).
+  let shifted = false;
+  if (!win.isRamp && otherAttached && (leftCut > EPS || Math.abs(win.speed - 1) > 1e-12)) {
+    shiftTimedFields(out, leftCut, win.speed, warnings, where);
+    shifted = true;
+  }
+  if (rightCut > EPS || shifted) trimTimedFields(out, newDuration, warnings, where);
   return out;
 }
 
@@ -1430,14 +1605,22 @@ function flattenInner(spec, depth, ancestors, warnings, stats, usedClipIds, used
   // (chính nó + mọi track lá từ clip lồng nhau trên nó). Dùng để dịch
   // scope tracks của layer level này (xem cuối hàm).
   const lineage = new Map();
+  // Đợt 240 P1 — nguồn gốc track (cho remap ducking.voiceTrackId): id
+  // track phẳng → tập id track GỐC mà nó sinh ra (id của nó trong
+  // subSpec + mọi id gốc ở tầng sâu hơn). Track phẳng giữ nguyên id thì
+  // nguồn gốc là chính nó; track mới "<nested>__<sub>" mang nguồn gốc
+  // của subTrack (id trong subSpec + nguồn gốc của chính subTrack đó).
+  const origins = new Map();
   const outTracks = [];
   for (const track of spec.tracks) {
     if (typeof track !== "object" || track === null || !Array.isArray(track.clips)) {
       outTracks.push(track);
       if (typeof track.id === "string") lineage.set(track.id, new Set([track.id]));
+      if (typeof track.id === "string") origins.set(track.id, new Set([track.id]));
       continue;
     }
     if (typeof track.id === "string") lineage.set(track.id, new Set([track.id]));
+    if (typeof track.id === "string") origins.set(track.id, new Set([track.id]));
     const plainClips = [];
     const nestedClips = [];
     for (const clip of track.clips) {
@@ -1614,6 +1797,16 @@ function flattenInner(spec, depth, ancestors, warnings, stats, usedClipIds, used
         // Đợt 7 U2: ghi bản đồ track con → track mới (dịch scope layer)
         // và lineage của track ngoài chứa clip lồng nhau này.
         trackIdMap.set(subTrack.id, newTrackId);
+        // Đợt 240 P1: nguồn gốc của track mới = id của subTrack trong
+        // project con + nguồn gốc của chính subTrack đó (tầng sâu hơn —
+        // flatSub đã làm phẳng đệ quy nên subTrack.id có thể đã là
+        // "<inner>__<leaf>").
+        {
+          const org = new Set([subTrack.id]);
+          const subOrg = flatSubResult.origins && flatSubResult.origins.get(subTrack.id);
+          if (subOrg) for (const id of subOrg) org.add(id);
+          origins.set(newTrackId, org);
+        }
         expansionTrackIds.push(newTrackId);
         if (typeof track.id === "string" && lineage.has(track.id))
           lineage.get(track.id).add(newTrackId);
@@ -1721,7 +1914,7 @@ function flattenInner(spec, depth, ancestors, warnings, stats, usedClipIds, used
       levelLayers.push({ ...rest, _scopeTrackIds: scopeIds });
     }
   }
-  return { spec: { ...spec, tracks: outTracks }, layers: levelLayers };
+  return { spec: { ...spec, tracks: outTracks }, layers: levelLayers, origins };
 }
 
 /**
@@ -1773,6 +1966,43 @@ function flattenSpecForRender(spec, opts = {}) {
   const flatResult = flattenInner(cloned, 1, new Set(), warnings, stats,
     usedClipIds, usedTrackIds, "spec gốc", maxDepth, seenLayerIds);
   const flat = flatResult.spec;
+  // Đợt 240 P1 — remap ducking.voiceTrackId trỏ vào track trong project
+  // con: flatten đổi id track con thành "<nestedId>__<subTrackId>" nên id
+  // gốc không còn tồn tại trong spec phẳng; buildFilterGraph (render.js)
+  // chỉ tìm voiceTrackId trên spec phẳng nên ducking sẽ bị bỏ qua (hoặc
+  // tệ hơn: trúng track NGOÀI cùng id nhưng không phải audio — xem test
+  // D2). Quy tắc remap (ghi rõ để không đổi hành vi spec phẳng cũ):
+  //   - chỉ remap khi ducking.enabled === true (tắt thì voiceTrackId
+  //     không được đọc, giữ nguyên);
+  //   - track phẳng trùng id mà là audio thì GIỮ NGUYÊN (outer thắng —
+  //     spec phẳng cũ và project không lồng nhau không đổi hành vi);
+  //   - ngược lại (không có track trùng id, hoặc track trùng id không
+  //     phải audio) thì tìm track phẳng có nguồn gốc chứa id đó:
+  //     đúng 1 ứng viên → remap + warning; nhiều ứng viên → throw mơ hồ
+  //     (cùng id track con dùng ở 2 clip lồng nhau khác nhau); 0 ứng
+  //     viên → giữ nguyên, render.js cảnh báo như cũ.
+  if (flat.ducking && flat.ducking.enabled === true &&
+      typeof flat.ducking.voiceTrackId === "string") {
+    const vt = flat.ducking.voiceTrackId;
+    const direct = flat.tracks.find((t) => t && t.id === vt);
+    const directUsable = direct && direct.kind === "audio";
+    if (!directUsable) {
+      // Loại track trùng id trực tiếp khỏi ứng viên: nó đã bị xét là
+      // không dùng được ở trên (không có, hoặc không phải audio) — ứng
+      // viên chỉ tính track SINH RA từ project con (id đã đổi).
+      const cands = flat.tracks.filter((t) => t && typeof t.id === "string" && t.id !== vt &&
+        flatResult.origins.get(t.id) && flatResult.origins.get(t.id).has(vt));
+      if (cands.length === 1) {
+        flat.ducking = { ...flat.ducking, voiceTrackId: cands[0].id };
+        warnings.push(`ducking.voiceTrackId "${vt}" trỏ vào track trong project con ` +
+          `→ remap thành "${cands[0].id}"`);
+      } else if (cands.length > 1) {
+        fail("spec gốc", `ducking.voiceTrackId "${vt}" mơ hồ: trỏ vào track trong ` +
+          `project con nhưng có ${cands.length} track phẳng ứng viên ` +
+          `(${cands.map((t) => t.id).join(", ")}) — đổi id track con cho duy nhất rồi render lại`);
+      }
+    }
+  }
   // Stats phản ánh SPEC PHẲNG CUỐI (không cộng dồn qua các cấp đệ quy):
   // outputClips = tổng clip trong spec cuối; newTracks = track cuối mà id
   // không có trong spec gốc (track host của project con bị bỏ không tính).
