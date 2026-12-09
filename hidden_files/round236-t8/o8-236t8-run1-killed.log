@@ -1,0 +1,8 @@
+BOOT-CHECK-OK: boot d41699ba-d4d8-48df-bc43-8e76beb67bc0 btime 1796462986 khop ky vong (F-226-T8-10)
+=== T8-196 O8 driver start 2026-12-05T11:03:06Z boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0 preview.tsx=4ee771972f3d282fb7c5d9d695736c4c o8w=4994b4fc614e9dba7606237a09696c57 ===
+GATE-CHECK O8 2026-12-05T11:03:07Z — T4 khong giu lock, load5=0.88 — acquire
+=== T8-196 O8 lock acquired 2026-12-05T11:03:07Z ===
+=== O8-GATE POSTBOOT/GST start 2026-12-05T11:03:07Z ===
+O8-GATE poll=1 2026-12-05T11:03:07Z boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0 postboot=0 (none) gst_so=0 inspect=0 dpkg=2
+O8-GATE poll=2 2026-12-05T11:04:07Z boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0 postboot=0 (none) gst_so=0 inspect=0 dpkg=2
+O8-GATE poll=3 2026-12-05T11:05:07Z boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0 postboot=0 (none) gst_so=0 inspect=0 dpkg=2

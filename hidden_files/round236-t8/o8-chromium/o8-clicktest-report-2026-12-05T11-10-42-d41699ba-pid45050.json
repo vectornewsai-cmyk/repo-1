@@ -1,0 +1,176 @@
+{
+  "run": {
+    "stamp": "2026-12-05T11-10-42",
+    "bootId": "d41699ba",
+    "pid": 45050,
+    "file": "/tmp/t8-236-run/o8-chromium/o8-clicktest-report-2026-12-05T11-10-42-d41699ba-pid45050.json"
+  },
+  "precheck": {
+    "previewFix": true,
+    "previewFixWhere": "preview.tsx có marker 'đợt 87'",
+    "hint": true,
+    "hintWhere": "MaskPanel.tsx",
+    "hintFragment": {
+      "keys": [
+        "trackAttachBtn",
+        "trackAttachHint",
+        "trackDetach",
+        "trackFollow",
+        "assIgnored",
+        "maskNotFollowing",
+        "transitionIgnored",
+        "maskStillFollows"
+      ],
+      "merged": 8,
+      "total": 8
+    }
+  },
+  "results": [
+    {
+      "name": "S0 setup: mẫu tự load",
+      "ok": true,
+      "detail": "3 clip, media [mau-1.webm(video,file=true), mau-2.webm(video,file=true)], duration=null, project=1280x720"
+    },
+    {
+      "name": "S1 tắt auto-proxy trước khi import (setup)",
+      "ok": true,
+      "detail": "checked=true → false, CDP mouse click lần 2"
+    },
+    {
+      "name": "S2 import clip W: thẻ media xuất hiện",
+      "ok": true,
+      "detail": "file=o8-white-720p-6s.mp4"
+    },
+    {
+      "name": "S2 thêm clip W lên timeline",
+      "ok": true,
+      "detail": "clipId=c_wrm7h31, start=0, duration=6"
+    },
+    {
+      "name": "S2 cô lập clip W (gỡ các clip khác qua store — setup)",
+      "ok": true,
+      "detail": "timeline còn đúng 1 clip (clip W)"
+    },
+    {
+      "name": "S2 chọn clip W trên timeline",
+      "ok": true,
+      "detail": "CDP mouse click lần 1"
+    },
+    {
+      "name": "S2 MaskPanel + TrackPanel đều hiện khi chọn clip video",
+      "ok": true,
+      "detail": "{\"maskPanel\":true,\"trackPanel\":true}"
+    },
+    {
+      "name": "S3 bấm 'Bật mask' qua UI",
+      "ok": true,
+      "detail": "mask mặc định={\"shape\":\"rect\",\"x\":0.5,\"y\":0.5,\"w\":1,\"h\":1,\"feather\":0,\"kf\":0}"
+    },
+    {
+      "name": "S3 đặt hình học mask qua UI (ellipse, cx 35%, w/h 30%)",
+      "ok": true,
+      "detail": "mask={\"shape\":\"ellipse\",\"x\":0.35,\"y\":0.5,\"w\":0.3,\"h\":0.3,\"feather\":0,\"kf\":0}"
+    },
+    {
+      "name": "S4 (c) mask tĩnh không track: đúng vị trí ở 2 thời điểm",
+      "ok": true,
+      "detail": "t=1 blob=(0.4158,0.5) n=2364; t=5 blob=(0.4158,0.5) n=2364; kỳ vọng canvas=(0.4158,0.5) (project (0.35,0.50) qua letterbox)"
+    },
+    {
+      "name": "S5 gắn quỹ đạo qua UI TrackPanel (file input thật)",
+      "ok": true,
+      "detail": "13 điểm, first={\"t\":0,\"x\":0.35,\"y\":0.5}, last={\"t\":6,\"x\":0.65,\"y\":0.5}; panel=\"🎯 THEO DÕI CHUYỂN ĐỘNG |  | Đã gắn quỹ đạo: 13 điểm. Clip sẽ bám theo vật thể trong preview và render thật. |  | Nạp qu\""
+    },
+    {
+      "name": "S5 (a) mask bám track: tâm mask = vị trí track ở 2 thời điểm",
+      "ok": true,
+      "detail": "t=1 blob x=0.4436 (kỳ vọng canvas 0.4439 = project 0.40); t=5 blob x=0.556 (kỳ vọng canvas 0.5561 = project 0.60); Δx=0.112 (kỳ vọng 0.112); cy≈0.50"
+    },
+    {
+      "name": "S5 (a2) mask bám track lúc đang phát",
+      "ok": true,
+      "detail": "playhead local=0.7, blob x=0.4353 (kỳ vọng canvas 0.4355 = project 0.385 ±0.03)"
+    },
+    {
+      "name": "S6 (b1) gợi ý O5 hiện khi đủ mask + track",
+      "ok": true,
+      "detail": "\"🎯 Mask đang bám theo motion track — tâm mask di chuyển theo quỹ đạo gắn trên clip (gỡ quỹ đạo sẽ dừng cả clip lẫn mask).\""
+    },
+    {
+      "name": "S6 (b2a) bấm nút gỡ của MaskPanel thì track mất thật",
+      "ok": true,
+      "detail": "nút=\"Gỡ quỹ đạo khỏi clip\", track=undefined sau khi bấm"
+    },
+    {
+      "name": "S6 (b2b) gợi ý O5 chuyển sang attach khi chỉ có mask (đã gỡ track)",
+      "ok": true,
+      "detail": "dạng=proper, \"Mask đang đứng yên. Gắn motion track cho clip để mask bám theo vật thể.\""
+    },
+    {
+      "name": "S6 (b3) gợi ý O5 ẩn khi chỉ có track (đã tắt mask)",
+      "ok": true,
+      "detail": "mask=undefined, track còn 13 điểm, không còn khối gợi ý (state none)"
+    },
+    {
+      "name": "S6 (b4) gợi ý O5 hiện lại khi đủ mask + track (khôi phục)",
+      "ok": true,
+      "detail": "\"🎯 Mask đang bám theo motion track — tâm mask di chuyển theo quỹ đạo gắn trên clip (gỡ quỹ đạo sẽ dừng cả clip lẫn mask).\""
+    },
+    {
+      "name": "S7 cô lập clip B (setup)",
+      "ok": true,
+      "detail": "timeline còn đúng 1 clip (clip B)"
+    },
+    {
+      "name": "S7 chẩn đoán: bóng nằm giữa mask ở cả 2 thời điểm (video đứng yên, mask bám track)",
+      "ok": true,
+      "detail": "t=1 bóng=(0.4417,0.5071) mask=(0.4436,0.5001); t=5 bóng=(0.555,0.5072) mask=(0.5559,0.5002); mask đã di chuyển Δx=0.112, bóng Δx=0.113 (kỳ vọng canvas 0.112)"
+    },
+    {
+      "name": "E0 không có lỗi JS/unhandledrejection trong trang",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "logLines": [
+    "[2026-12-05T11:10:43.006Z] pre-check đĩa: preview-fix đợt 87 = CÓ (preview.tsx có marker 'đợt 87'); gợi ý O5 = CÓ (MaskPanel.tsx); fragment O5 = 8/8 key đã merge vào vi.json [trackAttachBtn, trackAttachHint, trackDetach, trackFollow, assIgnored, maskNotFollowing, transitionIgnored, maskStillFollows]",
+    "[2026-12-05T11:10:43.007Z] fixture o8-white-720p-6s.mp4: đã có trong SCRATCH, bỏ qua (không ghi đè)",
+    "[2026-12-05T11:10:43.007Z] fixture o8-ball-720p-6s.mp4: đã có trong SCRATCH, bỏ qua (không ghi đè)",
+    "[2026-12-05T11:10:43.007Z] fixture o8-track-35-65.json: đã có trong SCRATCH, bỏ qua (không ghi đè)",
+    "[2026-12-05T11:10:43.018Z] vite dev :5554, debug :9656, DISPLAY=:197, bridge :8851",
+    "[2026-12-05T11:10:44.112Z] bridge OK: http://127.0.0.1:8851",
+    "[2026-12-05T11:10:44.113Z] sóng EPERM đã tắt, khởi động vite",
+    "[2026-12-05T11:10:45.210Z] vite dev đã lên",
+    "[2026-12-05T11:11:02.488Z] PASS: S0 setup: mẫu tự load — 3 clip, media [mau-1.webm(video,file=true), mau-2.webm(video,file=true)], duration=null, project=1280x720",
+    "[2026-12-05T11:11:05.543Z] PASS: S1 tắt auto-proxy trước khi import (setup) — checked=true → false, CDP mouse click lần 2",
+    "[2026-12-05T11:11:06.594Z] PASS: S2 import clip W: thẻ media xuất hiện — file=o8-white-720p-6s.mp4",
+    "[2026-12-05T11:11:08.301Z] PASS: S2 thêm clip W lên timeline — clipId=c_wrm7h31, start=0, duration=6",
+    "[2026-12-05T11:11:09.103Z] PASS: S2 cô lập clip W (gỡ các clip khác qua store — setup) — timeline còn đúng 1 clip (clip W)",
+    "[2026-12-05T11:11:10.514Z] PASS: S2 chọn clip W trên timeline — CDP mouse click lần 1",
+    "[2026-12-05T11:11:10.523Z] PASS: S2 MaskPanel + TrackPanel đều hiện khi chọn clip video — {\"maskPanel\":true,\"trackPanel\":true}",
+    "[2026-12-05T11:11:12.193Z] PASS: S3 bấm 'Bật mask' qua UI — mask mặc định={\"shape\":\"rect\",\"x\":0.5,\"y\":0.5,\"w\":1,\"h\":1,\"feather\":0,\"kf\":0}",
+    "[2026-12-05T11:11:13.393Z] PASS: S3 đặt hình học mask qua UI (ellipse, cx 35%, w/h 30%) — mask={\"shape\":\"ellipse\",\"x\":0.35,\"y\":0.5,\"w\":0.3,\"h\":0.3,\"feather\":0,\"kf\":0}",
+    "[2026-12-05T11:11:16.095Z] S4 đo tĩnh: t=1.0 blob=(0.4158,0.5) n=2364 canvas=871x275 videoRect=(191.1,0,488.9x275) kỳ vọng canvas=(0.4158,0.5) stable=true confirmed=true signals={\"element\":true,\"playhead\":true,\"changed\":false,\"stable\":true} videos=[]",
+    "[2026-12-05T11:11:16.095Z] S4 đo tĩnh: t=5.0 blob=(0.4158,0.5) n=2364 stable=true confirmed=true signals={\"element\":true,\"playhead\":true,\"changed\":false,\"stable\":true} videos=[]",
+    "[2026-12-05T11:11:16.095Z] PASS: S4 (c) mask tĩnh không track: đúng vị trí ở 2 thời điểm — t=1 blob=(0.4158,0.5) n=2364; t=5 blob=(0.4158,0.5) n=2364; kỳ vọng canvas=(0.4158,0.5) (project (0.35,0.50) qua letterbox)",
+    "[2026-12-05T11:11:17.322Z] PASS: S5 gắn quỹ đạo qua UI TrackPanel (file input thật) — 13 điểm, first={\"t\":0,\"x\":0.35,\"y\":0.5}, last={\"t\":6,\"x\":0.65,\"y\":0.5}; panel=\"🎯 THEO DÕI CHUYỂN ĐỘNG |  | Đã gắn quỹ đạo: 13 điểm. Clip sẽ bám theo vật thể trong preview và render thật. |  | Nạp qu\"",
+    "[2026-12-05T11:11:19.898Z] S5 đo bám: t=1.0 blob=(0.4436,0.5) n=2364 bbox=[0.361,0.356,0.526,0.647] canvas=871x275 kỳ vọng MỚI canvas=(0.4439,0.5) CŨ canvas=(0.3597,0.5) stable=true confirmed=true signals={\"element\":true,\"playhead\":true,\"changed\":true,\"stable\":true} videos=[]",
+    "[2026-12-05T11:11:19.898Z] S5 đo bám: t=5.0 blob=(0.556,0.5001) n=2363 bbox=[0.473,0.356,0.638,0.647] kỳ vọng MỚI canvas=(0.5561,0.5) CŨ canvas=(0.4719,0.5) stable=true confirmed=true signals={\"element\":true,\"playhead\":true,\"changed\":true,\"stable\":true} videos=[]",
+    "[2026-12-05T11:11:19.898Z] PASS: S5 (a) mask bám track: tâm mask = vị trí track ở 2 thời điểm — t=1 blob x=0.4436 (kỳ vọng canvas 0.4439 = project 0.40); t=5 blob x=0.556 (kỳ vọng canvas 0.5561 = project 0.60); Δx=0.112 (kỳ vọng 0.112); cy≈0.50",
+    "[2026-12-05T11:11:20.918Z] S5 đo lúc phát: playhead local=0.7 (kỳ vọng track project x=0.385 -> canvas 0.4355), blob=(0.4353,0.5001) n=2356",
+    "[2026-12-05T11:11:20.918Z] PASS: S5 (a2) mask bám track lúc đang phát — playhead local=0.7, blob x=0.4353 (kỳ vọng canvas 0.4355 = project 0.385 ±0.03)",
+    "[2026-12-05T11:11:20.924Z] PASS: S6 (b1) gợi ý O5 hiện khi đủ mask + track — \"🎯 Mask đang bám theo motion track — tâm mask di chuyển theo quỹ đạo gắn trên clip (gỡ quỹ đạo sẽ dừng cả clip lẫn mask).\"",
+    "[2026-12-05T11:11:21.824Z] PASS: S6 (b2a) bấm nút gỡ của MaskPanel thì track mất thật — nút=\"Gỡ quỹ đạo khỏi clip\", track=undefined sau khi bấm",
+    "[2026-12-05T11:11:21.824Z] PASS: S6 (b2b) gợi ý O5 chuyển sang attach khi chỉ có mask (đã gỡ track) — dạng=proper, \"Mask đang đứng yên. Gắn motion track cho clip để mask bám theo vật thể.\"",
+    "[2026-12-05T11:11:25.291Z] PASS: S6 (b3) gợi ý O5 ẩn khi chỉ có track (đã tắt mask) — mask=undefined, track còn 13 điểm, không còn khối gợi ý (state none)",
+    "[2026-12-05T11:11:27.804Z] S6 khôi phục: mask={\"shape\":\"ellipse\",\"x\":0.35,\"y\":0.5,\"w\":0.3,\"h\":0.3,\"feather\":0,\"kf\":0}, track n=13, hint={\"found\":true,\"state\":\"follow\",\"form\":\"proper\",\"text\":\"🎯 Mask đang bám theo motion track — tâm mask di chuyển theo quỹ đạo gắn trên clip (gỡ quỹ đạo sẽ dừng cả clip lẫn mask).\",\"visible\":true}",
+    "[2026-12-05T11:11:27.804Z] PASS: S6 (b4) gợi ý O5 hiện lại khi đủ mask + track (khôi phục) — \"🎯 Mask đang bám theo motion track — tâm mask di chuyển theo quỹ đạo gắn trên clip (gỡ quỹ đạo sẽ dừng cả clip lẫn mask).\"",
+    "[2026-12-05T11:11:30.895Z] PASS: S7 cô lập clip B (setup) — timeline còn đúng 1 clip (clip B)",
+    "[2026-12-05T11:11:38.496Z] S7 chẩn đoán bóng: t=1 blob=(0.4436,0.5001) n=2208 | bóng dark=(0.4417,0.5071) n=2744 confirmed=true signals={\"element\":true,\"playhead\":true,\"changed\":true,\"stable\":true}",
+    "[2026-12-05T11:11:38.496Z] S7 chẩn đoán bóng: t=5 blob=(0.5559,0.5002) n=2219 | bóng dark=(0.555,0.5072) n=2746 confirmed=true signals={\"element\":true,\"playhead\":true,\"changed\":true,\"stable\":true}",
+    "[2026-12-05T11:11:38.496Z] PASS: S7 chẩn đoán: bóng nằm giữa mask ở cả 2 thời điểm (video đứng yên, mask bám track) — t=1 bóng=(0.4417,0.5071) mask=(0.4436,0.5001); t=5 bóng=(0.555,0.5072) mask=(0.5559,0.5002); mask đã di chuyển Δx=0.112, bóng Δx=0.113 (kỳ vọng canvas 0.112)",
+    "[2026-12-05T11:11:38.496Z] PASS: E0 không có lỗi JS/unhandledrejection trong trang",
+    "[2026-12-05T11:11:38.496Z] \n== KẾT QUẢ CLICK-TEST O8: 21/21 pass, 0 fail, 0 note ==",
+    "[2026-12-05T11:11:38.496Z] report JSON theo lượt: /tmp/t8-236-run/o8-chromium/o8-clicktest-report-2026-12-05T11-10-42-d41699ba-pid45050.json"
+  ]
+}

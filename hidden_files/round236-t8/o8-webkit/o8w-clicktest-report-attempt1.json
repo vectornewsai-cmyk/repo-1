@@ -1,0 +1,30 @@
+{
+  "run": {
+    "stamp": "2026-12-05T11-06-21",
+    "bootId": "d41699ba",
+    "pid": 26458,
+    "file": "/tmp/t8-236-run/o8-webkit/o8w-clicktest-report-2026-12-05T11-06-21-d41699ba-pid26458.json"
+  },
+  "results": [
+    {
+      "name": "S0 setup: mẫu tự load (WebKit)",
+      "ok": true,
+      "detail": "3 clip, media [mau-1.png(image,file=true), mau-2.png(image,file=true)], project=1280x720"
+    },
+    {
+      "name": "S1 tắt auto-proxy trước khi import (setup, WebKit)",
+      "ok": false,
+      "detail": "toggle={\"ok\":false,\"method\":\"mouse\",\"detail\":\"không đo được rect checkbox tự tạo proxy\"}"
+    }
+  ],
+  "logLines": [
+    "[2026-12-05T11:06:21.345Z] vite dev :5560, DISPLAY=:189, bridge :8861",
+    "[2026-12-05T11:06:22.392Z] bridge OK: http://127.0.0.1:8861",
+    "[2026-12-05T11:06:22.392Z] sóng EPERM đã tắt, khởi động vite",
+    "[2026-12-05T11:06:23.439Z] vite dev đã lên",
+    "[2026-12-05T11:06:26.158Z] webkit launched, version: 27.2",
+    "[2026-12-05T11:06:32.296Z] PASS: S0 setup: mẫu tự load (WebKit) — 3 clip, media [mau-1.png(image,file=true), mau-2.png(image,file=true)], project=1280x720",
+    "[2026-12-05T11:06:32.496Z] FAIL: S1 tắt auto-proxy trước khi import (setup, WebKit) — toggle={\"ok\":false,\"method\":\"mouse\",\"detail\":\"không đo được rect checkbox tự tạo proxy\"}"
+  ],
+  "harnessError": "page.setInputFiles: Target crashed \nCall log:\n  - waiting for locator('.mediabin input[type=\\'file\\']')\n"
+}

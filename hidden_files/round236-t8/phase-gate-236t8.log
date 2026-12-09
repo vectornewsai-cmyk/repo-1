@@ -1,0 +1,36 @@
+PHASE-GATE driver-start 2026-12-05T10:45:56Z PASS (cho 0s; kiem lan 1; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE webkit-84l10-launch 2026-12-05T10:45:59Z PASS (cho 0s; kiem lan 2; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE-RELEASE webkit-84l10-release 2026-12-05T10:47:20Z PASS (cho 0s) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE webkit-84l10-flush 2026-12-05T10:47:20Z PASS (cho 0s; kiem lan 4; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE webkit-85m4-launch 2026-12-05T10:47:20Z PASS (cho 0s; kiem lan 5; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE-RELEASE webkit-85m4-release 2026-12-05T10:49:57Z PASS (cho 0s) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE webkit-85m4-flush 2026-12-05T10:49:57Z PASS (cho 0s; kiem lan 7; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE webkit-86n2-hb128-launch 2026-12-05T10:49:57Z PASS (cho 0s; kiem lan 8; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE-RELEASE webkit-86n2-hb128-release 2026-12-05T10:54:13Z PASS (cho 0s) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE webkit-86n2-hb128-flush 2026-12-05T10:54:13Z PASS (cho 0s; kiem lan 10; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE chromium-84l10-launch 2026-12-05T10:54:14Z PASS (cho 0s; kiem lan 11; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE-RELEASE chromium-84l10-release 2026-12-05T10:55:29Z PASS (cho 0s) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE chromium-84l10-flush 2026-12-05T10:55:29Z PASS (cho 0s; kiem lan 13; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE chromium-85m4-launch 2026-12-05T10:55:29Z PASS (cho 0s; kiem lan 14; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE-RELEASE chromium-85m4-release 2026-12-05T10:57:46Z PASS (cho 0s) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE chromium-85m4-flush 2026-12-05T10:57:46Z PASS (cho 0s; kiem lan 16; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE chromium-86n2-hb128-launch 2026-12-05T10:57:46Z PASS (cho 0s; kiem lan 17; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE-RELEASE chromium-86n2-hb128-release 2026-12-05T11:01:52Z PASS (cho 0s) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE chromium-86n2-hb128-flush 2026-12-05T11:01:53Z PASS (cho 0s; kiem lan 19; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE driver-end-flush 2026-12-05T11:01:53Z PASS (cho 0s; kiem lan 20; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE-NOW driver-exit-flush 2026-12-05T11:01:56Z PASS (7/7 VANG)
+PHASE-GATE o8-acquire 2026-12-05T11:03:06Z PASS (cho 0s; kiem lan 1; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE-RELEASE o8-release 2026-12-05T11:05:08Z PASS (cho 0s) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE-NOW o8-exit-flush 2026-12-05T11:05:08Z PASS (7/7 VANG)
+PHASE-GATE o8-acquire 2026-12-05T11:06:20Z PASS (cho 0s; kiem lan 1; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE o8-webkit-attempt1 2026-12-05T11:06:20Z PASS (cho 0s; kiem lan 2; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE o8-webkit-attempt1-flush 2026-12-05T11:06:33Z PASS (cho 0s; kiem lan 3; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE o8-s1-probe 2026-12-05T11:06:33Z PASS (cho 0s; kiem lan 4; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE o8-probe-flush 2026-12-05T11:06:33Z PASS (cho 0s; kiem lan 5; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE o8-webkit-attempt2 2026-12-05T11:06:33Z PASS (cho 0s; kiem lan 6; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE o8-webkit-attempt2-flush 2026-12-05T11:10:42Z PASS (cho 0s; kiem lan 7; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE o8-chromium 2026-12-05T11:10:42Z PASS (cho 0s; kiem lan 8; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE o8-chromium-flush 2026-12-05T11:11:39Z PASS (cho 0s; kiem lan 9; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE o8-end-flush 2026-12-05T11:11:39Z PASS (cho 0s; kiem lan 10; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE-RELEASE o8-release 2026-12-05T11:11:39Z PASS (cho 0s) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE-NOW o8-exit-flush 2026-12-05T11:11:39Z PASS (7/7 VANG)

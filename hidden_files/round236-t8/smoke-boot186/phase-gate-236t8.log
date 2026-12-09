@@ -1,0 +1,2 @@
+PHASE-GATE driver-start 2026-12-05T09:06:20Z PASS (cho 0s; kiem lan 1; 7/7 VANG) boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0
+PHASE-GATE-NOW driver-exit-flush 2026-12-05T09:06:24Z PASS (7/7 VANG)

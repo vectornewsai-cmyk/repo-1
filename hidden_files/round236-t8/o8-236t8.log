@@ -1,0 +1,124 @@
+BOOT-CHECK-OK: boot d41699ba-d4d8-48df-bc43-8e76beb67bc0 btime 1796462986 khop ky vong (F-226-T8-10)
+=== T8-196 O8 driver start 2026-12-05T11:06:20Z boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0 preview.tsx=4ee771972f3d282fb7c5d9d695736c4c o8w=4994b4fc614e9dba7606237a09696c57 ===
+total 32
+drwxrwx---  2 root root   100 Dec  5 11:03 .
+drwxrwx--- 11 root root   580 Dec  5 11:03 ..
+-rw-rw----  1 root root 14756 Dec  5 11:03 o8-ball-720p-6s.mp4
+-rw-rw----  1 root root   464 Dec  5 11:03 o8-track-35-65.json
+-rw-rw----  1 root root 10827 Dec  5 11:03 o8-white-720p-6s.mp4
+GATE-CHECK O8 2026-12-05T11:06:20Z — T4 khong giu lock, load5=0.59 — acquire
+=== T8-196 O8 lock acquired 2026-12-05T11:06:20Z ===
+=== O8-GATE POSTBOOT/GST start 2026-12-05T11:06:20Z ===
+O8-GATE poll=1 2026-12-05T11:06:20Z boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0 postboot=1 (harness-6/6-on-boot (F-236-T8-1)) gst_so=269 gst_deb=269 inspect=0 dpkg=2
+O8-GATE-PASS 2026-12-05T11:06:20Z postboot=harness-6/6-on-boot (F-236-T8-1) gst_so=269 inspect=0 dpkg=2
+=== O8 WebKit attempt1 start 2026-12-05T11:06:20Z ===
+[2026-12-05T11:06:21.345Z] vite dev :5560, DISPLAY=:189, bridge :8861
+[2026-12-05T11:06:22.392Z] bridge OK: http://127.0.0.1:8861
+[2026-12-05T11:06:22.392Z] sóng EPERM đã tắt, khởi động vite
+[2026-12-05T11:06:23.439Z] vite dev đã lên
+[2026-12-05T11:06:26.158Z] webkit launched, version: 27.2
+[2026-12-05T11:06:32.296Z] PASS: S0 setup: mẫu tự load (WebKit) — 3 clip, media [mau-1.png(image,file=true), mau-2.png(image,file=true)], project=1280x720
+[2026-12-05T11:06:32.496Z] FAIL: S1 tắt auto-proxy trước khi import (setup, WebKit) — toggle={"ok":false,"method":"mouse","detail":"không đo được rect checkbox tự tạo proxy"}
+[o8w] HARNESS LỖI: page.setInputFiles: Target crashed 
+Call log:
+  - waiting for locator('.mediabin input[type=\'file\']')
+
+page.setInputFiles: Target crashed 
+Call log:
+  - waiting for locator('.mediabin input[type=\'file\']')
+
+    at async main (/home/hatch/workspace/repo-1/apps/web/scripts/clicktest-87o8-mask-track-webkit.mjs:555:3)
+    at async file:///home/hatch/workspace/repo-1/apps/web/scripts/clicktest-87o8-mask-track-webkit.mjs:845:10
+O8-WebKit-attempt1 exit=2 2026-12-05T11:06:33Z boot d41699ba-d4d8-48df-bc43-8e76beb67bc0
+JSON attempt1 giu rieng: o8w-clicktest-report-attempt1.json (1511 B)
+[2026-12-05T11:06:32.496Z] FAIL: S1 tắt auto-proxy trước khi import (setup, WebKit) — toggle={"ok":false,"method":"mouse","detail":"không đo được rect checkbox tự tạo proxy"}
+[o8w] HARNESS LỖI: page.setInputFiles: Target crashed 
+=== O8 S1 probe start 2026-12-05T11:06:33Z (attempt1 exit=2) ===
+node:internal/modules/esm/resolve:272
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/hatch/workspace/repo-1/hidden_files/round236-t8/eperm-retry.mjs' imported from /home/hatch/workspace/repo-1/hidden_files/round236-t8/o8-s1-probe-236t8.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+    at moduleResolve (node:internal/modules/esm/resolve:879:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:381:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/hatch/workspace/repo-1/hidden_files/round236-t8/eperm-retry.mjs'
+}
+
+Node.js v24.22.1
+O8-S1-probe exit=1 2026-12-05T11:06:33Z
+[2026-12-05T11:06:32.496Z] FAIL: S1 tắt auto-proxy trước khi import (setup, WebKit) — toggle={"ok":false,"method":"mouse","detail":"không đo được rect checkbox tự tạo proxy"}
+[2026-12-05T11:06:32.496Z] FAIL: S1 tắt auto-proxy trước khi import (setup, WebKit) — toggle={"ok":false,"method":"mouse","detail":"không đo được rect checkbox tự tạo proxy"}
+=== O8 WebKit attempt2 start 2026-12-05T11:06:33Z ===
+[2026-12-05T11:06:34.677Z] vite dev :5560, DISPLAY=:189, bridge :8861
+[2026-12-05T11:06:35.729Z] bridge OK: http://127.0.0.1:8861
+[2026-12-05T11:06:35.729Z] sóng EPERM đã tắt, khởi động vite
+[2026-12-05T11:06:36.777Z] vite dev đã lên
+[2026-12-05T11:06:38.485Z] webkit launched, version: 27.2
+[o8w] HARNESS LỖI: timeout chờ project mẫu tự load (3 clip, media bin 2 item) (last=null)
+Error: timeout chờ project mẫu tự load (3 clip, media bin 2 item) (last=null)
+    at waitFor (file:///home/hatch/workspace/repo-1/apps/web/scripts/clicktest-87o8-mask-track-webkit.mjs:369:11)
+    at async main (file:///home/hatch/workspace/repo-1/apps/web/scripts/clicktest-87o8-mask-track-webkit.mjs:540:14)
+    at async file:///home/hatch/workspace/repo-1/apps/web/scripts/clicktest-87o8-mask-track-webkit.mjs:845:10
+O8-WebKit-attempt2 exit=2 2026-12-05T11:10:42Z boot d41699ba-d4d8-48df-bc43-8e76beb67bc0
+JSON attempt2 giu rieng: o8w-clicktest-report-attempt2.json (677 B)
+[2026-12-05T11:06:32.496Z] FAIL: S1 tắt auto-proxy trước khi import (setup, WebKit) — toggle={"ok":false,"method":"mouse","detail":"không đo được rect checkbox tự tạo proxy"}
+[o8w] HARNESS LỖI: page.setInputFiles: Target crashed 
+[2026-12-05T11:06:32.496Z] FAIL: S1 tắt auto-proxy trước khi import (setup, WebKit) — toggle={"ok":false,"method":"mouse","detail":"không đo được rect checkbox tự tạo proxy"}
+[2026-12-05T11:06:32.496Z] FAIL: S1 tắt auto-proxy trước khi import (setup, WebKit) — toggle={"ok":false,"method":"mouse","detail":"không đo được rect checkbox tự tạo proxy"}
+[o8w] HARNESS LỖI: timeout chờ project mẫu tự load (3 clip, media bin 2 item) (last=null)
+=== O8 Chromium control start 2026-12-05T11:10:42Z ===
+[2026-12-05T11:10:43.006Z] pre-check đĩa: preview-fix đợt 87 = CÓ (preview.tsx có marker 'đợt 87'); gợi ý O5 = CÓ (MaskPanel.tsx); fragment O5 = 8/8 key đã merge vào vi.json [trackAttachBtn, trackAttachHint, trackDetach, trackFollow, assIgnored, maskNotFollowing, transitionIgnored, maskStillFollows]
+[2026-12-05T11:10:43.007Z] fixture o8-white-720p-6s.mp4: đã có trong SCRATCH, bỏ qua (không ghi đè)
+[2026-12-05T11:10:43.007Z] fixture o8-ball-720p-6s.mp4: đã có trong SCRATCH, bỏ qua (không ghi đè)
+[2026-12-05T11:10:43.007Z] fixture o8-track-35-65.json: đã có trong SCRATCH, bỏ qua (không ghi đè)
+[2026-12-05T11:10:43.018Z] vite dev :5554, debug :9656, DISPLAY=:197, bridge :8851
+[2026-12-05T11:10:44.112Z] bridge OK: http://127.0.0.1:8851
+[2026-12-05T11:10:44.113Z] sóng EPERM đã tắt, khởi động vite
+[2026-12-05T11:10:45.210Z] vite dev đã lên
+[2026-12-05T11:11:02.488Z] PASS: S0 setup: mẫu tự load — 3 clip, media [mau-1.webm(video,file=true), mau-2.webm(video,file=true)], duration=null, project=1280x720
+[2026-12-05T11:11:05.543Z] PASS: S1 tắt auto-proxy trước khi import (setup) — checked=true → false, CDP mouse click lần 2
+[2026-12-05T11:11:06.594Z] PASS: S2 import clip W: thẻ media xuất hiện — file=o8-white-720p-6s.mp4
+[2026-12-05T11:11:08.301Z] PASS: S2 thêm clip W lên timeline — clipId=c_wrm7h31, start=0, duration=6
+[2026-12-05T11:11:09.103Z] PASS: S2 cô lập clip W (gỡ các clip khác qua store — setup) — timeline còn đúng 1 clip (clip W)
+[2026-12-05T11:11:10.514Z] PASS: S2 chọn clip W trên timeline — CDP mouse click lần 1
+[2026-12-05T11:11:10.523Z] PASS: S2 MaskPanel + TrackPanel đều hiện khi chọn clip video — {"maskPanel":true,"trackPanel":true}
+[2026-12-05T11:11:12.193Z] PASS: S3 bấm 'Bật mask' qua UI — mask mặc định={"shape":"rect","x":0.5,"y":0.5,"w":1,"h":1,"feather":0,"kf":0}
+[2026-12-05T11:11:13.393Z] PASS: S3 đặt hình học mask qua UI (ellipse, cx 35%, w/h 30%) — mask={"shape":"ellipse","x":0.35,"y":0.5,"w":0.3,"h":0.3,"feather":0,"kf":0}
+[2026-12-05T11:11:16.095Z] S4 đo tĩnh: t=1.0 blob=(0.4158,0.5) n=2364 canvas=871x275 videoRect=(191.1,0,488.9x275) kỳ vọng canvas=(0.4158,0.5) stable=true confirmed=true signals={"element":true,"playhead":true,"changed":false,"stable":true} videos=[]
+[2026-12-05T11:11:16.095Z] S4 đo tĩnh: t=5.0 blob=(0.4158,0.5) n=2364 stable=true confirmed=true signals={"element":true,"playhead":true,"changed":false,"stable":true} videos=[]
+[2026-12-05T11:11:16.095Z] PASS: S4 (c) mask tĩnh không track: đúng vị trí ở 2 thời điểm — t=1 blob=(0.4158,0.5) n=2364; t=5 blob=(0.4158,0.5) n=2364; kỳ vọng canvas=(0.4158,0.5) (project (0.35,0.50) qua letterbox)
+[2026-12-05T11:11:17.322Z] PASS: S5 gắn quỹ đạo qua UI TrackPanel (file input thật) — 13 điểm, first={"t":0,"x":0.35,"y":0.5}, last={"t":6,"x":0.65,"y":0.5}; panel="🎯 THEO DÕI CHUYỂN ĐỘNG |  | Đã gắn quỹ đạo: 13 điểm. Clip sẽ bám theo vật thể trong preview và render thật. |  | Nạp qu"
+[2026-12-05T11:11:19.898Z] S5 đo bám: t=1.0 blob=(0.4436,0.5) n=2364 bbox=[0.361,0.356,0.526,0.647] canvas=871x275 kỳ vọng MỚI canvas=(0.4439,0.5) CŨ canvas=(0.3597,0.5) stable=true confirmed=true signals={"element":true,"playhead":true,"changed":true,"stable":true} videos=[]
+[2026-12-05T11:11:19.898Z] S5 đo bám: t=5.0 blob=(0.556,0.5001) n=2363 bbox=[0.473,0.356,0.638,0.647] kỳ vọng MỚI canvas=(0.5561,0.5) CŨ canvas=(0.4719,0.5) stable=true confirmed=true signals={"element":true,"playhead":true,"changed":true,"stable":true} videos=[]
+[2026-12-05T11:11:19.898Z] PASS: S5 (a) mask bám track: tâm mask = vị trí track ở 2 thời điểm — t=1 blob x=0.4436 (kỳ vọng canvas 0.4439 = project 0.40); t=5 blob x=0.556 (kỳ vọng canvas 0.5561 = project 0.60); Δx=0.112 (kỳ vọng 0.112); cy≈0.50
+[2026-12-05T11:11:20.918Z] S5 đo lúc phát: playhead local=0.7 (kỳ vọng track project x=0.385 -> canvas 0.4355), blob=(0.4353,0.5001) n=2356
+[2026-12-05T11:11:20.918Z] PASS: S5 (a2) mask bám track lúc đang phát — playhead local=0.7, blob x=0.4353 (kỳ vọng canvas 0.4355 = project 0.385 ±0.03)
+[2026-12-05T11:11:20.924Z] PASS: S6 (b1) gợi ý O5 hiện khi đủ mask + track — "🎯 Mask đang bám theo motion track — tâm mask di chuyển theo quỹ đạo gắn trên clip (gỡ quỹ đạo sẽ dừng cả clip lẫn mask)."
+[2026-12-05T11:11:21.824Z] PASS: S6 (b2a) bấm nút gỡ của MaskPanel thì track mất thật — nút="Gỡ quỹ đạo khỏi clip", track=undefined sau khi bấm
+[2026-12-05T11:11:21.824Z] PASS: S6 (b2b) gợi ý O5 chuyển sang attach khi chỉ có mask (đã gỡ track) — dạng=proper, "Mask đang đứng yên. Gắn motion track cho clip để mask bám theo vật thể."
+[2026-12-05T11:11:25.291Z] PASS: S6 (b3) gợi ý O5 ẩn khi chỉ có track (đã tắt mask) — mask=undefined, track còn 13 điểm, không còn khối gợi ý (state none)
+[2026-12-05T11:11:27.804Z] S6 khôi phục: mask={"shape":"ellipse","x":0.35,"y":0.5,"w":0.3,"h":0.3,"feather":0,"kf":0}, track n=13, hint={"found":true,"state":"follow","form":"proper","text":"🎯 Mask đang bám theo motion track — tâm mask di chuyển theo quỹ đạo gắn trên clip (gỡ quỹ đạo sẽ dừng cả clip lẫn mask).","visible":true}
+[2026-12-05T11:11:27.804Z] PASS: S6 (b4) gợi ý O5 hiện lại khi đủ mask + track (khôi phục) — "🎯 Mask đang bám theo motion track — tâm mask di chuyển theo quỹ đạo gắn trên clip (gỡ quỹ đạo sẽ dừng cả clip lẫn mask)."
+[2026-12-05T11:11:30.895Z] PASS: S7 cô lập clip B (setup) — timeline còn đúng 1 clip (clip B)
+[2026-12-05T11:11:38.496Z] S7 chẩn đoán bóng: t=1 blob=(0.4436,0.5001) n=2208 | bóng dark=(0.4417,0.5071) n=2744 confirmed=true signals={"element":true,"playhead":true,"changed":true,"stable":true}
+[2026-12-05T11:11:38.496Z] S7 chẩn đoán bóng: t=5 blob=(0.5559,0.5002) n=2219 | bóng dark=(0.555,0.5072) n=2746 confirmed=true signals={"element":true,"playhead":true,"changed":true,"stable":true}
+[2026-12-05T11:11:38.496Z] PASS: S7 chẩn đoán: bóng nằm giữa mask ở cả 2 thời điểm (video đứng yên, mask bám track) — t=1 bóng=(0.4417,0.5071) mask=(0.4436,0.5001); t=5 bóng=(0.555,0.5072) mask=(0.5559,0.5002); mask đã di chuyển Δx=0.112, bóng Δx=0.113 (kỳ vọng canvas 0.112)
+[2026-12-05T11:11:38.496Z] PASS: E0 không có lỗi JS/unhandledrejection trong trang
+[2026-12-05T11:11:38.496Z] 
+== KẾT QUẢ CLICK-TEST O8: 21/21 pass, 0 fail, 0 note ==
+[2026-12-05T11:11:38.496Z] report JSON theo lượt: /tmp/t8-236-run/o8-chromium/o8-clicktest-report-2026-12-05T11-10-42-d41699ba-pid45050.json
+O8-Chromium exit=0 2026-12-05T11:11:39Z
+JSON Chromium giu rieng: o8-clicktest-report-chromium.json (12403 B)
+== KẾT QUẢ CLICK-TEST O8: 21/21 pass, 0 fail, 0 note ==
+O8 DONE 2026-12-05T11:11:39Z webkit1=2 webkit2=2 chromium=0
+=== T8-196 O8 release lock 2026-12-05T11:11:39Z ===
+vite sau release: curl5560=000000 curl5554=000000

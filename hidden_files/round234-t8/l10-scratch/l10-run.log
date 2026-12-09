@@ -1,0 +1,19 @@
+[2026-12-05T04:08:14.663Z] vite dev sẵn sàng: http://127.0.0.1:5390/ (clip10: http://127.0.0.1:8890/h_h264_320x180_30s.mp4; clip4: http://127.0.0.1:8890/g_h264_320x180_4s.mp4)
+[2026-12-05T04:08:24.945Z] [webkit] setup W1 (clip 30 s): {"mediaName":"h_h264_320x180_30s.mp4","mediaKind":"video","clips":[{"trackId":"v1","clipId":"c-l10","src":"h_h264_320x180_30s.mp4","start":0,"duration":30}]}
+[2026-12-05T04:08:27.193Z] [webkit] W1-lần1: element đồng bộ sau 0.1 s (playhead=0.233, ct=1.067)
+[2026-12-05T04:08:29.562Z] [webkit] W1-lần1 PASS — restartEndedVideo 0→1 (delta=+1, hạ-cánh-về-target=true); sau khi gỡ: playhead 0.433→1.2, ct=1.333, playing=true, errors=0
+[2026-12-05T04:08:32.328Z] [webkit] W1-lần2: element đồng bộ sau 1.8 s (playhead=1.333, ct=1.467)
+[2026-12-05T04:08:34.562Z] [webkit] W1-lần2 PASS — restartEndedVideo 1→2 (delta=+1, hạ-cánh-về-target=true); sau khi gỡ: playhead 2.1→2.633, ct=2.733, playing=true, errors=0
+[2026-12-05T04:08:37.366Z] [webkit] W1b pause/resume: playing true→false→true
+[2026-12-05T04:08:38.673Z] [webkit] W1-lần3: element đồng bộ sau 1.3 s (playhead=1.267, ct=1.491)
+[2026-12-05T04:08:40.657Z] [webkit] W1-lần3 PASS — restartEndedVideo 2→3 (delta=+1, hạ-cánh-về-target=true); sau khi gỡ: playhead 1.7→2.367, ct=2.433, playing=true, errors=0
+[2026-12-05T04:08:47.164Z] [HB128] sampleFor W2 elapsed=5s n=14 lastPlayhead=3.533 lastCt=3.7 paused=false seeking=false playing=true
+[2026-12-05T04:08:52.164Z] [HB128] sampleFor W2 elapsed=10s n=28 lastPlayhead=8.667 lastCt=8.9 paused=false seeking=false playing=true
+[2026-12-05T04:08:57.165Z] [HB128] sampleFor W2 elapsed=15s n=43 lastPlayhead=13.867 lastCt=14.259 paused=false seeking=false playing=true
+[2026-12-05T04:09:02.164Z] [HB128] sampleFor W2 elapsed=20s n=56 lastPlayhead=18.933 lastCt=19.251 paused=false seeking=false playing=true
+[2026-12-05T04:09:07.164Z] [HB128] sampleFor W2 elapsed=25s n=69 lastPlayhead=24 lastCt=24.167 paused=false seeking=false playing=true
+[2026-12-05T04:09:12.165Z] [HB128] sampleFor W2 elapsed=30s n=81 lastPlayhead=28.833 lastCt=29 paused=false seeking=false playing=true
+[2026-12-05T04:09:13.534Z] [webkit] W2 PASS — playhead cuối=29.967 (tới cuối=true), restart tự nhiên Δ=0, errors=0
+[2026-12-05T04:09:16.655Z] [webkit] setup E4 (clip 4 s = cuối timeline): {"mediaName":"g_h264_320x180_4s.mp4","mediaKind":"video","clips":[{"trackId":"v1","clipId":"c-l10","src":"g_h264_320x180_4s.mp4","start":0,"duration":4}]}
+[2026-12-05T04:09:22.651Z] [HB128] sampleFor E4 elapsed=5s n=13 lastPlayhead=3.5 lastCt=3.866 paused=false seeking=false playing=true
+[2026-12-05T04:09:26.049Z] [webkit] E4 PASS — tới cuối=true, playing cuối=false, restartEndedVideo tại cuối=3 → sau 3 s=3, ct cuối=4, ended=true, errors=0

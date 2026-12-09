@@ -1,0 +1,17 @@
+{
+  "run": {
+    "stamp": "2026-12-05T11-06-34",
+    "bootId": "d41699ba",
+    "pid": 26650,
+    "file": "/tmp/t8-236-run/o8-webkit/o8w-clicktest-report-2026-12-05T11-06-34-d41699ba-pid26650.json"
+  },
+  "results": [],
+  "logLines": [
+    "[2026-12-05T11:06:34.677Z] vite dev :5560, DISPLAY=:189, bridge :8861",
+    "[2026-12-05T11:06:35.729Z] bridge OK: http://127.0.0.1:8861",
+    "[2026-12-05T11:06:35.729Z] sóng EPERM đã tắt, khởi động vite",
+    "[2026-12-05T11:06:36.777Z] vite dev đã lên",
+    "[2026-12-05T11:06:38.485Z] webkit launched, version: 27.2"
+  ],
+  "harnessError": "timeout chờ project mẫu tự load (3 clip, media bin 2 item) (last=null)"
+}

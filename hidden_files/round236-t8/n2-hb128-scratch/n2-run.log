@@ -1,0 +1,55 @@
+[2026-12-05T10:50:13.546Z] vite dev sẵn sàng: http://127.0.0.1:5490/ (clip30: http://127.0.0.1:8990/h_h264_320x180_30s.mp4)
+[2026-12-05T10:50:21.905Z] [webkit] setup (clip 30 s): {"mediaName":"h_h264_320x180_30s.mp4","mediaKind":"video","clips":[{"trackId":"v1","clipId":"c-m4","src":"h_h264_320x180_30s.mp4","start":0,"duration":30}]}
+[2026-12-05T10:50:25.210Z] [webkit] P1: element đồng bộ sau 1.9 s (playhead=1, ct=1.133)
+[2026-12-05T10:50:28.014Z] [webkit] P1: ép ended → restart 0→1 (fired=true), gỡ ghi đè: endedNow=false; sau settle 1,5 s: restart=1, events=1
+[2026-12-05T10:50:33.015Z] [HB128] sampleFor P1-phaseA elapsed=5s n=17/100 lastCt=7.933 lastPlayhead=7.767 seeking=false
+[2026-12-05T10:50:38.015Z] [HB128] sampleFor P1-phaseA elapsed=10s n=34/100 lastCt=13.033 lastPlayhead=12.8 seeking=false
+[2026-12-05T10:50:43.015Z] [HB128] sampleFor P1-phaseA elapsed=15s n=51/100 lastCt=17.867 lastPlayhead=17.733 seeking=false
+[2026-12-05T10:50:48.015Z] [HB128] sampleFor P1-phaseA elapsed=20s n=70/100 lastCt=22.8 lastPlayhead=22.633 seeking=false
+[2026-12-05T10:50:48.323Z] [webkit] P1 PASS (không restart dư) — extraEvents=[]
+[2026-12-05T10:50:54.945Z] [HB128] sampleFor P2-phaseB elapsed=5s n=17/75 lastCt=4.4 lastPlayhead=4.333 seeking=false
+[2026-12-05T10:50:59.946Z] [HB128] sampleFor P2-phaseB elapsed=10s n=35/75 lastCt=9.4 lastPlayhead=9.3 seeking=false
+[2026-12-05T10:51:04.946Z] [HB128] sampleFor P2-phaseB elapsed=15s n=54/75 lastCt=14.633 lastPlayhead=14.5 seeking=false
+[2026-12-05T10:51:05.180Z] [webkit] P2 PASS (không restart dư) — reset lúc 2026-12-05T10:50:49.321Z (xong 624 ms), extraEvents=[]
+[2026-12-05T10:51:08.356Z] [webkit] P3: element đồng bộ sau 1.8 s (playhead=1.467, ct=1.533)
+[2026-12-05T10:51:13.488Z] [HB128] sampleFor P3-control elapsed=5s n=18/100 lastCt=6.4 lastPlayhead=6.333 seeking=false
+[2026-12-05T10:51:18.488Z] [HB128] sampleFor P3-control elapsed=10s n=36/100 lastCt=11.467 lastPlayhead=11.367 seeking=false
+[2026-12-05T10:51:23.488Z] [HB128] sampleFor P3-control elapsed=15s n=54/100 lastCt=16.267 lastPlayhead=16.2 seeking=false
+[2026-12-05T10:51:28.488Z] [HB128] sampleFor P3-control elapsed=20s n=73/100 lastCt=21.637 lastPlayhead=21.467 seeking=false
+[2026-12-05T10:51:28.594Z] [webkit] P3 PASS (0 restart — phát thường ổn định) — extraEvents=[]
+[2026-12-05T10:51:31.153Z] [webkit] P4-lần1: element đồng bộ sau 1.2 s (playhead=0.967, ct=1.067)
+[2026-12-05T10:51:33.224Z] [webkit] P4-lần1 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.322, playing=true, errors=0
+[2026-12-05T10:51:35.689Z] [webkit] P4-lần2: element đồng bộ sau 1.8 s (playhead=1, ct=1.2)
+[2026-12-05T10:51:37.713Z] [webkit] P4-lần2 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.333, playing=true, errors=0
+[2026-12-05T10:51:40.316Z] [webkit] P4-lần3: element đồng bộ sau 1.9 s (playhead=1.5, ct=1.567)
+[2026-12-05T10:51:42.545Z] [webkit] P4-lần3 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.867, playing=true, errors=0
+[2026-12-05T10:51:48.412Z] [HB128] sampleFor P5-phaseB-long elapsed=5s n=18/200 lastCt=4.3 lastPlayhead=4.233 seeking=false
+[2026-12-05T10:51:53.412Z] [HB128] sampleFor P5-phaseB-long elapsed=10s n=36/200 lastCt=9.233 lastPlayhead=9.167 seeking=false
+[2026-12-05T10:51:58.413Z] [HB128] sampleFor P5-phaseB-long elapsed=15s n=54/200 lastCt=14.4 lastPlayhead=14.233 seeking=false
+[2026-12-05T10:52:03.413Z] [HB128] sampleFor P5-phaseB-long elapsed=20s n=73/200 lastCt=19.233 lastPlayhead=19.167 seeking=false
+[2026-12-05T10:52:08.413Z] [HB128] sampleFor P5-phaseB-long elapsed=25s n=93/200 lastCt=24.521 lastPlayhead=24.367 seeking=false
+[2026-12-05T10:52:13.413Z] [HB128] sampleFor P5-phaseB-long elapsed=30s n=111/200 lastCt=29.2 lastPlayhead=29.233 seeking=false
+[2026-12-05T10:52:18.414Z] [HB128] sampleFor P5-phaseB-long elapsed=35s n=135/200 lastCt=29.8 lastPlayhead=30 seeking=false
+[2026-12-05T10:52:23.414Z] [HB128] sampleFor P5-phaseB-long elapsed=40s n=159/200 lastCt=29.8 lastPlayhead=30 seeking=false
+[2026-12-05T10:52:23.421Z] [webkit] P5 PASS (không restart dư trong 40 s sau reset) — seek kẹt dài nhất 0 mẫu (~0.0 s), extraEvents=[]
+[2026-12-05T10:52:28.801Z] [HB128] P6-wait wait elapsed=5s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:52:33.800Z] [HB128] P6-wait wait elapsed=10s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:52:38.801Z] [HB128] P6-wait wait elapsed=15s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:52:43.802Z] [HB128] P6-wait wait elapsed=20s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:52:48.802Z] [HB128] P6-wait wait elapsed=25s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:52:53.802Z] [HB128] P6-wait wait elapsed=30s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:52:58.802Z] [HB128] P6-wait wait elapsed=35s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:53:03.803Z] [HB128] P6-wait wait elapsed=40s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:53:08.804Z] [HB128] P6-wait wait elapsed=45s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:53:13.804Z] [HB128] P6-wait wait elapsed=50s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:53:18.805Z] [HB128] P6-wait wait elapsed=55s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:53:23.805Z] [HB128] P6-wait wait elapsed=60s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:53:28.806Z] [HB128] P6-wait wait elapsed=65s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:53:33.806Z] [HB128] P6-wait wait elapsed=70s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:53:38.806Z] [HB128] P6-wait wait elapsed=75s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:53:43.805Z] [HB128] P6-wait wait elapsed=80s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:53:48.806Z] [HB128] P6-wait wait elapsed=85s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:53:53.806Z] [HB128] P6-wait wait elapsed=90s playhead=30 ct=29.8 paused=true seeking=false playing=false
+[2026-12-05T10:54:00.931Z] [HB128] sampleFor P6-after-landing elapsed=5s n=25/50 lastCt=29.8 lastPlayhead=30 seeking=false
+[2026-12-05T10:54:05.932Z] [HB128] sampleFor P6-after-landing elapsed=10s n=49/50 lastCt=29.8 lastPlayhead=30 seeking=false
+[2026-12-05T10:54:05.948Z] [webkit] P6 KHÔNG-KẸT (element phát thường suốt 90 s chờ — 0 restart) — landed=null, extraEvents=[]

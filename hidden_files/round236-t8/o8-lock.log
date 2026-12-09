@@ -1,0 +1,6 @@
+vite-lock-v2: đã lấy ticket 1-1796468587069995214-25791-t8-round236 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round236 port=5560 owner_pid=25743, chờ 0s, ticket 1-1796468587069995214-25791-t8-round236)
+vite-lock-v2: ĐÃ NHẢ (thread=t8-round236 2026-12-05T11:05:08Z, giữ 121s)
+vite-lock-v2: đã lấy ticket 1-1796468780472346179-26356-t8-round236 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round236 port=5560 owner_pid=26303, chờ 0s, ticket 1-1796468780472346179-26356-t8-round236)
+vite-lock-v2: ĐÃ NHẢ (thread=t8-round236 2026-12-05T11:11:39Z, giữ 319s)
