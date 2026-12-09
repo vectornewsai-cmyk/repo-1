@@ -1,0 +1,214 @@
+[2026-12-01T09:54:42.361Z] vite dev sẵn sàng: http://127.0.0.1:5390/ (clip10: http://127.0.0.1:8890/h_h264_320x180_30s.mp4; clip4: http://127.0.0.1:8890/g_h264_320x180_4s.mp4)
+[2026-12-01T09:54:54.806Z] [webkit] setup W1 (clip 30 s): {"mediaName":"h_h264_320x180_30s.mp4","mediaKind":"video","clips":[{"trackId":"v1","clipId":"c-l10","src":"h_h264_320x180_30s.mp4","start":0,"duration":30}]}
+[2026-12-01T09:54:57.026Z] [webkit] W1-lần1: element đồng bộ sau 0.1 s (playhead=0.733, ct=1.433)
+[2026-12-01T09:54:59.366Z] [webkit] W1-lần1 PASS — restartEndedVideo 0→1 (delta=+1, hạ-cánh-về-target=true); sau khi gỡ: playhead 0.9→1.8, ct=1.9, playing=true, errors=0
+[2026-12-01T09:55:02.121Z] [webkit] W1-lần2: element đồng bộ sau 1.9 s (playhead=0.933, ct=1.033)
+[2026-12-01T09:55:04.200Z] [webkit] W1-lần2 PASS — restartEndedVideo 1→2 (delta=+1, hạ-cánh-về-target=true); sau khi gỡ: playhead 1.3→1.933, ct=2.167, playing=true, errors=0
+[2026-12-01T09:55:06.865Z] [webkit] W1b pause/resume: playing true→false→true
+[2026-12-01T09:55:07.595Z] [webkit] W1-lần3: element đồng bộ sau 0.7 s (playhead=0.933, ct=1.033)
+[2026-12-01T09:55:09.512Z] [webkit] W1-lần3 PASS — restartEndedVideo 2→3 (delta=+1, hạ-cánh-về-target=true); sau khi gỡ: playhead 1.267→1.9, ct=2.033, playing=true, errors=0
+[2026-12-01T09:55:16.160Z] [HB128] sampleFor W2 elapsed=5s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:55:21.164Z] [HB128] sampleFor W2 elapsed=10s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:55:26.168Z] [HB128] sampleFor W2 elapsed=15s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:55:31.169Z] [HB128] sampleFor W2 elapsed=20s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:55:36.174Z] [HB128] sampleFor W2 elapsed=25s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:55:41.177Z] [HB128] sampleFor W2 elapsed=30s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:55:46.177Z] [HB128] sampleFor W2 elapsed=35s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:55:51.180Z] [HB128] sampleFor W2 elapsed=40s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:55:56.182Z] [HB128] sampleFor W2 elapsed=45s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:56:01.187Z] [HB128] sampleFor W2 elapsed=50s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:56:06.187Z] [HB128] sampleFor W2 elapsed=55s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:56:11.188Z] [HB128] sampleFor W2 elapsed=60s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:56:14.016Z] WATCHDOG-137: evaluate im lang >60s tai runEngine:477 — chup chan doan (khong doi verdict)
+[2026-12-01T09:56:14.150Z] WATCHDOG-137: diag script xong (xem smoke/stall-*)
+[2026-12-01T09:56:16.191Z] [HB128] sampleFor W2 elapsed=65s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:56:21.193Z] [HB128] sampleFor W2 elapsed=70s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:56:26.198Z] [HB128] sampleFor W2 elapsed=75s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:56:31.201Z] [HB128] sampleFor W2 elapsed=80s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:56:36.201Z] [HB128] sampleFor W2 elapsed=85s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:56:41.206Z] [HB128] sampleFor W2 elapsed=90s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:56:44.040Z] WATCHDOG-137 probe runEngine:477: probe-1+1 TIMEOUT 30s (kenh evaluate ket cung / page JS chet)
+[2026-12-01T09:56:46.209Z] [HB128] sampleFor W2 elapsed=95s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:56:51.215Z] [HB128] sampleFor W2 elapsed=100s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:56:56.215Z] [HB128] sampleFor W2 elapsed=105s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:57:01.216Z] [HB128] sampleFor W2 elapsed=110s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:57:06.221Z] [HB128] sampleFor W2 elapsed=115s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:57:11.226Z] [HB128] sampleFor W2 elapsed=120s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:57:16.227Z] [HB128] sampleFor W2 elapsed=125s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:57:21.232Z] [HB128] sampleFor W2 elapsed=130s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:57:26.234Z] [HB128] sampleFor W2 elapsed=135s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:57:31.239Z] [HB128] sampleFor W2 elapsed=140s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:57:36.240Z] [HB128] sampleFor W2 elapsed=145s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:57:41.241Z] [HB128] sampleFor W2 elapsed=150s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:57:46.242Z] [HB128] sampleFor W2 elapsed=155s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:57:51.244Z] [HB128] sampleFor W2 elapsed=160s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:57:56.249Z] [HB128] sampleFor W2 elapsed=165s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:58:01.254Z] [HB128] sampleFor W2 elapsed=170s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:58:06.257Z] [HB128] sampleFor W2 elapsed=175s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:58:11.259Z] [HB128] sampleFor W2 elapsed=180s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:58:16.263Z] [HB128] sampleFor W2 elapsed=185s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:58:21.269Z] [HB128] sampleFor W2 elapsed=190s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:58:26.274Z] [HB128] sampleFor W2 elapsed=195s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:58:31.280Z] [HB128] sampleFor W2 elapsed=200s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:58:36.284Z] [HB128] sampleFor W2 elapsed=205s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:58:41.284Z] [HB128] sampleFor W2 elapsed=210s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:58:46.286Z] [HB128] sampleFor W2 elapsed=215s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:58:51.290Z] [HB128] sampleFor W2 elapsed=220s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:58:56.296Z] [HB128] sampleFor W2 elapsed=225s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:59:01.301Z] [HB128] sampleFor W2 elapsed=230s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:59:06.307Z] [HB128] sampleFor W2 elapsed=235s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:59:11.307Z] [HB128] sampleFor W2 elapsed=240s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:59:16.309Z] [HB128] sampleFor W2 elapsed=245s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:59:21.313Z] [HB128] sampleFor W2 elapsed=250s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:59:26.314Z] [HB128] sampleFor W2 elapsed=255s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:59:31.319Z] [HB128] sampleFor W2 elapsed=260s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:59:36.325Z] [HB128] sampleFor W2 elapsed=265s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:59:41.325Z] [HB128] sampleFor W2 elapsed=270s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:59:46.330Z] [HB128] sampleFor W2 elapsed=275s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:59:51.336Z] [HB128] sampleFor W2 elapsed=280s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T09:59:56.338Z] [HB128] sampleFor W2 elapsed=285s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:00:01.342Z] [HB128] sampleFor W2 elapsed=290s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:00:06.345Z] [HB128] sampleFor W2 elapsed=295s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:00:11.346Z] [HB128] sampleFor W2 elapsed=300s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:00:16.347Z] [HB128] sampleFor W2 elapsed=305s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:00:21.352Z] [HB128] sampleFor W2 elapsed=310s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:00:26.355Z] [HB128] sampleFor W2 elapsed=315s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:00:31.360Z] [HB128] sampleFor W2 elapsed=320s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:00:36.365Z] [HB128] sampleFor W2 elapsed=325s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:00:41.365Z] [HB128] sampleFor W2 elapsed=330s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:00:46.371Z] [HB128] sampleFor W2 elapsed=335s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:00:51.376Z] [HB128] sampleFor W2 elapsed=340s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:00:56.381Z] [HB128] sampleFor W2 elapsed=345s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:01:01.383Z] [HB128] sampleFor W2 elapsed=350s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:01:06.388Z] [HB128] sampleFor W2 elapsed=355s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:01:11.389Z] [HB128] sampleFor W2 elapsed=360s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:01:16.391Z] [HB128] sampleFor W2 elapsed=365s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:01:21.396Z] [HB128] sampleFor W2 elapsed=370s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:01:26.402Z] [HB128] sampleFor W2 elapsed=375s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:01:31.406Z] [HB128] sampleFor W2 elapsed=380s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:01:36.407Z] [HB128] sampleFor W2 elapsed=385s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:01:41.408Z] [HB128] sampleFor W2 elapsed=390s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:01:46.413Z] [HB128] sampleFor W2 elapsed=395s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:01:51.418Z] [HB128] sampleFor W2 elapsed=400s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:01:56.421Z] [HB128] sampleFor W2 elapsed=405s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:02:01.425Z] [HB128] sampleFor W2 elapsed=410s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:02:06.431Z] [HB128] sampleFor W2 elapsed=415s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:02:11.431Z] [HB128] sampleFor W2 elapsed=420s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:02:16.436Z] [HB128] sampleFor W2 elapsed=425s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:02:21.442Z] [HB128] sampleFor W2 elapsed=430s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:02:26.443Z] [HB128] sampleFor W2 elapsed=435s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:02:31.444Z] [HB128] sampleFor W2 elapsed=440s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:02:36.450Z] [HB128] sampleFor W2 elapsed=445s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:02:41.450Z] [HB128] sampleFor W2 elapsed=450s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:02:46.454Z] [HB128] sampleFor W2 elapsed=455s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:02:51.458Z] [HB128] sampleFor W2 elapsed=460s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:02:56.463Z] [HB128] sampleFor W2 elapsed=465s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:03:01.469Z] [HB128] sampleFor W2 elapsed=470s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:03:06.474Z] [HB128] sampleFor W2 elapsed=475s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:03:11.474Z] [HB128] sampleFor W2 elapsed=480s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:03:16.480Z] [HB128] sampleFor W2 elapsed=485s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:03:21.480Z] [HB128] sampleFor W2 elapsed=490s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:03:26.485Z] [HB128] sampleFor W2 elapsed=495s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:03:31.488Z] [HB128] sampleFor W2 elapsed=500s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:03:36.492Z] [HB128] sampleFor W2 elapsed=505s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:03:41.492Z] [HB128] sampleFor W2 elapsed=510s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:03:46.498Z] [HB128] sampleFor W2 elapsed=515s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:03:51.501Z] [HB128] sampleFor W2 elapsed=520s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:03:56.504Z] [HB128] sampleFor W2 elapsed=525s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:04:01.509Z] [HB128] sampleFor W2 elapsed=530s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:04:06.515Z] [HB128] sampleFor W2 elapsed=535s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:04:11.515Z] [HB128] sampleFor W2 elapsed=540s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:04:16.521Z] [HB128] sampleFor W2 elapsed=545s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:04:21.525Z] [HB128] sampleFor W2 elapsed=550s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:04:26.530Z] [HB128] sampleFor W2 elapsed=555s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:04:31.535Z] [HB128] sampleFor W2 elapsed=560s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:04:36.538Z] [HB128] sampleFor W2 elapsed=565s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:04:41.539Z] [HB128] sampleFor W2 elapsed=570s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:04:46.543Z] [HB128] sampleFor W2 elapsed=575s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:04:51.544Z] [HB128] sampleFor W2 elapsed=580s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:04:56.546Z] [HB128] sampleFor W2 elapsed=585s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:05:01.551Z] [HB128] sampleFor W2 elapsed=590s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:05:06.557Z] [HB128] sampleFor W2 elapsed=595s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:05:11.557Z] [HB128] sampleFor W2 elapsed=600s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:05:16.561Z] [HB128] sampleFor W2 elapsed=605s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:05:21.562Z] [HB128] sampleFor W2 elapsed=610s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:05:26.567Z] [HB128] sampleFor W2 elapsed=615s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:05:31.573Z] [HB128] sampleFor W2 elapsed=620s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:05:36.577Z] [HB128] sampleFor W2 elapsed=625s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:05:41.578Z] [HB128] sampleFor W2 elapsed=630s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:05:46.582Z] [HB128] sampleFor W2 elapsed=635s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:05:51.588Z] [HB128] sampleFor W2 elapsed=640s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:05:56.589Z] [HB128] sampleFor W2 elapsed=645s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:06:01.590Z] [HB128] sampleFor W2 elapsed=650s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:06:06.595Z] [HB128] sampleFor W2 elapsed=655s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:06:11.595Z] [HB128] sampleFor W2 elapsed=660s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:06:16.596Z] [HB128] sampleFor W2 elapsed=665s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:06:21.597Z] [HB128] sampleFor W2 elapsed=670s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:06:26.602Z] [HB128] sampleFor W2 elapsed=675s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:06:31.605Z] [HB128] sampleFor W2 elapsed=680s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:06:36.610Z] [HB128] sampleFor W2 elapsed=685s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:06:41.611Z] [HB128] sampleFor W2 elapsed=690s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:06:46.615Z] [HB128] sampleFor W2 elapsed=695s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:06:51.621Z] [HB128] sampleFor W2 elapsed=700s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:06:56.625Z] [HB128] sampleFor W2 elapsed=705s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:07:01.628Z] [HB128] sampleFor W2 elapsed=710s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:07:06.629Z] [HB128] sampleFor W2 elapsed=715s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:07:11.630Z] [HB128] sampleFor W2 elapsed=720s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:07:16.635Z] [HB128] sampleFor W2 elapsed=725s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:07:21.638Z] [HB128] sampleFor W2 elapsed=730s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:07:26.642Z] [HB128] sampleFor W2 elapsed=735s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:07:31.647Z] [HB128] sampleFor W2 elapsed=740s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:07:36.653Z] [HB128] sampleFor W2 elapsed=745s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:07:41.653Z] [HB128] sampleFor W2 elapsed=750s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:07:46.658Z] [HB128] sampleFor W2 elapsed=755s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:07:51.663Z] [HB128] sampleFor W2 elapsed=761s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:07:56.668Z] [HB128] sampleFor W2 elapsed=766s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:08:01.671Z] [HB128] sampleFor W2 elapsed=771s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:08:06.676Z] [HB128] sampleFor W2 elapsed=776s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:08:11.677Z] [HB128] sampleFor W2 elapsed=781s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:08:16.680Z] [HB128] sampleFor W2 elapsed=786s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:08:21.684Z] [HB128] sampleFor W2 elapsed=791s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:08:26.686Z] [HB128] sampleFor W2 elapsed=796s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:08:31.691Z] [HB128] sampleFor W2 elapsed=801s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:08:36.697Z] [HB128] sampleFor W2 elapsed=806s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:08:41.697Z] [HB128] sampleFor W2 elapsed=811s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:08:46.699Z] [HB128] sampleFor W2 elapsed=816s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:08:51.704Z] [HB128] sampleFor W2 elapsed=821s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:08:56.708Z] [HB128] sampleFor W2 elapsed=826s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:09:01.708Z] [HB128] sampleFor W2 elapsed=831s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:09:06.709Z] [HB128] sampleFor W2 elapsed=836s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:09:11.710Z] [HB128] sampleFor W2 elapsed=841s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:09:16.713Z] [HB128] sampleFor W2 elapsed=846s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:09:21.719Z] [HB128] sampleFor W2 elapsed=851s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:09:26.721Z] [HB128] sampleFor W2 elapsed=856s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:09:31.726Z] [HB128] sampleFor W2 elapsed=861s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:09:36.730Z] [HB128] sampleFor W2 elapsed=866s n=11 lastPlayhead=0.233 lastCt=0.234 paused=false seeking=false playing=true
+[2026-12-01T10:09:40.432Z] [webkit] HARNESS/FAIL: page.evaluate: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /home/hatch/.cache/ms-playwright/webkit-2388/pw_run.sh --inspector-pipe --no-startup-window
+<launched> pid=12325
+[pid=12325][err] 
+[pid=12325][err] (MiniBrowser:12331): GStreamer-WARNING **: 09:54:43.911: External plugin loader failed. This most likely means that the plugin loader helper binary was not found or could not be run. You might need to set the GST_PLUGIN_SCANNER environment variable if your setup is unusual. This should normally not be required though.
+[pid=12325][err] 
+[pid=12325][err] (MiniBrowser:12331): Gtk-WARNING **: 09:54:47.777: Unable to acquire session bus: Failed to execute child process ?dbus-launch? (No such file or directory)
+[pid=12325][err] 
+[pid=12325][err] ** (MiniBrowser:12331): CRITICAL **: 09:54:47.783: WebKitWebView is-controlled-by-automation set but automation is not allowed in the context, falling back to default session.
+[pid=12325][err] 
+[pid=12325][err] ** (process:12490): WARNING **: 09:54:52.631: Unable to get session D-Bus address: Failed to execute child process ?dbus-launch? (No such file or directory)
+[pid=12325][err] [W][01749.749573] pw.conf      | [          conf.c: 1031 try_load_conf()] can't load config client-rt.conf: No such file or directory
+[pid=12325][err] [E][01749.750628] pw.conf      | [          conf.c: 1060 pw_conf_load_conf_for_context()] can't load config client-rt.conf: No such file or directory
+[pid=12325][err] [ALSOFT] (EE) Failed to create PipeWire event context (errno: 2)
+[pid=12325][err] ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+[pid=12325][err] ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+[pid=12325][err] ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+[pid=12325][err] ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+[pid=12325][err] ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+[pid=12325][err] ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+[pid=12325][err] ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+[pid=12325][err] ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+[pid=12325] <gracefully close start>
+[pid=12325] <forcefully close>
+[pid=12325] <kill>
+[pid=12325] <will force kill>
+[2026-12-01T10:09:40.439Z] KẾT QUẢ: CÓ FAIL — xem /home/hatch/workspace/repo-1/hidden_files/round227-t8/l10-scratch/l10-webkit-loop-w1-report.json

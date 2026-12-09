@@ -1,0 +1,10 @@
+T8-226 ĐÓNG CỜ 08:08Z 01/12/2026 (trong hạn cứng 08:35:51Z; sau hạn cờ ~08:00Z — gate không đủ)
+LIMITS: docs/PHASE9_ROUND226_T8_LIMITS.md — 24781 B / md5 750acbabc13eee926a37b1f3d5d65b9d
+Verdict: 0/6 KHÔNG CHẠY — harness 6/6 không chạy (gate không đủ: reboot #171→#172 lúc 07:25:36Z, không có POSTBOOT #172; T56-226 đã đóng 07:18Z trước reboot; không có T56 REDO tới 08:07:16Z). KHÔNG PHẠT CHUỖI (theo brief). O8 KHÔNG CHẠY. Chuỗi GIỮ NGUYÊN: harness 6/6 15; 84l10 18; 86n2-P1 43; B1 17; B2 18; E4 14/14; O8 3/3; V5 LIVE 15/15. Kẹt mới GIỮ 35.
+Hai nợ F-225-T8-1 (driver FAIL LOUD) + F-225-T8-6 (waiter glob) ĐÃ TRẢ: test-fail-loud 28/28 PASS, test-waiter-glob 14/14 PASS (log trong smoke/). Pre-checks trên #171 đều PASS (replay-1c C5.1 ĐẠT; replay-f-fix 15/15; wallclock V5 ĐẠT 5/5, 0 FP/44 log; planb-b2 8/8).
+Harness lần 1 (07:23:12Z, #171): 84l10 exit=0 rồi reboot giết giữa 85m4 — HỦY, không tính. Lần 2 (07:27:02Z, T8 chạy lại mù trên #172 lạnh): 84l10 exit=2 sau 10 s (thiếu fixture /tmp bị xóa theo reboot) — T8 kill ngay, HỦY. Fixture rebuild 07:23:07Z md5 khớp đợt 125.
+T4-226: yên #93 0/1 (chuỗi 0 lần thứ 10); FULL PASS đợt 226: KHÔNG. T5: replay #170 = REPAIR (chính thức). P1: CHẤP NHẬN 59/59+63/63. P2/P4: CHẤP NHẬN CÓ ĐIỀU KIỆN.
+Nợ mới: F-226-T8-8 (waiter MISS .done đổi tên — đã sửa, test W6 PASS); F-226-T8-9 (không ai làm POSTBOOT #172 — T56-227 survey #172 + POSTBOOT); F-226-T8-10 (T8 chạy lại driver mù sau gián đoạn — kiểm boot trước khi chạy lại).
+Nguồn kiểm cuối 08:08:10Z — KHỚP hết: 225 2daf2cdb / 224 b9a1833b / 223 33caa827 / 222 1f78e6ba / 221 4e2d74e6 / 220 82e10b4b; GAP 1.553.516 B / d15a231d (§153). Boot #172: btime 1796109936 = 07:25:36Z, boot_id 11d65114-e662-4d31-9e15-8bab439d8480 (CHƯA XÁC NHẬN).
+Paths: phase9-round226-t8.txt (33 entry NUL-delimited: LIMITS + .done + 19 script/py + 13 smoke log).
+KHÔNG sửa aggregate-220/221/222/223/224/225, KHÔNG sửa MEMORY.md, KHÔNG viết §14.2-226. KHÔNG push.

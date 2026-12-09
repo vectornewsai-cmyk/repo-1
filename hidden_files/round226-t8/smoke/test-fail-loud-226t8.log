@@ -1,0 +1,31 @@
+PASS: T1 run-webkit-226t8.sh không còn fallback im lặng
+PASS: T1 run-webkit-226t8.sh có đủ 3 nhánh FAIL LOUD (missing/broken/smoke)
+PASS: T1 run-webkit-226t8.sh pre-check (dòng 52) đứng TRƯỚC Xvfb (dòng 71)
+PASS: T1 run-webkit-226t8.sh có nhánh FAIL LOUD trong vòng poll
+PASS: T1 run-chromium-226t8.sh không còn fallback im lặng
+PASS: T1 run-chromium-226t8.sh có đủ 3 nhánh FAIL LOUD (missing/broken/smoke)
+PASS: T1 run-chromium-226t8.sh pre-check (dòng 44) đứng TRƯỚC Xvfb (dòng 63)
+PASS: T1 run-chromium-226t8.sh có nhánh FAIL LOUD trong vòng poll
+PASS: T2 driver thật exit=1 khi thiếu check-fresh (0s)
+PASS: T2 summary ghi FAIL-LOUD-CHECK-FRESH-MISSING
+PASS: T2 summary không có ALL DONE
+PASS: T2 không có Xvfb :199 nào được khởi động
+PASS: T2 check-fresh khôi phục byte-identical (md5 65a4721bf8e049c1e25f4e21aa9db071)
+PASS: T3 run-webkit-226t8.sh pre-check thật PASS khi file có
+FAIL-LOUD-CHECK-FRESH-MISSING: /tmp/precheck-t8/check-fresh-226t8.py khong ton tai — DUNG NGAY, khong chay harness (F-225-T8-1)
+PASS: T3 run-webkit-226t8.sh pre-check thật exit!=0 + FAIL-LOUD khi file vắng
+PASS: T3 run-chromium-226t8.sh pre-check thật PASS khi file có
+FAIL-LOUD-CHECK-FRESH-MISSING: /tmp/precheck-t8/check-fresh-226t8.py khong ton tai — DUNG NGAY, khong chay harness (F-225-T8-1)
+PASS: T3 run-chromium-226t8.sh pre-check thật exit!=0 + FAIL-LOUD khi file vắng
+PASS: T4 run-webkit-226t8.sh vòng poll thật kill node khi check-fresh lỗi
+PASS: T4 run-webkit-226t8.sh SUM ghi FAIL-LOUD-CHECK-FRESH
+PASS: T4 run-webkit-226t8.sh FC_FAIL=1 sau block
+PASS: T4 run-webkit-226t8.sh chiều dương: node sống, check-fresh OK
+PASS: T4 run-webkit-226t8.sh chiều dương: FC_FAIL giữ 0
+PASS: T4 run-chromium-226t8.sh vòng poll thật kill node khi check-fresh lỗi
+PASS: T4 run-chromium-226t8.sh SUM ghi FAIL-LOUD-CHECK-FRESH
+PASS: T4 run-chromium-226t8.sh FC_FAIL=1 sau block
+PASS: T4 run-chromium-226t8.sh chiều dương: node sống, check-fresh OK
+PASS: T4 run-chromium-226t8.sh chiều dương: FC_FAIL giữ 0
+PASS: T5 replay-wallclock dừng + FAIL-LOUD khi thiếu check-fresh
+=== test-fail-loud-226t8: PASS=28 FAIL=0 ===

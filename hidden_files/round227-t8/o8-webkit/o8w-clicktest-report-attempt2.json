@@ -1,0 +1,152 @@
+{
+  "run": {
+    "stamp": "2026-12-01T10-26-32",
+    "bootId": "ea6a7aec",
+    "pid": 22996,
+    "file": "/home/hatch/workspace/repo-1/hidden_files/round227-t8/o8-webkit/o8w-clicktest-report-2026-12-01T10-26-32-ea6a7aec-pid22996.json"
+  },
+  "results": [
+    {
+      "name": "S0 setup: mẫu tự load (WebKit)",
+      "ok": true,
+      "detail": "3 clip, media [mau-1.png(image,file=true), mau-2.png(image,file=true)], project=1280x720"
+    },
+    {
+      "name": "S1 tắt auto-proxy trước khi import (setup, WebKit)",
+      "ok": true,
+      "detail": "checked=true → false, Playwright mouse click lần 2"
+    },
+    {
+      "name": "S2 import clip W: thẻ media xuất hiện (WebKit)",
+      "ok": true,
+      "detail": "file=o8-white-720p-6s.mp4"
+    },
+    {
+      "name": "S2 thêm clip W lên timeline (WebKit)",
+      "ok": true,
+      "detail": "clipId=c_u0j6l0h, start=0, duration=6"
+    },
+    {
+      "name": "S2 cô lập clip W (setup, WebKit)",
+      "ok": true,
+      "detail": "timeline còn đúng 1 clip (clip W)"
+    },
+    {
+      "name": "S2 chọn clip W trên timeline (WebKit)",
+      "ok": true,
+      "detail": "Playwright mouse click lần 1"
+    },
+    {
+      "name": "S2 MaskPanel + TrackPanel đều hiện khi chọn clip video (WebKit)",
+      "ok": true,
+      "detail": "{\"maskPanel\":true,\"trackPanel\":true}"
+    },
+    {
+      "name": "S3 bấm 'Bật mask' qua UI (WebKit)",
+      "ok": true,
+      "detail": "mask mặc định={\"shape\":\"rect\",\"x\":0.5,\"y\":0.5,\"w\":1,\"h\":1,\"feather\":0}"
+    },
+    {
+      "name": "S3 đặt hình học mask qua UI (WebKit)",
+      "ok": true,
+      "detail": "mask={\"shape\":\"ellipse\",\"x\":0.35,\"y\":0.5,\"w\":0.3,\"h\":0.3,\"feather\":0}"
+    },
+    {
+      "name": "S4 (c) mask tĩnh không track: đúng vị trí ở 2 thời điểm (WebKit)",
+      "ok": true,
+      "detail": "t=1 blob=(0.3546,0.5004); t=5 blob=(0.3546,0.5004); kỳ vọng canvas=(0.3544,0.5)"
+    },
+    {
+      "name": "S5 gắn quỹ đạo qua UI TrackPanel (WebKit)",
+      "ok": true,
+      "detail": "13 điểm"
+    },
+    {
+      "name": "S5 (a) mask bám track: tâm mask = vị trí track ở 2 thời điểm (WebKit)",
+      "ok": true,
+      "detail": "t=1 blob x=0.4031 (kỳ vọng canvas 0.403); t=5 blob x=0.5973 (kỳ vọng canvas 0.597); Δx=0.194 (kỳ vọng 0.194)"
+    },
+    {
+      "name": "S5 (a2) mask bám track lúc đang phát (WebKit)",
+      "ok": true,
+      "detail": "playhead local=0.5, blob x=0.3789 (kỳ vọng canvas 0.3787 ±0.03)"
+    },
+    {
+      "name": "S6 (b1) gợi ý O5 hiện khi đủ mask + track (WebKit)",
+      "ok": true,
+      "detail": "\"🎯 Mask đang bám theo motion track — tâm mask di chuyển theo quỹ đạo gắn trên clip (gỡ quỹ đạo sẽ dừng cả clip lẫn mask).\""
+    },
+    {
+      "name": "S6 (b2a) bấm nút gỡ của MaskPanel thì track mất thật (WebKit)",
+      "ok": true,
+      "detail": "nút=\"Gỡ quỹ đạo khỏi clip\", track=undefined sau khi bấm"
+    },
+    {
+      "name": "S6 (b2b) gợi ý O5 chuyển sang attach khi chỉ có mask (WebKit)",
+      "ok": true,
+      "detail": "dạng=proper, \"Mask đang đứng yên. Gắn motion track cho clip để mask bám theo vật thể.\""
+    },
+    {
+      "name": "S6 (b3) gợi ý O5 ẩn khi chỉ có track (WebKit)",
+      "ok": true,
+      "detail": "mask=undefined, track còn 13 điểm, không còn khối gợi ý"
+    },
+    {
+      "name": "S6 (b4) gợi ý O5 hiện lại khi đủ mask + track (WebKit)",
+      "ok": true,
+      "detail": "\"🎯 Mask đang bám theo motion track — tâm mask di chuyển theo quỹ đạo gắn trên clip (gỡ quỹ đạo sẽ dừng cả clip lẫn mask).\""
+    },
+    {
+      "name": "S7 cô lập clip B (setup, WebKit)",
+      "ok": true,
+      "detail": "timeline còn đúng 1 clip (clip B)"
+    },
+    {
+      "name": "S7 chẩn đoán: bóng nằm giữa mask ở cả 2 thời điểm (WebKit)",
+      "ok": true,
+      "detail": "t=1 bóng=(0.4008,0.4991) mask=(0.4032,0.5005); t=5 bóng=(0.5979,0.499) mask=(0.5972,0.5004); mask đã di chuyển Δx=0.194, bóng Δx=0.197 (kỳ vọng canvas 0.194)"
+    },
+    {
+      "name": "E0 không có lỗi JS/pageerror/crash trong trang (WebKit)",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "logLines": [
+    "[2026-12-01T10:26:32.939Z] vite dev :5560, DISPLAY=:189, bridge :8861",
+    "[2026-12-01T10:26:33.981Z] bridge OK: http://127.0.0.1:8861",
+    "[2026-12-01T10:26:33.981Z] sóng EPERM đã tắt, khởi động vite",
+    "[2026-12-01T10:26:35.027Z] vite dev đã lên",
+    "[2026-12-01T10:26:36.649Z] webkit launched, version: 27.2",
+    "[2026-12-01T10:26:39.997Z] PASS: S0 setup: mẫu tự load (WebKit) — 3 clip, media [mau-1.png(image,file=true), mau-2.png(image,file=true)], project=1280x720",
+    "[2026-12-01T10:26:42.669Z] PASS: S1 tắt auto-proxy trước khi import (setup, WebKit) — checked=true → false, Playwright mouse click lần 2",
+    "[2026-12-01T10:26:44.278Z] PASS: S2 import clip W: thẻ media xuất hiện (WebKit) — file=o8-white-720p-6s.mp4",
+    "[2026-12-01T10:26:46.010Z] PASS: S2 thêm clip W lên timeline (WebKit) — clipId=c_u0j6l0h, start=0, duration=6",
+    "[2026-12-01T10:26:46.788Z] PASS: S2 cô lập clip W (setup, WebKit) — timeline còn đúng 1 clip (clip W)",
+    "[2026-12-01T10:26:48.483Z] PASS: S2 chọn clip W trên timeline (WebKit) — Playwright mouse click lần 1",
+    "[2026-12-01T10:26:48.505Z] PASS: S2 MaskPanel + TrackPanel đều hiện khi chọn clip video (WebKit) — {\"maskPanel\":true,\"trackPanel\":true}",
+    "[2026-12-01T10:26:50.312Z] PASS: S3 bấm 'Bật mask' qua UI (WebKit) — mask mặc định={\"shape\":\"rect\",\"x\":0.5,\"y\":0.5,\"w\":1,\"h\":1,\"feather\":0}",
+    "[2026-12-01T10:26:51.807Z] PASS: S3 đặt hình học mask qua UI (WebKit) — mask={\"shape\":\"ellipse\",\"x\":0.35,\"y\":0.5,\"w\":0.3,\"h\":0.3,\"feather\":0}",
+    "[2026-12-01T10:26:55.129Z] S4 đo tĩnh (WebKit): t=1.0 blob=(0.3546,0.5004) n=7082 canvas=872x476 videoRect=(12.9,0,846.2x476) kỳ vọng canvas=(0.3544,0.5) stable=true confirmed=true signals={\"element\":true,\"playhead\":true,\"changed\":false,\"stable\":true} videos=[]",
+    "[2026-12-01T10:26:55.129Z] S4 đo tĩnh (WebKit): t=5.0 blob=(0.3546,0.5004) n=7082 stable=true confirmed=true signals={\"element\":true,\"playhead\":true,\"changed\":false,\"stable\":true} videos=[]",
+    "[2026-12-01T10:26:55.129Z] PASS: S4 (c) mask tĩnh không track: đúng vị trí ở 2 thời điểm (WebKit) — t=1 blob=(0.3546,0.5004); t=5 blob=(0.3546,0.5004); kỳ vọng canvas=(0.3544,0.5)",
+    "[2026-12-01T10:26:56.656Z] PASS: S5 gắn quỹ đạo qua UI TrackPanel (WebKit) — 13 điểm",
+    "[2026-12-01T10:26:59.826Z] S5 đo bám (WebKit): t=1.0 blob=(0.4031,0.5004) n=7084 bbox=[0.259,0.353,0.546,0.647] canvas=872x476 kỳ vọng MỚI canvas=(0.403,0.5) CŨ canvas=(0.2574,0.5) stable=true confirmed=true signals={\"element\":true,\"playhead\":true,\"changed\":true,\"stable\":true} videos=[]",
+    "[2026-12-01T10:26:59.826Z] S5 đo bám (WebKit): t=5.0 blob=(0.5973,0.5004) n=7082 bbox=[0.454,0.353,0.741,0.647] kỳ vọng MỚI canvas=(0.597,0.5) CŨ canvas=(0.4515,0.5) stable=true confirmed=true signals={\"element\":true,\"playhead\":true,\"changed\":true,\"stable\":true} videos=[]",
+    "[2026-12-01T10:26:59.826Z] PASS: S5 (a) mask bám track: tâm mask = vị trí track ở 2 thời điểm (WebKit) — t=1 blob x=0.4031 (kỳ vọng canvas 0.403); t=5 blob x=0.5973 (kỳ vọng canvas 0.597); Δx=0.194 (kỳ vọng 0.194)",
+    "[2026-12-01T10:27:00.860Z] S5 đo lúc phát (WebKit): playhead local=0.5 (kỳ vọng track project x=0.375 -> canvas 0.3787), blob=(0.3789,0.5004) n=7084",
+    "[2026-12-01T10:27:00.860Z] PASS: S5 (a2) mask bám track lúc đang phát (WebKit) — playhead local=0.5, blob x=0.3789 (kỳ vọng canvas 0.3787 ±0.03)",
+    "[2026-12-01T10:27:00.893Z] PASS: S6 (b1) gợi ý O5 hiện khi đủ mask + track (WebKit) — \"🎯 Mask đang bám theo motion track — tâm mask di chuyển theo quỹ đạo gắn trên clip (gỡ quỹ đạo sẽ dừng cả clip lẫn mask).\"",
+    "[2026-12-01T10:27:01.934Z] PASS: S6 (b2a) bấm nút gỡ của MaskPanel thì track mất thật (WebKit) — nút=\"Gỡ quỹ đạo khỏi clip\", track=undefined sau khi bấm",
+    "[2026-12-01T10:27:01.935Z] PASS: S6 (b2b) gợi ý O5 chuyển sang attach khi chỉ có mask (WebKit) — dạng=proper, \"Mask đang đứng yên. Gắn motion track cho clip để mask bám theo vật thể.\"",
+    "[2026-12-01T10:27:05.185Z] PASS: S6 (b3) gợi ý O5 ẩn khi chỉ có track (WebKit) — mask=undefined, track còn 13 điểm, không còn khối gợi ý",
+    "[2026-12-01T10:27:07.803Z] PASS: S6 (b4) gợi ý O5 hiện lại khi đủ mask + track (WebKit) — \"🎯 Mask đang bám theo motion track — tâm mask di chuyển theo quỹ đạo gắn trên clip (gỡ quỹ đạo sẽ dừng cả clip lẫn mask).\"",
+    "[2026-12-01T10:27:12.034Z] PASS: S7 cô lập clip B (setup, WebKit) — timeline còn đúng 1 clip (clip B)",
+    "[2026-12-01T10:27:21.207Z] S7 chẩn đoán bóng (WebKit): t=1 blob=(0.4032,0.5005) n=6645 | bóng dark=(0.4008,0.4991) n=8428 confirmed=true signals={\"element\":true,\"playhead\":true,\"changed\":true,\"stable\":true}",
+    "[2026-12-01T10:27:21.208Z] S7 chẩn đoán bóng (WebKit): t=5 blob=(0.5972,0.5004) n=6662 | bóng dark=(0.5979,0.499) n=8390 confirmed=true signals={\"element\":true,\"playhead\":true,\"changed\":true,\"stable\":true}",
+    "[2026-12-01T10:27:21.208Z] PASS: S7 chẩn đoán: bóng nằm giữa mask ở cả 2 thời điểm (WebKit) — t=1 bóng=(0.4008,0.4991) mask=(0.4032,0.5005); t=5 bóng=(0.5979,0.499) mask=(0.5972,0.5004); mask đã di chuyển Δx=0.194, bóng Δx=0.197 (kỳ vọng canvas 0.194)",
+    "[2026-12-01T10:27:21.208Z] PASS: E0 không có lỗi JS/pageerror/crash trong trang (WebKit)",
+    "[2026-12-01T10:27:21.208Z] \n== KẾT QUẢ CLICK-TEST O8 WebKit: 21/21 pass, 0 fail, 0 note ==",
+    "[2026-12-01T10:27:21.208Z] report JSON theo lượt: /home/hatch/workspace/repo-1/hidden_files/round227-t8/o8-webkit/o8w-clicktest-report-2026-12-01T10-26-32-ea6a7aec-pid22996.json"
+  ]
+}

@@ -1,0 +1,17 @@
+[2026-12-01T07:24:53.922Z] vite dev sẵn sàng: http://127.0.0.1:5490/ (clip30: http://127.0.0.1:8990/h_h264_320x180_30s.mp4)
+[2026-12-01T07:25:05.334Z] [webkit] setup (clip 30 s): {"mediaName":"h_h264_320x180_30s.mp4","mediaKind":"video","clips":[{"trackId":"v1","clipId":"c-m4","src":"h_h264_320x180_30s.mp4","start":0,"duration":30}]}
+[2026-12-01T07:25:07.817Z] [webkit] P1: element đồng bộ sau 0.7 s (playhead=0.3, ct=1.12)
+[2026-12-01T07:25:10.341Z] [webkit] P1: ép ended → restart 0→2 (fired=true), gỡ ghi đè: endedNow=false; sau settle 1,5 s: restart=2, events=2
+[2026-12-01T07:25:15.343Z] [HB128] sampleFor P1-phaseA elapsed=5s n=13/100 lastCt=6.267 lastPlayhead=6.2 seeking=false
+[2026-12-01T07:25:20.345Z] [HB128] sampleFor P1-phaseA elapsed=10s n=27/100 lastCt=11.333 lastPlayhead=11.267 seeking=false
+[2026-12-01T07:25:25.344Z] [HB128] sampleFor P1-phaseA elapsed=15s n=42/100 lastCt=16.433 lastPlayhead=16.367 seeking=false
+[2026-12-01T07:25:30.344Z] [HB128] sampleFor P1-phaseA elapsed=20s n=56/100 lastCt=21.333 lastPlayhead=21.267 seeking=false
+[2026-12-01T07:25:30.457Z] [webkit] P1 PASS (không restart dư) — extraEvents=[]
+[2026-12-01T07:25:37.657Z] [HB128] sampleFor P2-phaseB elapsed=5s n=16/75 lastCt=4.599 lastPlayhead=4.367 seeking=false
+[2026-12-01T07:25:42.657Z] [HB128] sampleFor P2-phaseB elapsed=10s n=30/75 lastCt=9.3 lastPlayhead=9.167 seeking=false
+[2026-12-01T07:25:47.656Z] [HB128] sampleFor P2-phaseB elapsed=15s n=44/75 lastCt=14.267 lastPlayhead=14.067 seeking=false
+[2026-12-01T07:25:48.019Z] [webkit] P2 PASS (không restart dư) — reset lúc 2026-12-01T07:25:31.865Z (xong 791 ms), extraEvents=[]
+[2026-12-01T07:25:51.531Z] [webkit] P3: element đồng bộ sau 1.9 s (playhead=1.267, ct=1.4)
+[2026-12-01T07:25:56.661Z] [HB128] sampleFor P3-control elapsed=5s n=15/100 lastCt=6.5 lastPlayhead=6.4 seeking=false
+[2026-12-01T07:26:01.662Z] [HB128] sampleFor P3-control elapsed=10s n=29/100 lastCt=11.1 lastPlayhead=10.933 seeking=false
+[2026-12-01T07:26:06.663Z] [HB128] sampleFor P3-control elapsed=15s n=42/100 lastCt=16.3 lastPlayhead=16.167 seeking=false

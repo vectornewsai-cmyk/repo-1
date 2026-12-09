@@ -1,0 +1,15 @@
+PASS: W0 waiter không còn glob ls *.done
+PASS: W0 waiter kiểm .done bằng [ -f ]
+PASS: W0 waiter đúng boot #171 (5a83b732)
+PASS: W0 waiter có buffer + marker_present (không ghi trong cửa)
+PASS: W1 glob cũ KHÔNG khớp .done (tái hiện đúng lỗi F-225-T8-6)
+PASS: W1 [ -f ] khớp .done
+PASS: W2 waiter thật GATE-MET exit=0 khi đủ .done + POSTBOOT #171
+PASS: W2 log file ghi đủ poll + GATE MET
+PASS: W3 waiter thật GATE-NOT-MET exit=1 khi thiếu .done + hết hạn
+PASS: W4 waiter GATE-MET exit=0 dù W1 hiện
+PASS: W4 KHÔNG ghi file log khi W1 hiện (buffer giữ, in stdout)
+PASS: W4 buffer in ra stdout (GATE-MET-HELD-BUFFER)
+PASS: W5 waiter GATE-MET exit=0 dù DECODE hiện
+PASS: W5 KHÔNG ghi file log khi DECODE hiện
+=== test-waiter-glob-226t8: PASS=14 FAIL=0 ===

@@ -1,0 +1,32 @@
+CHECK-FRESH-OK: /home/hatch/workspace/repo-1/hidden_files/round226-t8/check-fresh-226t8.py ton tai + chay duoc (smoke: OK maxspan=0s wd=0 maxgap=0s)
+=== start 07:27:02Z boot 11d65114-e662-4d31-9e15-8bab439d8480 btime 07:25:36Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6344         168         108        1828        1590
+Swap:           1023          14        1009
+Balloon:         5070172 kB
+ls: cannot access '/usr/lib/x86_64-linux-gnu/gstreamer-1.0': No such file or directory
+RAM sampler pgid=1854 (co cot balloon_kb — buoc 2)
+Xvfb :199 pid=1857
+baseline dmesg/journalctl -k da luu (dmesg co the EPERM trong cell nay — xem file)
+=== PHA WEBKIT ===
+=== webkit 84l10 lock-acquire 07:27:05Z ===
+GATE-CHECK webkit 84l10 07:27:05Z — T4 khong giu lock, load5=1.81 — acquire
+vite-lock-v2: cooldown sau nhả, chờ 3387ms trước khi lấy ticket
+vite-lock-v2: đã lấy ticket 1-1796110028492841166-1902-t8-round226 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round226 port=5390 owner_pid=1837, chờ 3s, ticket 1-1796110028492841166-1902-t8-round226)
+--- webkit 84l10 acquire exit=0 07:27:08Z ---
+=== webkit 84l10 start 07:27:08Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6317         169         108        1854        1616
+Swap:           1023          14        1009
+--- webkit 84l10 exit=2 end 07:27:18Z live_diags=0 ---
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6363         187         106        1787        1570
+Swap:           1023          25         998
+[2026-12-01T07:27:09.359Z] HARNESS LỖI: không thấy clip /tmp/l10/clips/h_h264_320x180_30s.mp4
+
+vite-lock-v2: ĐÃ NHẢ (thread=t8-round226 2026-12-01T07:27:18Z, giữ 10s)
+--- webkit 84l10 released 07:27:18Z ---
+=== webkit 85m4 lock-acquire 07:27:18Z ===
+GATE-CHECK webkit 85m4 07:27:18Z — T4 khong giu lock, load5=1.74 — acquire
+vite-lock-v2: cooldown sau nhả, chờ 14967ms trước khi lấy ticket
