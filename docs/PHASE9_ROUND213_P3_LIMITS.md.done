@@ -1,0 +1,16 @@
+P3-213 DONE 2026-11-29T10:32:24Z (boot #149)
+Verdict de xuat: CHAP NHAN CO DIEU KIEN (parent chua phan; §14.2-212 TRONG — HOLD)
+- 5 pass (long 150s + a/b/c/d 90s): 23 rebuild, 0 truot, 0 leo thang, 0 partialFail; tat ca partial.
+- He so 3x cua J DUOC THU LIVE: 7 rebuild preload > 12 s (13,702 / 19,846 / 21,073 / 15,091 / 13,936 / 15,979 / 13,951 s), deu du; 0 truong hop phan biet (decode sau > 12 s).
+- Ti le vot: MAX 6,61x (a #2: 1,013 -> 6,691 s) — KY LUC MOI, lan dau vuot 4x; >2x: 6 cap; >3x: 3; >4x: 1.
+- J offline 0/78 rebuild (bien nho nhat 1,016 s); I (3x khong san) nay 2/78.
+- Nguyen nhan "partial decode cham": flush chiem 60-91% moi decode (722-6073 ms); demux 191-935 ms; feed 4-93 ms; assemble 35-513 ms. Tai he thong DUOC MINH OAN: decode cham nhat (6,691 s) o load1 mean 1,36; decode nhanh (1,4-3,1 s) o load1 7-10; cpuBusy% mean 42-48% phang. Nguyen nhan sau trong Chromium van mo.
+- N11b: KHONG co diem moi (loadPreClick 2,12/1,76/4,23/7,24/4,38 — deu >= 1,2); phan phoi GIU n=6.
+- Drift: CHUA DAT ca 5 pass (cum 20/10/11/10/35; stale 20/19/3/1/26; lag 30/31/7/7/46).
+- PFR: 0 rec / 5 lan load dot nay; cong don 0/74.
+- Suite 16 file: 134/134 PASS; tsc 0 loi (10:30:09Z); vite build PASS 7,34 s -> index-CepkSr6x.js (pass a/b/c/d chay tren zShed7M8 — luong khac build lai, da xac minh co instrumentation).
+- W1: 0 chong lan (lan dau P3 sach sau 3 dot vi pham). T4-213 het ngan sach 3/3 attempt (attempt3 exit=2 luc 09:35:34Z).
+- Driver dung tay 10:16Z (pass b doi tai 6 phut khong trip); pass b/c/d chay truc tiep khong doi tai (c truoc — pass bu bat buoc).
+- LIMITS: docs/PHASE9_ROUND213_P3_LIMITS.md (19.453 B, md5 59a589689064e5b92a54d50208173ccd — cap nhat 10:35Z theo thong bao dieu phoi: §14.2-212 da phan, HOLD giai; §11 ghi quyet (o1)/(o2)/(p1))
+- Paths: ~/workspace/repo-1-push/paths-loop/phase9-round213-p3-reverse.txt
+- Evidence: ~/workspace/goals/capcut-clone-video-editor/hidden_files/round213-p3/
