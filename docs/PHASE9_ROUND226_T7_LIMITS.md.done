@@ -1,0 +1,9 @@
+T7-226 REDO DONE 06:19Z
+Run 238 TIMEOUT 05:43:46Z; CA #56 KHONG TINH (cf-cuoi 18 s < 60, de xuat — parent phan; NHAY co che viet-lai, tien le CA #50)
+Ho CA GIU 49 = 26S/15T/8F; SUCCEEDED GIU 0
+OUTAGE: max gap 1.579,750 s — KHONG outage duoi ca hai nguong (bien 0,250 s / 20,250 s); slot-lanh de xuat 6 -> 7
+DIEU TRA LECH PHUONG PHAP: NGUYEN NHAN DA TIM RA — f2f-l2f = HB duration 0,151 s; s2s = 1.580,175 s VUOT 1580 s; nominal SUY BIEN 1.580,000 s; de xuat GIU last-to-first lam chuan duy nhat
+(m) #171 THO 48,828/48,895/48,958 (cho T2-227); #170 50,346/50,417/50,453
+Appendix: 80 PASS / 0 FAIL — ALL PASS
+LIMITS md5 d8e8f4a8696b8bb70bf365bdb7989eb8 (38.163 B)
+W1: 0 lan ghi trong W1

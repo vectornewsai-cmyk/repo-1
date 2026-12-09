@@ -1,0 +1,11 @@
+T5-226 ĐÓNG CỜ 06:17Z 01/12/2026 (trước hạn cờ ~08:00Z, hạn cứng 08:35:51Z).
+Verdict: REPLAY #170 REPAIR (chính thức — 106 install + 3 upgrade, tập trùng hệt repair #168/#166, poll1 PASS 03:51:51Z, FLAG repair-som-quyet-h poll=1).
+Quan sát #171 REPLAY ĐẦY ĐỦ 171/172 (host replay chạy thật 05:36:52–06:05:10Z; thiếu duy nhất libgtk-4-media-gstreamer, nguyên nhân chưa xác định; FLAG replay-day-du poll=0 06:05:52Z; verdict chính thức thuộc T5-227).
+Fold #14: ledger compacted ts 1796097110, tập GIỮ 173; chuỗi repair toàn cục GIỮ 9 (không thêm — #171 là replay đầy đủ).
+libevent-2.1-7 KHÔNG candidate lần thứ 16. token_usage 0 dòng — WIPE lần 2 vẫn tồn tại, không có bằng chứng wipe lần 3.
+W1 0 vi phạm; DECODE 1 TỰ BÁO F-226-T5-1 (ghi bookkeeping 05:58–05:59Z trong cửa DECODE mà không kiểm lại marker; đề xuất KHÔNG vi phạm theo tiền lệ F-225-T4-14 — parent phán).
+SÓNG LẬT thứ 7 trong đợt (05:49:59–05:57:31Z: agg224→giả, GAP→pre-§152, agg225→pre-§14.2, +=§152 giả 7.035 B, +=§14.2 giả 17.887 B → 46.629 B/bc290ee2); nguồn đã KHÔI PHỤC về bản parent ~06:05:04Z (+GAP §153 06:06:55Z → 1.553.516 B/d15a231d); bằng chứng giả đã lưu tại round226-t5/.
+LIMITS: docs/PHASE9_ROUND226_T5_LIMITS.md — 14661 B / md5 fe953d3b6a62f13009ac016d7628cc0e (sửa 06:20Z sau cập nhật nguồn của parent: đính chính thư mục round225-parent-verify/ là giả mạo + xác nhận GAP §153 hợp pháp; nội dung verdict/không đổi).
+Verify: verify-t5-226.py 61/61 PASS, 0 FAIL (chạy lần cuối 06:14Z).
+Nguồn kiểm lúc đầu đợt ~05:47Z: 225 = 2daf2cdb, 224 = b9a1833b, GAP = da0ecc2e (khớp bản parent).
+KHÔNG PUSH.
