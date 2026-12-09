@@ -70,6 +70,11 @@
 
 ## i18n — key đề xuất, parent merge sau (panel hiện dùng chuỗi Việt trực tiếp)
 
+- Đợt 242 P1: breadcrumb drill-in + nút "Mở trên timeline" ĐÃ có key
+  thật — `nested.breadcrumbRoot/Aria/Exit/ExitTitle/Hint`,
+  `nested.openOnTimeline`, `nested.histMoveGroupDeep` (đủ vi/en) —
+  xem `docs/PHASE9_ROUND242_P1_LIMITS.md` §2. Các key đề xuất dưới đây
+  phần lớn đã tồn tại thật trong `i18n/*.json` từ các đợt trước.
 - `nested.title` = "Nested clip (compound clip)"
 - `nested.note` = ghi chú preview/render chưa hỗ trợ (xem panel)
 - `nested.selected` = "Đang chọn: {n} clip"

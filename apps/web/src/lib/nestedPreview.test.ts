@@ -10,6 +10,7 @@ import {
   flattenForPreview,
   hasNestedOrAdjustment,
   normalizeNestedClip,
+  resolveFlatClipOrigin,
   skippedEffectReason,
   type AdjustmentWindow,
   type LeafClipInput,
@@ -842,6 +843,481 @@ ok("U3 hasNestedOrAdjustment nhận cả spec chỉ có adjustmentLayers", () =>
     tracks: [{ kind: "video", clips: [video("a", 0, 5)] }],
     adjustmentLayers: [],
   }), false);
+});
+
+// Đợt 241 P1 — dịch keyframe/track/mask/karaoke/volume khi lá bị cắt
+// trái / đổi tốc độ qua clip lồng nhau (mirror render
+// test_nested_shift241.js). flattenForPreview trả clip lá đã phẳng;
+// kiểm tra field attachment trên flat.clip.
+console.log("== nestedPreview 241 P1: shift timed fields ==");
+function eqKf(
+  actual: unknown,
+  expected: Array<Record<string, number>>,
+  keys: string[],
+): boolean {
+  if (!Array.isArray(actual) || actual.length !== expected.length) return false;
+  for (let i = 0; i < expected.length; i++) {
+    const a = actual[i] as Record<string, unknown>;
+    for (const k of keys) {
+      if (typeof a[k] !== "number" || Math.abs((a[k] as number) - expected[i][k]) > 1e-9) return false;
+    }
+  }
+  return true;
+}
+
+ok("241 mask keyframes cắt trái speed 1: dịch + nội suy biên", () => {
+  const mask = { shape: "rect", x: 0.5, y: 0.5, w: 0.5, h: 0.5, keyframes: [
+    { t: 0, x: 0.2, y: 0.5, w: 0.5, h: 0.5 },
+    { t: 2, x: 0.5, y: 0.5, w: 0.5, h: 0.5 },
+    { t: 4, x: 0.8, y: 0.5, w: 0.5, h: 0.5 },
+    { t: 6, x: 0.9, y: 0.5, w: 0.5, h: 0.5 },
+  ] };
+  const r = flattenForPreview({
+    tracks: [{
+      kind: "video",
+      clips: [{
+        kind: "nested", id: "n1", start: 10, duration: 5.5, in: 0.5,
+        tracks: [{ kind: "video", clips: [video("inner", 0, 6, { in: 0, out: 6, mask })] }],
+      }],
+    }],
+  });
+  assert.equal(r.clips.length, 1);
+  const c = r.clips[0].clip as unknown as Record<string, unknown>;
+  assert.equal(c["start"], 10);
+  assert.equal(c["duration"], 5.5);
+  const kf = (c["mask"] as Record<string, unknown>)["keyframes"];
+  assert.ok(eqKf(kf, [
+    { t: 0, x: 0.275 }, { t: 1.5, x: 0.5 }, { t: 3.5, x: 0.8 }, { t: 5.5, x: 0.9 },
+  ], ["t", "x"]), `mask=${JSON.stringify(kf)}`);
+});
+
+ok("241 motion track speed 2 + cắt trái: t' = (t − 1)/2, biên nội suy", () => {
+  const pts = [0, 2, 4, 6].map((t) => ({ t, x: t / 8, y: 0.5 }));
+  const r = flattenForPreview({
+    tracks: [{
+      kind: "video",
+      clips: [{
+        kind: "nested", id: "n1", start: 2, duration: 4, in: 1, speed: 2,
+        tracks: [{ kind: "video", clips: [video("inner", 0, 8, { in: 0, out: 8, track: { points: pts } })] }],
+      }],
+    }],
+  });
+  assert.equal(r.clips.length, 1);
+  const c = r.clips[0].clip as unknown as Record<string, unknown>;
+  assert.equal(c["start"], 2);
+  assert.equal(c["duration"], 3.5);
+  const p = (c["track"] as Record<string, unknown>)["points"];
+  assert.ok(eqKf(p, [
+    { t: 0, x: 0.125 }, { t: 0.5, x: 0.25 }, { t: 1.5, x: 0.5 }, { t: 2.5, x: 0.75 },
+  ], ["t", "x"]), `points=${JSON.stringify(p)}`);
+});
+
+ok("241 animations + volumeKeyframes + karaoke cắt trái 1s", () => {
+  const r = flattenForPreview({
+    tracks: [{
+      kind: "video",
+      clips: [{
+        kind: "nested", id: "n1", start: 1, duration: 4, in: 1,
+        tracks: [
+          { kind: "video", clips: [video("v", 0, 6, { in: 0, out: 6, animations: { opacity: { keyframes: [
+            { t: 0, v: 0, easing: "linear" },
+            { t: 2, v: 0.5, easing: "linear" },
+            { t: 4, v: 1, easing: "linear" },
+          ] } } })] },
+          { kind: "audio", clips: [{ kind: "audio", id: "a", start: 0, duration: 6, in: 0, out: 6, volumeKeyframes: { keyframes: [
+            { t: 0, v: 0.5, easing: "linear" },
+            { t: 3, v: 1, easing: "linear" },
+          ] } } as LeafClipInput] },
+          { kind: "text", clips: [{ kind: "text", id: "t", text: "x", start: 0, duration: 6, karaoke: [
+            { word: "a", start: 0, end: 1 },
+            { word: "b", start: 2, end: 3 },
+            { word: "c", start: 5, end: 6 },
+          ] } as LeafClipInput] },
+        ],
+      }],
+    }],
+  });
+  assert.equal(r.clips.length, 3);
+  const v = r.clips.find((c) => c.sourceId === "v")!.clip as unknown as Record<string, unknown>;
+  const ak = ((v["animations"] as Record<string, unknown>)["opacity"] as Record<string, unknown>)["keyframes"];
+  assert.ok(eqKf(ak, [
+    { t: 0, v: 0.25 }, { t: 1, v: 0.5 }, { t: 3, v: 1 },
+  ], ["t", "v"]), `anim=${JSON.stringify(ak)}`);
+  const a = r.clips.find((c) => c.sourceId === "a")!.clip as unknown as Record<string, unknown>;
+  const vk = (a["volumeKeyframes"] as Record<string, unknown>)["keyframes"];
+  assert.ok(eqKf(vk, [
+    { t: 0, v: 2 / 3 }, { t: 2, v: 1 },
+  ], ["t", "v"]), `vol=${JSON.stringify(vk)}`);
+  const t = r.clips.find((c) => c.sourceId === "t")!.clip as unknown as Record<string, unknown>;
+  assert.deepEqual(t["karaoke"], [{ word: "b", start: 1, end: 2 }]);
+});
+
+ok("241 mọi keyframe trước cửa sổ: giữ 1 keyframe hold @0", () => {
+  const mask = { shape: "rect", x: 0.5, y: 0.5, w: 0.5, h: 0.5, keyframes: [
+    { t: 0, x: 0.1, y: 0.5, w: 0.5, h: 0.5 },
+    { t: 1, x: 0.3, y: 0.5, w: 0.5, h: 0.5 },
+  ] };
+  const r = flattenForPreview({
+    tracks: [{
+      kind: "video",
+      clips: [{
+        kind: "nested", id: "n1", start: 3, duration: 3, in: 2,
+        tracks: [{ kind: "video", clips: [video("inner", 0, 6, { in: 0, out: 6, mask })] }],
+      }],
+    }],
+  });
+  const c = r.clips[0].clip as unknown as Record<string, unknown>;
+  const kf = (c["mask"] as Record<string, unknown>)["keyframes"];
+  assert.ok(eqKf(kf, [{ t: 0, x: 0.3 }], ["t", "x"]), `mask=${JSON.stringify(kf)}`);
+});
+
+ok("241 không cắt/speed 1: attachment nguyên vẹn (không đụng float)", () => {
+  const anims = { opacity: { keyframes: [
+    { t: 0, v: 0, easing: "linear" }, { t: 4, v: 1, easing: "linear" },
+  ] } };
+  const pts = [{ t: 0, x: 0, y: 0 }, { t: 4, x: 1, y: 1 }];
+  const r = flattenForPreview({
+    tracks: [{
+      kind: "video",
+      clips: [{
+        kind: "nested", id: "n1", start: 0, duration: 4, in: 0,
+        tracks: [{ kind: "video", clips: [video("inner", 0, 4, { in: 0, out: 4, animations: anims, track: { points: pts } })] }],
+      }],
+    }],
+  });
+  const c = r.clips[0].clip as unknown as Record<string, unknown>;
+  assert.deepEqual(c["animations"], anims);
+  assert.deepEqual((c["track"] as Record<string, unknown>)["points"], pts);
+});
+
+ok("241 lá có mask dưới nested ramp → throw; lá dưới tổ tiên ramp → throw", () => {
+  const mask = { shape: "rect", x: 0.5, y: 0.5, w: 0.5, h: 0.5, keyframes: [
+    { t: 0, x: 0.2, y: 0.5, w: 0.5, h: 0.5 },
+  ] };
+  assert.throws(() => flattenForPreview({
+    tracks: [{
+      kind: "video",
+      clips: [{
+        kind: "nested", id: "n1", start: 0, duration: 4, in: 0,
+        speedKeyframes: { keyframes: [
+          { t: 0, v: 1, easing: "linear" }, { t: 4, v: 2, easing: "linear" },
+        ] },
+        tracks: [{ kind: "video", clips: [video("inner", 0, 4, { in: 0, out: 4, mask })] }],
+      }],
+    }],
+  }), /mask keyframes/);
+  const pts = [{ t: 0, x: 0, y: 0 }, { t: 4, x: 1, y: 1 }];
+  assert.throws(() => flattenForPreview({
+    tracks: [{
+      kind: "video",
+      clips: [{
+        kind: "nested", id: "n1", start: 0, duration: 4, in: 0,
+        speedKeyframes: { keyframes: [
+          { t: 0, v: 1, easing: "linear" }, { t: 4, v: 2, easing: "linear" },
+        ] },
+        tracks: [{
+          kind: "video",
+          clips: [{
+            kind: "nested", id: "n2", start: 0, duration: 4, in: 0,
+            tracks: [{ kind: "video", clips: [video("inner", 0, 4, { in: 0, out: 4, track: { points: pts } })] }],
+          }],
+        }],
+      }],
+    }],
+  }), /track/);
+});
+
+console.log("== nestedPreview 243 P1: splitClipByAdjustments dịch attachment ==");
+
+function adjSplitSpec(
+  trackId: string,
+  trackKind: string,
+  clip: Record<string, unknown>,
+  layerStart: number,
+  layerDuration: number,
+) {
+  return {
+    version: "0.2.0", meta: { name: "t", width: 1920, height: 1080, fps: 30 },
+    tracks: [
+      { id: trackId, kind: trackKind, clips: [clip] },
+      { id: "a", kind: "adjustment", clips: [{ kind: "adjustment", id: "adj", start: layerStart, duration: layerDuration, filter: { lut: "vcut-cinematic" } }] },
+    ],
+  } as never;
+}
+
+ok("243 karaoke cắt bởi layer: từ rebase về đầu đoạn, từ chạm biên kẹp đúng", () => {
+  const karaoke = [
+    { word: "a", start: 0, end: 1 },
+    { word: "b", start: 2, end: 3 },
+    { word: "c", start: 3.5, end: 4.5 },
+    { word: "d", start: 5, end: 6 },
+  ];
+  const spec = adjSplitSpec("t", "text",
+    { kind: "text", id: "tx", text: "x", start: 0, duration: 6, karaoke }, 2, 2);
+  const out = buildPreviewSpec(spec);
+  const segs = out.tracks.find((t) => t.id === "t")!.clips as unknown as Array<Record<string, unknown>>;
+  assert.equal(segs.length, 3);
+  assert.deepEqual(segs.map((c) => [c["start"], c["duration"]]), [[0, 2], [2, 2], [4, 2]]);
+  assert.deepEqual(segs[0]["karaoke"], [{ word: "a", start: 0, end: 1 }]);
+  assert.deepEqual(segs[1]["karaoke"], [
+    { word: "b", start: 0, end: 1 },
+    { word: "c", start: 1.5, end: 2 },
+  ]);
+  assert.deepEqual(segs[2]["karaoke"], [
+    { word: "c", start: 0, end: 0.5 },
+    { word: "d", start: 1, end: 2 },
+  ]);
+  // Spec gốc không bị sửa.
+  assert.deepEqual(karaoke, [
+    { word: "a", start: 0, end: 1 },
+    { word: "b", start: 2, end: 3 },
+    { word: "c", start: 3.5, end: 4.5 },
+    { word: "d", start: 5, end: 6 },
+  ]);
+});
+
+ok("243 volumeKeyframes cắt bởi layer: dịch + nội suy biên, GIỮ keyframe vượt phải làm điểm nội suy", () => {
+  const spec = adjSplitSpec("au", "audio",
+    { kind: "audio", id: "a1", start: 0, duration: 6, in: 0, out: 6, volumeKeyframes: { keyframes: [
+      { t: 0, v: 0.2, easing: "linear" },
+      { t: 3, v: 0.8, easing: "linear" },
+      { t: 6, v: 1, easing: "linear" },
+    ] } }, 2, 2);
+  const out = buildPreviewSpec(spec);
+  const segs = out.tracks.find((t) => t.id === "au")!.clips as unknown as Array<Record<string, unknown>>;
+  assert.equal(segs.length, 3);
+  // Đoạn 1: không dịch, keyframe vượt phải vẫn giữ (nội suy trong đoạn cần nó).
+  const vk1 = (segs[0]["volumeKeyframes"] as Record<string, unknown>)["keyframes"];
+  assert.ok(eqKf(vk1, [
+    { t: 0, v: 0.2 }, { t: 3, v: 0.8 }, { t: 6, v: 1 },
+  ], ["t", "v"]), `vk1=${JSON.stringify(vk1)}`);
+  // Đoạn 2: biên @0 nội suy 0.6, keyframe vượt phải (t'=4) giữ lại.
+  const vk2 = (segs[1]["volumeKeyframes"] as Record<string, unknown>)["keyframes"];
+  assert.ok(eqKf(vk2, [
+    { t: 0, v: 0.6 }, { t: 1, v: 0.8 }, { t: 4, v: 1 },
+  ], ["t", "v"]), `vk2=${JSON.stringify(vk2)}`);
+  // Đoạn 3: biên @0 nội suy 0.8 + 0.2/3.
+  const vk3 = (segs[2]["volumeKeyframes"] as Record<string, unknown>)["keyframes"];
+  assert.ok(eqKf(vk3, [
+    { t: 0, v: 0.8 + 0.2 / 3 }, { t: 2, v: 1 },
+  ], ["t", "v"]), `vk3=${JSON.stringify(vk3)}`);
+});
+
+ok("243 animations.opacity + motion track cắt bởi layer: dịch theo thời gian timeline", () => {
+  const spec = adjSplitSpec("v", "video",
+    video("v1", 0, 6, { in: 0, out: 6,
+      animations: { opacity: { keyframes: [
+        { t: 0, v: 0, easing: "linear" },
+        { t: 2, v: 0.5, easing: "linear" },
+        { t: 4, v: 1, easing: "linear" },
+      ] } },
+      track: { points: [
+        { t: 0, x: 0, y: 0.5 }, { t: 3, x: 0.75, y: 0.5 }, { t: 6, x: 1, y: 0.5 },
+      ] },
+    }), 2, 2);
+  const out = buildPreviewSpec(spec);
+  const segs = out.tracks.find((t) => t.id === "v")!.clips as unknown as Array<Record<string, unknown>>;
+  assert.equal(segs.length, 3);
+  // Đoạn 1: giữ nguyên (keyframe vượt phải còn đó để nội suy).
+  const op1 = ((segs[0]["animations"] as Record<string, unknown>)["opacity"] as Record<string, unknown>)["keyframes"];
+  assert.ok(eqKf(op1, [
+    { t: 0, v: 0 }, { t: 2, v: 0.5 }, { t: 4, v: 1 },
+  ], ["t", "v"]), `op1=${JSON.stringify(op1)}`);
+  // Đoạn 2: keyframe đúng tại mép cắt (t=2) đã mang đúng giá trị biên 0.5.
+  const op2 = ((segs[1]["animations"] as Record<string, unknown>)["opacity"] as Record<string, unknown>)["keyframes"];
+  assert.ok(eqKf(op2, [
+    { t: 0, v: 0.5 }, { t: 2, v: 1 },
+  ], ["t", "v"]), `op2=${JSON.stringify(op2)}`);
+  // Đoạn 2 motion: biên @0 nội suy x=0.5, keyframe vượt phải giữ lại.
+  const pt2 = (segs[1]["track"] as Record<string, unknown>)["points"];
+  assert.ok(eqKf(pt2, [
+    { t: 0, x: 0.5 }, { t: 1, x: 0.75 }, { t: 4, x: 1 },
+  ], ["t", "x"]), `pt2=${JSON.stringify(pt2)}`);
+});
+
+ok("243 mask keyframes cắt bởi layer: dịch + biên nội suy", () => {
+  const mask = { shape: "rect", x: 0.5, y: 0.5, w: 0.5, h: 0.5, keyframes: [
+    { t: 0, x: 0.2, y: 0.5, w: 0.5, h: 0.5 },
+    { t: 2, x: 0.5, y: 0.5, w: 0.5, h: 0.5 },
+    { t: 4, x: 0.8, y: 0.5, w: 0.5, h: 0.5 },
+    { t: 6, x: 0.9, y: 0.5, w: 0.5, h: 0.5 },
+  ] };
+  const spec = adjSplitSpec("v", "video", video("v1", 0, 6, { in: 0, out: 6, mask }), 2, 2);
+  const out = buildPreviewSpec(spec);
+  const segs = out.tracks.find((t) => t.id === "v")!.clips as unknown as Array<Record<string, unknown>>;
+  assert.equal(segs.length, 3);
+  const kf = (segs[1]["mask"] as Record<string, unknown>)["keyframes"];
+  assert.ok(eqKf(kf, [
+    { t: 0, x: 0.5 }, { t: 2, x: 0.8 }, { t: 4, x: 0.9 },
+  ], ["t", "x"]), `mask=${JSON.stringify(kf)}`);
+});
+
+ok("243 fadeIn/fadeOut cắt bởi layer: chỉ áp 1 lần trên cả clip", () => {
+  const spec = adjSplitSpec("au", "audio",
+    { kind: "audio", id: "a1", start: 0, duration: 6, in: 0, out: 6, fadeIn: 1, fadeOut: 1 }, 2, 2);
+  const out = buildPreviewSpec(spec);
+  const segs = out.tracks.find((t) => t.id === "au")!.clips as unknown as Array<Record<string, unknown>>;
+  assert.equal(segs.length, 3);
+  assert.equal(segs[0]["fadeIn"], 1);
+  assert.equal(segs[0]["fadeOut"], 0);
+  assert.equal(segs[1]["fadeIn"], 0);
+  assert.equal(segs[1]["fadeOut"], 0);
+  assert.equal(segs[2]["fadeIn"], 0);
+  assert.equal(segs[2]["fadeOut"], 1);
+});
+
+ok("243 layer phủ kín clip: attachment nguyên vẹn (không đụng)", () => {
+  const anims = { opacity: { keyframes: [
+    { t: 0, v: 0, easing: "linear" }, { t: 4, v: 1, easing: "linear" },
+  ] } };
+  const spec = adjSplitSpec("v", "video", video("v1", 0, 4, { in: 0, out: 4, animations: anims }), 0, 4);
+  const out = buildPreviewSpec(spec);
+  const segs = out.tracks.find((t) => t.id === "v")!.clips as unknown as Array<Record<string, unknown>>;
+  assert.equal(segs.length, 1);
+  assert.deepEqual(segs[0]["animations"], anims);
+});
+
+ok("243 clip không attachment cắt bởi layer: 3 đoạn, không sinh field rỗng", () => {
+  const spec = adjSplitSpec("v", "video", video("v1", 0, 6, { in: 0, out: 6 }), 2, 2);
+  const out = buildPreviewSpec(spec);
+  const segs = out.tracks.find((t) => t.id === "v")!.clips as unknown as Array<Record<string, unknown>>;
+  assert.equal(segs.length, 3);
+  for (const s of segs) {
+    assert.equal(s["animations"], undefined);
+    assert.equal(s["track"], undefined);
+    assert.equal(s["mask"], undefined);
+    assert.equal(s["karaoke"], undefined);
+    assert.equal(s["volumeKeyframes"], undefined);
+  }
+});
+
+ok("243 clip ramp + animations cắt bởi layer: curve slice + attachment dịch theo timeline", () => {
+  const spec = adjSplitSpec("v", "video",
+    video("v1", 0, 4, { in: 0, out: 8,
+      speedKeyframes: { keyframes: [
+        { t: 0, v: 1, easing: "linear" }, { t: 4, v: 2, easing: "linear" },
+      ] },
+      animations: { opacity: { keyframes: [
+        { t: 0, v: 0, easing: "linear" }, { t: 4, v: 1, easing: "linear" },
+      ] } },
+    }), 1, 2);
+  const out = buildPreviewSpec(spec);
+  const segs = out.tracks.find((t) => t.id === "v")!.clips as unknown as Array<Record<string, unknown>>;
+  assert.equal(segs.length, 3);
+  // Đoạn 2 [1,3): attachment dịch theo thời gian timeline (không theo ∫curve).
+  const op2 = ((segs[1]["animations"] as Record<string, unknown>)["opacity"] as Record<string, unknown>)["keyframes"];
+  assert.ok(eqKf(op2, [
+    { t: 0, v: 0.25 }, { t: 3, v: 1 },
+  ], ["t", "v"]), `op2=${JSON.stringify(op2)}`);
+  // Curve vẫn slice về 0 (hành vi cũ giữ nguyên).
+  const ck = (segs[1]["speedKeyframes"] as Record<string, unknown>)["keyframes"] as Array<Record<string, unknown>>;
+  assert.ok(Array.isArray(ck) && ck.length > 0 && (ck[0]["t"] as number) === 0);
+});
+
+ok("243 plainShift phản ánh trong flatten: chữ phẳng sau cặp biên dịch sớm đúng T", () => {
+  // Khóa phát hiện probe /tmp/probe243-hit.ts: flattenForPreview ĐÃ
+  // dịch outerStart cho clip phẳng sau cặp biên (nợ LIMITS 241 ghi
+  // "không trả shift" là sai với code hiện tại) — hitText dùng đúng
+  // outerStart này nên cửa sổ + localT đều khớp đường vẽ.
+  const spec = {
+    version: "0.2.0", meta: { name: "t", width: 1920, height: 1080, fps: 30 },
+    tracks: [
+      { id: "v", kind: "video", clips: [
+        { kind: "nested", id: "n1", start: 0, duration: 4, in: 0,
+          transitionOut: { type: "fade", duration: 0.5 },
+          tracks: [{ kind: "video", clips: [video("leaf", 0, 4)] }] },
+        { kind: "text", id: "t1", text: "x", start: 4, duration: 4,
+          style: { fontSize: 48, x: 0.5, y: 0.5 },
+          transitionIn: { type: "fade", duration: 0.5 } },
+      ] },
+      { id: "t", kind: "text", clips: [
+        { kind: "text", id: "t2", text: "y", start: 4, duration: 4,
+          style: { fontSize: 48, x: 0.5, y: 0.5 } },
+      ] },
+    ],
+  } as never;
+  const r = flattenForPreview(spec);
+  assert.equal(r.plainShifts.get(
+    (spec as unknown as { tracks: Array<{ clips: Array<Record<string, unknown>> }> }).tracks[0].clips[1],
+  ), 0.5);
+  const t1 = r.clips.find((c) => c.sourceId === "t1")!;
+  assert.equal(t1.outerStart, 3.5);
+  assert.equal(t1.clip.start, 3.5);
+  assert.equal(t1.outerDuration, 4);
+  // Chữ trên text track riêng không dính cặp biên: không dịch.
+  const t2 = r.clips.find((c) => c.sourceId === "t2")!;
+  assert.equal(t2.outerStart, 4);
+});
+
+console.log("== nestedPreview 241 P1: resolveFlatClipOrigin (hit-test chữ nested) ==");
+
+ok("241 origin 1 cấp: host/top/inner track/inner clip đúng", () => {
+  const spec = {
+    tracks: [
+      { id: "v", kind: "video", clips: [{ kind: "video", id: "a", start: 0, duration: 5 }] },
+      { id: "t", kind: "text", clips: [{
+        kind: "nested", id: "n1", start: 1, duration: 4, in: 0,
+        tracks: [
+          { id: "it", kind: "text", clips: [{ kind: "text", id: "inner", text: "x", start: 0, duration: 4 }] },
+        ],
+      }] },
+    ],
+  };
+  const r = flattenForPreview(spec);
+  const flat = r.clips.find((c) => c.sourceId === "inner")!;
+  assert.deepEqual(resolveFlatClipOrigin(spec, flat), {
+    hostTrackId: "t",
+    topId: "n1",
+    chainIds: [],
+    innerTrackId: "it",
+    innerClipId: "inner",
+  });
+});
+
+ok("241 origin 2 cấp: chainIds đúng", () => {
+  const spec = {
+    tracks: [{
+      id: "t", kind: "text", clips: [{
+        kind: "nested", id: "n1", start: 0, duration: 4, in: 0,
+        tracks: [{
+          id: "mt", kind: "text", clips: [{
+            kind: "nested", id: "n2", start: 0, duration: 4, in: 0,
+            tracks: [{ id: "dt", kind: "text", clips: [{ kind: "text", id: "deep", text: "x", start: 0, duration: 4 }] }],
+          }],
+        }],
+      }],
+    }],
+  };
+  const r = flattenForPreview(spec);
+  const flat = r.clips.find((c) => c.sourceId === "deep")!;
+  assert.deepEqual(flat.nestedPath, ["n1", "n2"]);
+  assert.deepEqual(resolveFlatClipOrigin(spec, flat), {
+    hostTrackId: "t",
+    topId: "n1",
+    chainIds: ["n2"],
+    innerTrackId: "dt",
+    innerClipId: "deep",
+  });
+});
+
+ok("241 origin: clip tầng ngoài → null; nested đã mất → null", () => {
+  const spec = {
+    tracks: [
+      { id: "t", kind: "text", clips: [{ kind: "text", id: "top", text: "x", start: 0, duration: 5 }] },
+      { id: "v", kind: "video", clips: [{
+        kind: "nested", id: "n1", start: 1, duration: 4, in: 0,
+        tracks: [{ id: "it", kind: "text", clips: [{ kind: "text", id: "inner", text: "x", start: 0, duration: 4 }] }],
+      }] },
+    ],
+  };
+  const r = flattenForPreview(spec);
+  const topFlat = r.clips.find((c) => c.sourceId === "top")!;
+  assert.equal(resolveFlatClipOrigin(spec, topFlat), null);
+  const innerFlat = r.clips.find((c) => c.sourceId === "inner")!;
+  const specGone = {
+    tracks: [{ id: "t", kind: "text", clips: [] }],
+  };
+  assert.equal(resolveFlatClipOrigin(specGone, innerFlat), null);
 });
 
 console.log(`\n${pass} test passed`);

@@ -26,6 +26,14 @@ import { MaskPanel } from "./components/mask";
 import { EnhancePanel } from "./components/enhance";
 import { MotionPanel } from "./components/motion";
 import { FontPicker } from "./components/FontPicker";
+import { MixerPanel } from "./components/MixerPanel";
+
+/** Nhãn pan: -100..-1 → "L<n>", 0 → "C", +1..+100 → "R<n>". */
+function panLabel100(pan100: number): string {
+  if (pan100 > 0) return `R${pan100}`;
+  if (pan100 < 0) return `L${-pan100}`;
+  return "C";
+}
 
 function NumField({
   label,
@@ -120,6 +128,10 @@ function ProjectInfo() {
       </ul>
       <div className="panel-head" style={{ marginTop: 16 }}>{t("inspector.stickerHead")}</div>
       <StickerPanel />
+      {/* Đợt 212 P2: Mixer per-track (volume/pan/mute/solo + meter từng track). */}
+      <Section title={t("inspector.secMixer")}>
+        <MixerPanel />
+      </Section>
       <p className="tips">
         {t("inspector.selectTip")}
       </p>
@@ -339,6 +351,15 @@ export function Inspector() {
               <option value="mute">{t("inspector.muteAudio")}</option>
             </select>
           </label>
+          {/* Đợt 212 P2: pan cho tiếng kế thừa (-100..+100 → -1..+1). */}
+          <label className="field">
+            <span>{t("inspector.clipPan", { n: panLabel100(Math.round((clip.pan ?? 0) * 100)) })}</span>
+            <input
+              type="range" min={-100} max={100}
+              value={Math.round((clip.pan ?? 0) * 100)}
+              onChange={(e) => patch({ pan: Number(e.target.value) / 100 })}
+            />
+          </label>
           <Section title={t("inspector.secTransition")}>
             <TransitionPanel
               value={clip.transitionOut?.type ?? "none"}
@@ -425,6 +446,15 @@ export function Inspector() {
               type="range" min={0} max={100}
               value={Math.round((clip.volume ?? 1) * 100)}
               onChange={(e) => patch({ volume: Number(e.target.value) / 100 })}
+            />
+          </label>
+          {/* Đợt 212 P2: pan của clip audio (-100..+100 → -1..+1). */}
+          <label className="field">
+            <span>{t("inspector.clipPan", { n: panLabel100(Math.round((clip.pan ?? 0) * 100)) })}</span>
+            <input
+              type="range" min={-100} max={100}
+              value={Math.round((clip.pan ?? 0) * 100)}
+              onChange={(e) => patch({ pan: Number(e.target.value) / 100 })}
             />
           </label>
           <div className="field-row">
@@ -514,6 +544,33 @@ export function Inspector() {
               onChange={(e) => st.patchTrack(track.id, { volume: Number(e.target.value) / 100 })}
             />
           </label>
+          {/* Đợt 212 P2: pan + mute/solo của track (cùng section với volume track). */}
+          <label className="field">
+            <span>{t("inspector.trackPan", { label: track.label ?? track.kind, n: panLabel100(Math.round((track.pan ?? 0) * 100)) })}</span>
+            <input
+              type="range" min={-100} max={100}
+              value={Math.round((track.pan ?? 0) * 100)}
+              onChange={(e) => st.patchTrack(track.id, { pan: Number(e.target.value) / 100 })}
+            />
+          </label>
+          <div className="btn-row">
+            <button
+              className={track.muted ? "toggle on" : "toggle"}
+              aria-pressed={!!track.muted}
+              title={t("mixer.mute")}
+              onClick={() => st.patchTrack(track.id, { muted: !track.muted })}
+            >
+              M
+            </button>
+            <button
+              className={track.solo ? "toggle on" : "toggle"}
+              aria-pressed={!!track.solo}
+              title={t("mixer.solo")}
+              onClick={() => st.patchTrack(track.id, { solo: !track.solo })}
+            >
+              S
+            </button>
+          </div>
           <p className="tips">{t("inspector.trackVolumeTip")}</p>
         </Section>
       )}

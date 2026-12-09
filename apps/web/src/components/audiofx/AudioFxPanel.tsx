@@ -104,6 +104,7 @@ function DuckingSection() {
         attackMs: DEFAULT_DUCKING_SETTINGS.attackMs,
         releaseMs: DEFAULT_DUCKING_SETTINGS.releaseMs,
         duckAmountDb: DEFAULT_DUCKING_SETTINGS.duckAmountDb,
+        sidechainHpHz: DEFAULT_DUCKING_SETTINGS.sidechainHpHz,
       });
     }
   };
@@ -176,6 +177,15 @@ function DuckingSection() {
             step={0.5}
             unit=" dB"
             onChange={(v) => setDuck({ duckAmountDb: v })}
+          />
+          <FxSlider
+            label={i18nT("audiofx.duckingSidechainHp")}
+            value={duck.sidechainHpHz ?? 0}
+            min={0}
+            max={2000}
+            step={10}
+            unit=" Hz"
+            onChange={(v) => setDuck({ sidechainHpHz: v })}
           />
           <div style={{ fontSize: 12, opacity: 0.8 }}>{i18nT("audiofx.duckingNote")}</div>
         </div>

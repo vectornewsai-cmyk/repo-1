@@ -267,14 +267,14 @@ const FRAG = JSON.parse(readFileSync(findFragment(), "utf8")) as {
 
 const EXPECTED_VI: Record<string, string> = {
   "enhance.previewApprox":
-    "Bản xem trước chỉ là xấp xỉ — khử nhiễu là mờ nhẹ, chống rung là crop/scale gợi ý, khử răng cưa chỉ hiện khi xem gần full-res (trung bình nửa dòng dọc); ở cỡ nhỏ thì thu nhỏ đã giấu răng cưa; bản render mới chính xác.",
+    "Bản xem trước chỉ là xấp xỉ — khử nhiễu là mờ nhẹ, chống rung là crop/scale gợi ý, khử răng cưa là bob giữ 1 field (chỉ hiện khi xem gần full-res, mềm hơn yadif); bản render mới chính xác.",
   "enhance.previewToggle": "Xem trước enhance (xấp xỉ)",
   "enhance.previewOffNote":
     "Đã tắt xem trước enhance — bản xem trước hiện khung gốc, bản render vẫn áp enhance.",
 };
 const EXPECTED_EN: Record<string, string> = {
   "enhance.previewApprox":
-    "Preview is only an approximation — denoise is a light blur, stabilize is a suggested crop/scale, deinterlace only shows near full-res (half-line vertical average); at small sizes downscaling already hides combing; the render is exact.",
+    "Preview is only an approximation — denoise is a light blur, stabilize is a suggested crop/scale, deinterlace is bob keeping one field (only near full-res, softer than yadif); the render is exact.",
   "enhance.previewToggle": "Preview enhance (approximate)",
   "enhance.previewOffNote":
     "Enhance preview is off — the preview shows the original frame, the render still applies enhance.",
@@ -343,13 +343,13 @@ async function main(): Promise<void> {
         assert.equal(i18n.t("enhance.previewToggle"), "Xem trước enhance (xấp xỉ)");
         assert.equal(
           enhanceT("enhance.previewApprox", "?"),
-          "Bản xem trước chỉ là xấp xỉ — khử nhiễu là mờ nhẹ, chống rung là crop/scale gợi ý, khử răng cưa chỉ hiện khi xem gần full-res (trung bình nửa dòng dọc); ở cỡ nhỏ thì thu nhỏ đã giấu răng cưa; bản render mới chính xác.",
+          "Bản xem trước chỉ là xấp xỉ — khử nhiễu là mờ nhẹ, chống rung là crop/scale gợi ý, khử răng cưa là bob giữ 1 field (chỉ hiện khi xem gần full-res, mềm hơn yadif); bản render mới chính xác.",
         );
       } else {
         assert.equal(i18n.t("enhance.previewToggle"), "Preview enhance (approximate)");
         assert.equal(
           enhanceT("enhance.previewApprox", "?"),
-          "Preview is only an approximation — denoise is a light blur, stabilize is a suggested crop/scale, deinterlace only shows near full-res (half-line vertical average); at small sizes downscaling already hides combing; the render is exact.",
+          "Preview is only an approximation — denoise is a light blur, stabilize is a suggested crop/scale, deinterlace is bob keeping one field (only near full-res, softer than yadif); the render is exact.",
         );
       }
       assert.equal(

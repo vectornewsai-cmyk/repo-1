@@ -14,6 +14,9 @@ import {
   convertLegacyLayerToSpec,
   deleteAdjustmentLayer,
   deleteSpecAdjustmentLayer,
+  drillChildToOuter,
+  drillOuterToChild,
+  drillSourceDuration,
   isAdjustmentLayer,
   isNestedClip,
   legacyLayerToSpec,
@@ -22,14 +25,17 @@ import {
   listSpecAdjustmentLayers,
   listUnifiedAdjustmentLayers,
   moveAdjustmentLayer,
+  moveNestedDeepInnerClips,
   nestClips,
   nestedInnerCount,
   readNestedBoundary,
+  resolveDrillView,
   setNestedClipBoundary,
   specLayerToLegacy,
   trimAdjustmentLayer,
   unnestClip,
   updateAdjustmentLayer,
+  updateNestedDeepInnerClip,
   updateNestedInnerClip,
   updateSpecAdjustmentLayer,
 } from "./nestUtils.ts";
@@ -315,7 +321,7 @@ test("R5 sửa clip con: dời start + đổi duration trong compound clip đư�
   eq(outer.start, 2, "compound clip ngoài không bị dời");
 });
 
-test("R5 sửa clip con: sửa text clip chữ được, sửa text trên clip video bị từ chối", () => {
+test("R5 sửa clip con: sửa text trên clip video bị từ chối", () => {
   const { spec, nestedId } = specWithNested();
   const ok = updateNestedInnerClip(spec, "v1", nestedId, "v1", "t1", { text: "Tạm biệt" });
   assert(!("error" in ok), "sửa text phải thành công");
@@ -323,6 +329,36 @@ test("R5 sửa clip con: sửa text clip chữ được, sửa text trên clip v
   eq((inner as { text: string }).text, "Tạm biệt", "text mới");
   const bad = updateNestedInnerClip(spec, "v1", nestedId, "v1", "c1", { text: "không được" });
   assert("error" in bad, "sửa text trên clip video phải error");
+});
+
+test("241 P1 sửa clip con: patch style vị trí chữ (kéo chữ trong nested)", () => {
+  const { spec, nestedId } = specWithNested();
+  // t1 là clip text, chưa có style — patch gộp x/y mới.
+  const ok = updateNestedInnerClip(spec, "v1", nestedId, "v1", "t1", { style: { x: 0.5, y: 0.6 } });
+  assert(!("error" in ok), `patch style phải thành công, nhận ${JSON.stringify(ok)}`);
+  const inner = ok.nested.subSpec.tracks[0].clips.find((c) => c.id === "t1")!;
+  const style = (inner as { style?: { x?: number; y?: number } }).style;
+  assert(style !== undefined && style.x === 0.5 && style.y === 0.6, "style mới phải là {x:0.5,y:0.6}");
+  // Patch lần 2 chỉ đổi x — y giữ nguyên (gộp, không thay cả object).
+  const ok2 = updateNestedInnerClip(ok.spec, "v1", nestedId, "v1", "t1", { style: { x: 0.2 } });
+  assert(!("error" in ok2), "patch style lần 2 phải thành công");
+  const inner2 = ok2.nested.subSpec.tracks[0].clips.find((c) => c.id === "t1")!;
+  const style2 = (inner2 as { style?: { x?: number; y?: number } }).style;
+  assert(style2 !== undefined && style2.x === 0.2 && style2.y === 0.6, "patch lần 2 giữ y cũ");
+  // Style trên clip video → error.
+  const bad = updateNestedInnerClip(spec, "v1", nestedId, "v1", "c1", { style: { x: 0.5 } });
+  assert("error" in bad, "patch style trên clip video phải error");
+});
+
+test("241 P1 sửa lá sâu: patch style vị trí chữ qua chain rỗng", () => {
+  const { spec, nestedId } = specWithNested();
+  const ok = updateNestedDeepInnerClip(spec, "v1", nestedId, [], "v1", "t1", { style: { x: 0.3, y: 0.7 } });
+  assert(!("error" in ok), `patch style sâu phải thành công, nhận ${JSON.stringify(ok)}`);
+  const inner = ok.nested.subSpec.tracks[0].clips.find((c) => c.id === "t1")!;
+  const style = (inner as { style?: { x?: number; y?: number } }).style;
+  assert(style !== undefined && style.x === 0.3 && style.y === 0.7, "style sâu mới phải là {x:0.3,y:0.7}");
+  const bad = updateNestedDeepInnerClip(spec, "v1", nestedId, [], "v1", "c1", { style: { x: 0.5 } });
+  assert("error" in bad, "patch style sâu trên clip video phải error");
 });
 
 test("R5 sửa clip con: từ chối vượt ngoài compound clip, đè clip khác, track khóa", () => {
@@ -600,6 +636,211 @@ test("R7 nested boundary: transition kề trước khai ngược chiều thì ph
     transitionIn: { type: "fade", duration: 0.5 },
   });
   assert(!("error" in match), "khớp duration với clip kề thì được");
+});
+
+test("241 P1 drill-in: resolveDrillView + ánh xạ thời gian tốc độ hằng", () => {
+  const { spec, nestedId } = specWithNested();
+  // nested ngoài [2,8) in 0, speed 1, subSpec dài 6.
+  const view = resolveDrillView(spec, [{ hostTrackId: "v1", nestedId }]);
+  assert(view !== null, "drill 1 cấp phải resolve được");
+  eq(view.tracks.length, 1, "1 track con");
+  eq(view.sourceDuration, 6, "sourceDuration = 6");
+  eq(view.inPoint, 0, "inPoint = 0");
+  eq(view.outerStart, 2, "outerStart = 2");
+  assert(!view.isRamp, "speed 1 không phải ramp");
+  eq(view.hostTrackId, "v1", "hostTrackId");
+  eq(view.topId, nestedId, "topId");
+  assert(view.chainIds.length === 0, "1 cấp không có chain");
+  eq(drillOuterToChild(view, 2), 0, "outer 2 → child 0");
+  eq(drillOuterToChild(view, 5), 3, "outer 5 → child 3");
+  eq(drillOuterToChild(view, 8), 6, "outer 8 → child 6");
+  eq(drillChildToOuter(view, 0), 2, "child 0 → outer 2");
+  eq(drillChildToOuter(view, 3), 5, "child 3 → outer 5");
+  assert(resolveDrillView(spec, []) === null, "path rỗng → null");
+  assert(resolveDrillView(spec, [{ hostTrackId: "v1", nestedId: "khong-co" }]) === null, "nested không có → null");
+  assert(resolveDrillView(spec, [{ hostTrackId: "track-sai", nestedId }]) === null, "track không có → null");
+});
+
+test("241 P1 drill-in: speed 2 + ramp đi-về (round-trip)", () => {
+  const inner = specWith([{ id: "sv", kind: "video", clips: [videoClip("c1", 0, 3)] }]);
+  const fast = specWith([{
+    id: "v1", kind: "video",
+    clips: [{ kind: "nested", id: "n1", start: 1, duration: 3, in: 0.5, speed: 2, subSpec: inner } as Clip],
+  }]);
+  const viewFast = resolveDrillView(fast, [{ hostTrackId: "v1", nestedId: "n1" }]);
+  assert(viewFast !== null, "drill speed 2 phải resolve được");
+  eq(viewFast.sourceDuration, 6, "sourceDuration = 3 × 2");
+  eq(viewFast.inPoint, 0.5, "inPoint = 0,5");
+  eq(drillOuterToChild(viewFast, 2.5), 3.5, "outer 2,5 → child 3,5");
+  eq(drillChildToOuter(viewFast, 3.5), 2.5, "child 3,5 → outer 2,5");
+
+  const ramp = specWith([{
+    id: "v1", kind: "video",
+    clips: [{
+      kind: "nested", id: "n2", start: 0, duration: 2, in: 0,
+      speedKeyframes: {
+        keyframes: [
+          { t: 0, v: 1, easing: "linear" },
+          { t: 2, v: 3, easing: "linear" },
+        ],
+      },
+      subSpec: inner,
+    } as Clip],
+  }]);
+  const viewRamp = resolveDrillView(ramp, [{ hostTrackId: "v1", nestedId: "n2" }]);
+  assert(viewRamp !== null && viewRamp.isRamp, "drill ramp phải resolve + isRamp");
+  eq(viewRamp.totalConsumed, 4, "∫ ramp 1→3 trên 2 s = 4");
+  eq(drillOuterToChild(viewRamp, 1), 1.5, "outer 1 → child 1,5 (∫ 0→1 = 1,5)");
+  const back = drillChildToOuter(viewRamp, drillOuterToChild(viewRamp, 1.4));
+  assert(Math.abs(back - 1.4) < 1e-6, `round-trip ramp phải về 1,4 (nhận ${back})`);
+  eq(drillSourceDuration(viewRamp.nested), 4, "sourceDuration ramp = 4");
+});
+
+// --- 242 P1: kéo nhóm clip lá khi drill-in ---------------------------------
+/** Fixture nhóm: nested N [0,6) không trim; sa: A [0,1), B [3,4), C [5,6);
+ * sv: R [0,3), U [3,5); st: T text [1,2). Nguồn dài nhất = 6 (C) = duration. */
+function specWithGroupNested(): { spec: VideoSpec; nestedId: string } {
+  const subSpec: VideoSpec = specWith([
+    { id: "sa", kind: "audio", clips: [audioClip("A", 0, 1), audioClip("B", 3, 1), audioClip("C", 5, 1)] },
+    { id: "sv", kind: "video", clips: [videoClip("R", 0, 3), videoClip("U", 3, 2)] },
+    { id: "st", kind: "text", clips: [textClip("T", 1, 1, "Hi")] },
+  ]);
+  const full = specWith([{
+    id: "v1", kind: "video",
+    clips: [{ kind: "nested", id: "n1", name: "N", start: 0, duration: 6, in: 0, subSpec } as Clip],
+  }]);
+  return { spec: full, nestedId: "n1" };
+}
+function innerStart(spec: VideoSpec, nestedId: string, clipId: string): number {
+  const top = spec.tracks.flatMap((t) => t.clips).find((c) => c.id === nestedId) as unknown as { subSpec: VideoSpec } | undefined;
+  assert(top, `setup: nested ${nestedId} phải có`);
+  const clip = top.subSpec.tracks.flatMap((t) => t.clips).find((c) => c.id === clipId);
+  assert(clip, `setup: clip con ${clipId} phải có`);
+  return clip.start;
+}
+
+test("242 P1 kéo nhóm khi drill: dời 2 clip audio +1s, giữ offset, clip khác không đổi", () => {
+  const { spec, nestedId } = specWithGroupNested();
+  const res = moveNestedDeepInnerClips(spec, "v1", nestedId, [], [
+    { innerTrackId: "sa", innerClipId: "A", origStart: 0 },
+    { innerTrackId: "sa", innerClipId: "B", origStart: 3 },
+  ], 1);
+  assert(!("error" in res), `mong thành công, nhận ${JSON.stringify(res)}`);
+  eq(res.curveDropped, 0, "dời thuần không cắt curve");
+  eq(innerStart(res.spec, nestedId, "A"), 1, "A 0 → 1");
+  eq(innerStart(res.spec, nestedId, "B"), 4, "B 3 → 4");
+  eq(innerStart(res.spec, nestedId, "B") - innerStart(res.spec, nestedId, "A"), 3, "offset B−A giữ 3");
+  eq(innerStart(res.spec, nestedId, "C"), 5, "C không dời");
+  eq(innerStart(res.spec, nestedId, "T"), 1, "T text không dời");
+  eq(innerStart(res.spec, nestedId, "R"), 0, "R video không dời");
+  eq(innerStart(res.spec, nestedId, "U"), 3, "U video không dời");
+});
+
+test("242 P1 kéo nhóm khi drill: nhóm xuyên 2 track (audio + text)", () => {
+  const { spec, nestedId } = specWithGroupNested();
+  const res = moveNestedDeepInnerClips(spec, "v1", nestedId, [], [
+    { innerTrackId: "sa", innerClipId: "A", origStart: 0 },
+    { innerTrackId: "st", innerClipId: "T", origStart: 1 },
+  ], 0.5);
+  assert(!("error" in res), `mong thành công, nhận ${JSON.stringify(res)}`);
+  eq(innerStart(res.spec, nestedId, "A"), 0.5, "A 0 → 0,5");
+  eq(innerStart(res.spec, nestedId, "T"), 1.5, "T 1 → 1,5");
+  eq(innerStart(res.spec, nestedId, "B"), 3, "B không dời");
+});
+
+test("242 P1 kéo nhóm khi drill: 1 clip vượt ngoài nested → cả nhóm đứng yên + không mutate spec gốc", () => {
+  const { spec, nestedId } = specWithGroupNested();
+  const before = JSON.stringify(spec);
+  const res = moveNestedDeepInnerClips(spec, "v1", nestedId, [], [
+    { innerTrackId: "sa", innerClipId: "A", origStart: 0 },
+    { innerTrackId: "sa", innerClipId: "B", origStart: 3 },
+  ], 2.5);
+  assert("error" in res, "B 3 → 5,5 (kết thúc 6,5 > 6) phải bị từ chối");
+  eq(JSON.stringify(spec), before, "spec gốc không bị mutate khi từ chối");
+});
+
+test("242 P1 kéo nhóm khi drill: 1 clip đè clip không dời → cả nhóm đứng yên", () => {
+  const { spec, nestedId } = specWithGroupNested();
+  const res = moveNestedDeepInnerClips(spec, "v1", nestedId, [], [
+    { innerTrackId: "sa", innerClipId: "A", origStart: 0 },
+    { innerTrackId: "sa", innerClipId: "B", origStart: 3 },
+  ], 1.5);
+  assert("error" in res, "B 3 → 4,5 đè C [5,6) phải bị từ chối");
+  const single = moveNestedDeepInnerClips(spec, "v1", nestedId, [], [
+    { innerTrackId: "sa", innerClipId: "A", origStart: 0 },
+  ], 2.5);
+  assert("error" in single, "A đơn 0 → 2,5 đè B [3,4) cũng phải bị từ chối");
+});
+
+test("242 P1 kéo nhóm khi drill: kéo clip đuôi sang trái bị guard nguồn cha chặn (cha không trim)", () => {
+  const { spec, nestedId } = specWithGroupNested();
+  const res = moveNestedDeepInnerClips(spec, "v1", nestedId, [], [
+    { innerTrackId: "sa", innerClipId: "C", origStart: 5 },
+  ], -1);
+  assert("error" in res, "C là clip duy nhất định nghĩa nguồn dài 6; dời trái co nguồn → guard chặn (kế thừa hàm đơn)");
+});
+
+test("242 P1 kéo nhóm khi drill: cha có trim thì kéo clip đuôi sang trái được (nguồn mới vẫn >= trim.out)", () => {
+  const subSpec: VideoSpec = specWith([
+    { id: "sa", kind: "audio", clips: [audioClip("A", 0, 1), audioClip("B", 3, 1)] },
+    { id: "sv", kind: "video", clips: [videoClip("U", 0, 4)] },
+  ]);
+  const full = specWith([{
+    id: "v1", kind: "video",
+    clips: [{ kind: "nested", id: "n1", name: "N", start: 0, duration: 4, in: 0, trim: { in: 0, out: 4 }, subSpec } as Clip],
+  }]);
+  const res = moveNestedDeepInnerClips(full, "v1", "n1", [], [
+    { innerTrackId: "sa", innerClipId: "B", origStart: 3 },
+  ], -1);
+  assert(!("error" in res), `mong thành công, nhận ${JSON.stringify(res)}`);
+  eq(innerStart(res.spec, "n1", "B"), 2, "B 3 → 2 (nguồn mới 4 >= trim.out 4)");
+});
+
+test("242 P1 kéo nhóm khi drill: nhóm 2 cấp qua chainIds", () => {
+  const inner2: VideoSpec = specWith([
+    { id: "sa2", kind: "audio", clips: [audioClip("D", 0, 1), audioClip("E", 1, 1)] },
+    { id: "sv2", kind: "video", clips: [videoClip("V", 0, 3)] },
+  ]);
+  const subSpec: VideoSpec = specWith([{
+    id: "s1", kind: "video",
+    clips: [{ kind: "nested", id: "n2", name: "N2", start: 0, duration: 3, in: 0, subSpec: inner2 } as Clip],
+  }]);
+  const full = specWith([{
+    id: "v1", kind: "video",
+    clips: [{ kind: "nested", id: "n1", name: "N", start: 0, duration: 3, in: 0, subSpec } as Clip],
+  }]);
+  const res = moveNestedDeepInnerClips(full, "v1", "n1", ["n2"], [
+    { innerTrackId: "sa2", innerClipId: "D", origStart: 0 },
+    { innerTrackId: "sa2", innerClipId: "E", origStart: 1 },
+  ], 0.5);
+  assert(!("error" in res), `mong thành công, nhận ${JSON.stringify(res)}`);
+  const n2 = res.spec.tracks[0].clips[0] as unknown as { subSpec: VideoSpec };
+  const n2sub = (n2.subSpec.tracks[0].clips[0] as unknown as { subSpec: VideoSpec }).subSpec;
+  const d = n2sub.tracks.flatMap((t) => t.clips).find((c) => c.id === "D");
+  const e = n2sub.tracks.flatMap((t) => t.clips).find((c) => c.id === "E");
+  eq(d?.start, 0.5, "D 0 → 0,5 qua chain");
+  eq(e?.start, 1.5, "E 1 → 1,5 qua chain");
+});
+
+test("242 P1 kéo nhóm khi drill: dx=0 / nhóm rỗng → spec không đổi", () => {
+  const { spec, nestedId } = specWithGroupNested();
+  const r0 = moveNestedDeepInnerClips(spec, "v1", nestedId, [], [
+    { innerTrackId: "sa", innerClipId: "A", origStart: 0 },
+  ], 0);
+  assert(!("error" in r0) && JSON.stringify(r0.spec) === JSON.stringify(spec), "dx=0 không đổi spec");
+  const rE = moveNestedDeepInnerClips(spec, "v1", nestedId, [], [], 1);
+  assert(!("error" in rE) && JSON.stringify(rE.spec) === JSON.stringify(spec), "nhóm rỗng không đổi spec");
+});
+
+test("242 P1 i18n breadcrumb: resolveDrillView nhận rootLabel, mặc định 'Timeline'", () => {
+  const { spec, nestedId } = specWithNested();
+  const view = resolveDrillView(spec, [{ hostTrackId: "v1", nestedId }]);
+  assert(view !== null, "drill 1 cấp phải resolve được");
+  eq(view.labels[0], "Timeline", "mặc định nhãn gốc là Timeline");
+  const viewVi = resolveDrillView(spec, [{ hostTrackId: "v1", nestedId }], "Dòng thời gian");
+  assert(viewVi !== null, "drill với rootLabel phải resolve được");
+  eq(viewVi.labels[0], "Dòng thời gian", "rootLabel truyền vào được dùng làm nhãn gốc");
+  eq(viewVi.labels.length, view.labels.length, "số cấp nhãn không đổi");
 });
 
 console.log(`\nnestUtils: ${pass} passed, ${fail} failed`);

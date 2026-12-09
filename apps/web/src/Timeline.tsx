@@ -2,7 +2,7 @@
  * Timeline đa track: ruler + playhead kéo được, clip kéo-thả di chuyển,
  * trim 2 mép, snap, zoom, thêm/xoá track, kéo-thả media từ thư viện.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Clip, Marker, Track, TrackKind } from "@repo-1/video-spec";
 import {
   DEFAULT_MARKER_COLOR,
@@ -24,7 +24,7 @@ import { pinchDistance, pinchZoom } from "./lib/pinch";
 // Đợt 40 V4: phép ánh xạ click ruler → thời gian (giữ nguyên hành vi
 // cũ, chỉ tách ra để test khóa được; xem timelineRulerSeek40V4.ts).
 import { rulerTimeFromClientX } from "./lib/timelineRulerSeek40V4";
-import { asAdjustmentLayer, isAdjustmentLayer, listAdjustmentLayers } from "./components/nested/nestUtils";
+import { asAdjustmentLayer, asNestedClip, drillChildToOuter, drillOuterToChild, isAdjustmentLayer, listAdjustmentLayers, resolveDrillView } from "./components/nested/nestUtils";
 import { clipHasEnhance, enhanceT } from "./components/enhance/presets";
 import { NestedClipPanel } from "./components/nested/NestedClipPanel";
 import { AdjustmentLayerPanel } from "./components/nested/AdjustmentLayerPanel";
@@ -220,14 +220,24 @@ function Ruler({
   markers,
   selectedMarkerId,
   onSelectMarker,
+  playheadOverride,
+  onScrubTime,
 }: {
   width: number;
   pxPerSec: number;
   markers: Marker[];
   selectedMarkerId: string | null;
   onSelectMarker: (id: string | null) => void;
+  /**
+   * Đợt 241 P1 — drill-in: playhead hiển thị theo thời gian CON (không
+   * phải playhead ngoài của store) + scrub ánh xạ ngược con → ngoài.
+   * Không truyền = hành vi cũ (timeline tầng ngoài).
+   */
+  playheadOverride?: number | null;
+  onScrubTime?: ((t: number) => void) | null;
 }) {
   const playhead = useStore((s) => s.playhead);
+  const displayPlayhead = playheadOverride ?? playhead;
   const fps = useStore((s) => s.spec.meta.fps);
   const step = tickStep(pxPerSec);
   const ticks: number[] = [];
@@ -257,7 +267,9 @@ function Ruler({
         const el = rulerRef.current;
         if (!el) return;
         const rect = el.getBoundingClientRect();
-        st.setPlayhead(rulerTimeFromClientX(ev.clientX, rect.left, st.pxPerSec));
+        const t = rulerTimeFromClientX(ev.clientX, rect.left, st.pxPerSec);
+        if (onScrubTime) onScrubTime(t);
+        else st.setPlayhead(t);
       } else if (pointers.current.size >= 2) {
         const [a, b] = [...pointers.current.values()];
         st.setZoom(pinchZoom(g.startDist, pinchDistance(a.x, a.y, b.x, b.y), g.startZoom));
@@ -279,7 +291,10 @@ function Ruler({
 
   const scrubTo = (clientX: number, el: HTMLElement) => {
     const rect = el.getBoundingClientRect();
-    useStore.getState().setPlayhead(rulerTimeFromClientX(clientX, rect.left, useStore.getState().pxPerSec));
+    const st = useStore.getState();
+    const t = rulerTimeFromClientX(clientX, rect.left, st.pxPerSec);
+    if (onScrubTime) onScrubTime(t);
+    else st.setPlayhead(t);
   };
 
   return (
@@ -336,7 +351,7 @@ function Ruler({
           </div>
         );
       })}
-      <div className="tl-playhead-handle" style={{ left: playhead * pxPerSec }} />
+      <div className="tl-playhead-handle" style={{ left: displayPlayhead * pxPerSec }} />
     </div>
   );
 }
@@ -348,6 +363,7 @@ function ClipView({
   selected,
   onPointerDownBody,
   onPointerDownEdge,
+  onDoubleClick,
 }: {
   clip: Clip;
   trackId: string;
@@ -355,6 +371,8 @@ function ClipView({
   selected: boolean;
   onPointerDownBody: (e: React.PointerEvent, clip: Clip) => void;
   onPointerDownEdge: (e: React.PointerEvent, clip: Clip, edge: "left" | "right") => void;
+  /** Đợt 241 P1 — double-click nested clip để drill-in (không bắt buộc). */
+  onDoubleClick?: (clip: Clip) => void;
 }) {
   const kindClass =
     clip.kind === "video" ? "clip-video" : clip.kind === "audio" ? "clip-audio" : clip.kind === "nested" ? "clip-nested" : "clip-text";
@@ -388,6 +406,9 @@ function ClipView({
       onPointerDown={(e) => {
         e.stopPropagation();
         onPointerDownBody(e, clip);
+      }}
+      onDoubleClick={() => {
+        if (onDoubleClick) onDoubleClick(clip);
       }}
       title={clipLabel(clip)}
     >
@@ -509,6 +530,21 @@ export function Timeline() {
   const spec = useStore((s) => s.spec);
   const pxPerSec = useStore((s) => s.pxPerSec);
   const playhead = useStore((s) => s.playhead);
+  /**
+   * Đợt 241 P1 — drill-in: khi drillPath khác rỗng, timeline hiển thị
+   * tracks của subSpec đang mở (viewTracks) thay vì spec.tracks; mọi
+   * lookup track/clip trong drag phải dùng viewTracks (xem onMove,
+   * beginBodyDrag, beginEdgeDrag). drillView null = đường drill hỏng
+   * (nested đã xóa) → về tầng ngoài.
+   */
+  const drillPath = useStore((s) => s.drillPath);
+  // Đợt 242 P1 — nhãn gốc breadcrumb qua i18n (nested.breadcrumbRoot);
+  // các lần resolveDrillView trong handler chỉ dùng tracks/ánh xạ nên
+  // giữ mặc định "Timeline" (không cần nhãn).
+  const drillView = useMemo(() => resolveDrillView(spec, drillPath, i18nT("nested.breadcrumbRoot")), [spec, drillPath]);
+  const viewTracks = drillView ? drillView.tracks : spec.tracks;
+  /** Playhead theo thời gian CON khi đã drill (vạch + ruler dùng chung). */
+  const displayPlayhead = drillView ? drillOuterToChild(drillView, playhead) : playhead;
   const selection = useStore((s) => s.selection);
   const rippleMode = useStore((s) => s.rippleMode);
   const dragRef = useRef<DragState | null>(null);
@@ -548,7 +584,9 @@ export function Timeline() {
   const adjLayers = listAdjustmentLayers(spec);
 
   const duration = useStore.getState().duration();
-  const width = Math.max(duration * pxPerSec, 600) + 240;
+  /** Đợt 241 P1 — drill: bề rộng timeline theo độ dài nguồn của nested. */
+  const viewDuration = drillView ? drillView.sourceDuration : duration;
+  const width = Math.max(viewDuration * pxPerSec, 600) + 240;
 
   // window-level move/up cho kéo clip & trim (dùng ref để không re-bind)
   useEffect(() => {
@@ -594,6 +632,40 @@ export function Timeline() {
       const st = useStore.getState();
       const pps = st.pxPerSec;
       const dxSec = (e.clientX - drag.startClientX) / pps;
+      // Đợt 242 P1 — drill-in: kéo trong timeline con (1 clip HOẶC CẢ
+      // NHÓM đã chọn) qua moveNestedDeepInnerClipsBy — giữ offset tương
+      // đối như kéo nhóm tầng ngoài; dx snap theo clip chính rồi áp cùng
+      // delta cho cả nhóm; patch lỗi (đè clip khác, vượt ngoài nested,
+      // co nguồn cha) thì cả nhóm đứng yên (nguyên tử, store trả
+      // ok:false, không đổi spec).
+      const dv = resolveDrillView(st.spec, st.drillPath);
+      if (dv) {
+        const fps = st.spec.meta.fps;
+        if (drag.mode === "move") {
+          const primary = drag.items[0];
+          if (!primary) return;
+          const track = dv.tracks.find((t) => t.id === primary.trackId);
+          const clip = track?.clips.find((c) => c.id === primary.clipId);
+          if (!track || !clip) return;
+          const newStart = Math.max(0, snapToFrame(primary.origStart + dxSec, fps));
+          const dx = newStart - primary.origStart;
+          if (dx === 0) return;
+          st.moveNestedDeepInnerClipsBy(dv.hostTrackId, dv.topId, dv.chainIds, drag.items, dx);
+        } else {
+          const track = dv.tracks.find((t) => t.id === drag.trackId);
+          const clip = track?.clips.find((c) => c.id === drag.clipId);
+          if (!track || !clip) return;
+          if (drag.edge === "right") {
+            const newDuration = Math.max(0.2, snapToFrame(drag.origDuration + dxSec, fps));
+            st.updateNestedDeepInnerClip(dv.hostTrackId, dv.topId, dv.chainIds, track.id, clip.id, { duration: newDuration });
+          } else {
+            const newStart = Math.max(0, snapToFrame(drag.origStart + dxSec, fps));
+            const newDuration = Math.max(0.2, drag.origStart + drag.origDuration - newStart);
+            st.updateNestedDeepInnerClip(dv.hostTrackId, dv.topId, dv.chainIds, track.id, clip.id, { start: newStart, duration: newDuration });
+          }
+        }
+        return;
+      }
       if (drag.mode === "move") {
         // R1-052: di chuyển cả nhóm — clip được kéo giữ snap mép, cả nhóm dịch cùng delta
         const primary = drag.items[0];
@@ -656,8 +728,13 @@ export function Timeline() {
     if (!st.selection.some((s) => s.trackId === track.id && s.clipId === clip.id)) {
       st.select(sel);
     }
+    const st0 = useStore.getState();
+    // Đợt 241 P1 — drill: clip đang chọn nằm trên track CON (viewTracks),
+    // không phải spec.tracks; lookup sai thì origStart = 0 và kéo lệch.
+    const dv0 = resolveDrillView(st0.spec, st0.drillPath);
+    const viewTracks0 = dv0 ? dv0.tracks : st0.spec.tracks;
     const items: MoveItem[] = useStore.getState().selection.map((s) => {
-      const t = useStore.getState().spec.tracks.find((tr) => tr.id === s.trackId);
+      const t = viewTracks0.find((tr) => tr.id === s.trackId);
       const c = t?.clips.find((cl) => cl.id === s.clipId);
       return { trackId: s.trackId, clipId: s.clipId, origStart: c ? c.start : 0 };
     });
@@ -887,28 +964,63 @@ export function Timeline() {
       {nestedOpen && <NestedClipPanel onClose={() => setNestedOpen(false)} />}
       {adjOpen && <AdjustmentLayerPanel onClose={() => setAdjOpen(false)} />}
 
+      {/* Đợt 241 P1 — breadcrumb drill-in: Timeline = tầng ngoài; mỗi cấp
+          là 1 nút về đúng cấp đó; × = thoát 1 cấp. Đợt 242 P1 — toàn bộ
+          chuỗi qua i18n (nested.breadcrumb*); kéo nhóm đã BẬT khi drill. */}
+      {drillView && (
+        <div className="tl-drill-bar" role="navigation" aria-label={i18nT("nested.breadcrumbAria")}>
+          {drillView.labels.map((label, i) => (
+            <span key={i}>
+              {i > 0 && <span className="tl-drill-sep">›</span>}
+              {i === drillView.labels.length - 1 ? (
+                <span className="tl-drill-current">{label}</span>
+              ) : (
+                <button
+                  className="tl-drill-crumb"
+                  onClick={() => useStore.getState().drillToLevel(i)}
+                >
+                  {label}
+                </button>
+              )}
+            </span>
+          ))}
+          <button
+            className="tl-drill-exit"
+            title={i18nT("nested.breadcrumbExitTitle")}
+            onClick={() => useStore.getState().exitDrill()}
+          >
+            {i18nT("nested.breadcrumbExit")}
+          </button>
+          <span className="tl-drill-hint">{i18nT("nested.breadcrumbHint")}</span>
+        </div>
+      )}
+
       <div className="tl-body">
         <div className="tl-gutter">
           <div className="tl-gutter-head">{i18nT("timeline.gutterTrack")}</div>
           {/* Phase 9 N4: ô gutter tương ứng hàng FX để các lane không lệch hàng. */}
-          {adjLayers.length > 0 && (
+          {adjLayers.length > 0 && !drillView && (
             <div className="tl-track-head tl-adj-head" style={{ height: 34 }}>{i18nT("timeline.fxGutter")}</div>
           )}
-          {spec.tracks.map((t) => (
+          {viewTracks.map((t) => (
             <div key={t.id} className={`tl-track-head${t.locked ? " is-locked" : ""}${t.hidden ? " is-hidden" : ""}`} style={{ height: LANE_H[t.kind] }}>
               <span className="tl-track-icon">{TRACK_ICON[t.kind]}</span>
               <span className="tl-track-label">{t.label ?? t.kind}</span>
               <TrackFlags track={t} />
-              <button
-                className="tl-track-del"
-                title={i18nT("timeline.deleteTrack")}
-                onClick={() => st.removeTrack(t.id)}
-              >
-                ×
-              </button>
+              {/* Đợt 241 P1 — drill: ẩn nút xóa track (xóa track con từ đây
+                  sẽ xóa nhầm cấu trúc nested; xóa track con qua panel). */}
+              {!drillView && (
+                <button
+                  className="tl-track-del"
+                  title={i18nT("timeline.deleteTrack")}
+                  onClick={() => st.removeTrack(t.id)}
+                >
+                  ×
+                </button>
+              )}
             </div>
           ))}
-          {spec.tracks.length === 0 && (
+          {viewTracks.length === 0 && (
             <div className="tl-empty-gutter">{i18nT("timeline.noTracks")}</div>
           )}
         </div>
@@ -917,9 +1029,11 @@ export function Timeline() {
           <Ruler
             width={width}
             pxPerSec={pxPerSec}
-            markers={markers}
+            markers={drillView ? [] : markers}
             selectedMarkerId={selectedMarkerId}
             onSelectMarker={setSelectedMarkerId}
+            playheadOverride={drillView ? displayPlayhead : null}
+            onScrubTime={drillView ? (t) => useStore.getState().setPlayhead(drillChildToOuter(drillView, t)) : null}
           />
           <div
             ref={lanesRef}
@@ -940,8 +1054,9 @@ export function Timeline() {
             )}
             {/* Phase 9 N4 + R5: hàng FX riêng phía trên các track — chỉ vẽ
                 adjustment layer; R5: chọn (click/Shift/Ctrl), kéo dời,
-                trim 2 mép, box-select (xem beginBoxSelect). */}
-            {adjLayers.length > 0 && (
+                trim 2 mép, box-select (xem beginBoxSelect).
+                Đợt 241 P1 — drill: ẩn hàng FX (layer chuẩn thuộc tầng ngoài). */}
+            {adjLayers.length > 0 && !drillView && (
               <div className="tl-lane tl-adj-lane" style={{ height: 34 }}>
                 {adjLayers.map(({ trackId, clip }) => {
                   const hostLocked = spec.tracks.find((t) => t.id === trackId)?.locked ?? false;
@@ -982,12 +1097,15 @@ export function Timeline() {
                 })}
               </div>
             )}
-            {spec.tracks.map((track) => (
+            {viewTracks.map((track) => (
               <div
                 key={track.id}
                 className={`tl-lane lane-${track.kind}${track.locked ? " is-locked" : ""}`}
                 style={{ height: LANE_H[track.kind] }}
                 onDragOver={(e) => {
+                  // Đợt 241 P1 — drill: tắt thả media vào timeline con
+                  // (media mới chỉ thêm ở tầng ngoài; tránh ghi nhầm track con).
+                  if (drillView) return;
                   // K5: vạch chỉ vị trí clip sẽ rơi xuống khi thả.
                   e.preventDefault();
                   const rect = e.currentTarget.getBoundingClientRect();
@@ -998,6 +1116,7 @@ export function Timeline() {
                 onDrop={(e) => {
                   e.preventDefault();
                   setDropAt(null);
+                  if (drillView) return;
                   const mediaId = e.dataTransfer.getData("text/media-id");
                   if (!mediaId) return;
                   const rect = e.currentTarget.getBoundingClientRect();
@@ -1030,6 +1149,10 @@ export function Timeline() {
                     selected={selection.some((s) => s.trackId === track.id && s.clipId === clip.id)}
                     onPointerDownBody={(e) => beginBodyDrag(e, track, clip)}
                     onPointerDownEdge={(e, c, edge) => beginEdgeDrag(e, track, c, edge)}
+                    onDoubleClick={(c) => {
+                      // Đợt 241 P1 — double-click nested clip để drill-in.
+                      if (asNestedClip(c)) useStore.getState().enterDrill(track.id, c.id);
+                    }}
                   />
                 ))}
                 {track.clips.length === 0 && (
@@ -1037,12 +1160,12 @@ export function Timeline() {
                 )}
               </div>
             ))}
-            {spec.tracks.length === 0 && (
+            {viewTracks.length === 0 && (
               <div className="tl-no-tracks">
                 {i18nT("timeline.noTracksHint1")} <b>＋ 🎬</b> {i18nT("timeline.noTracksHint2")}
               </div>
             )}
-            <div className="tl-playhead-line" style={{ left: playhead * pxPerSec }} />
+            <div className="tl-playhead-line" style={{ left: displayPlayhead * pxPerSec }} />
           </div>
         </div>
       </div>

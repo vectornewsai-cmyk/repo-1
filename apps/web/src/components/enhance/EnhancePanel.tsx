@@ -7,10 +7,16 @@
  *
  * Lưu ý trung thực (đợt 60 Q1 — preview nay ÁP enhance ở mức xấp xỉ,
  * xem lib/enhancePreview.ts + docs/PHASE9_ROUND60_Q1_PREVIEW_ENHANCE_LIMITS.md):
- * denoise → blur nhẹ, stabilize → zoom crop gợi ý, deinterlace → tap dọc
- * +0.5px (đợt 75 C8 — CHỈ khi tỉ lệ vẽ thật ≥ 0.9, tức xem gần full-res;
- * ở cỡ nhỏ downscale đã giấu răng cưa nên không áp). Toggle "xem trước enhance" trong
- * panel này bật/tắt phần xấp xỉ đó; bản render luôn áp enhance thật.
+ * denoise → blur nhẹ, stabilize → zoom crop gợi ý, deinterlace → bob giữ
+ * 1 field (đợt 192 P2: top field, upscale nearest; mode 1 luân phiên field
+ * ở 60fps, đợt 194 P2) + blend dọc w=0,8 khi có nhiễu (đợt 196/197 P2) —
+ * CHỈ áp khi tỉ lệ vẽ thật ≥ 0,9, tức xem gần full-res (cổng đợt 75 C8
+ * vẫn đứng cho bob — xem enhancePreviewPlan); ở cỡ nhỏ downscale đã giấu
+ * răng cưa nên không áp (đính chính đợt 244 P1: câu cũ "khử răng cưa
+ * không hiện" SAI — bob hiện khi đủ tỉ lệ; câu "trung bình nửa dòng dọc"
+ * là của cơ chế tap đợt 75 C8, đã bị bob thay thế từ đợt 192).
+ * Toggle "xem trước enhance" trong panel này bật/tắt phần xấp xỉ đó;
+ * bản render luôn áp enhance thật.
  * - Chống rung KHÔNG dùng chung được với speedKeyframes (validator chặn,
  *   vì pass vidstabdetect phân tích theo trim gốc, không khớp đoạn ramp).
  * - Cảnh báo mask + enhance nặng lấy từ số đo thật trong test_r2.js
@@ -261,7 +267,7 @@ export function EnhancePanel() {
       <p className="tips">
         {enhanceT(
           "enhance.previewApprox",
-          "Bản xem trước chỉ là xấp xỉ — khử nhiễu là mờ nhẹ, chống rung là crop/scale gợi ý, khử răng cưa không hiện; bản render mới chính xác.",
+          "Bản xem trước chỉ là xấp xỉ — khử nhiễu là mờ nhẹ, chống rung là crop/scale gợi ý, khử răng cưa là bob giữ 1 field (chỉ hiện khi xem gần full-res, mềm hơn yadif); bản render mới chính xác.",
         )}
       </p>
 

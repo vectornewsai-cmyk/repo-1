@@ -1115,6 +1115,16 @@ export function NestedClipPanel({ onClose }: { onClose: () => void }) {
                 <button onClick={() => setOpenId(open ? null : clip.id)}>
                   {open ? i18nT("nested.hideInside") : i18nT("nested.viewInside")}
                 </button>
+                {/* Đợt 241 P1 — drill-in: mở nested clip trên timeline để
+                    sửa trực tiếp clip con (đóng panel để thấy timeline). */}
+                <button
+                  onClick={() => {
+                    useStore.getState().enterDrill(trackId, clip.id);
+                    onClose();
+                  }}
+                >
+                  {i18nT("nested.openOnTimeline")}
+                </button>
                 <button onClick={() => setBoundaryId(boundaryId === clip.id ? null : clip.id)}>
                   {i18nT("nestedBoundary.button")}
                 </button>

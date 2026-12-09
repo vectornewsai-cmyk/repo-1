@@ -42,7 +42,9 @@ export default defineConfig({
   ],
   // Tự động build + start preview server trước khi chạy test.
   webServer: {
-    command: "npm run preview -- --port 4173 --strictPort",
+    // Đợt 213 P2 (F-212-P2-3): thêm `--host 127.0.0.1` — vite preview
+    // mặc định bind ::1, test runner gọi baseURL 127.0.0.1 sẽ không tới.
+    command: "npm run preview -- --port 4173 --strictPort --host 127.0.0.1",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

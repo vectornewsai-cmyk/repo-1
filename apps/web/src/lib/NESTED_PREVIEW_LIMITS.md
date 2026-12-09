@@ -107,15 +107,19 @@ kind này, preview vẫn chạy nếu giữ đúng hình dạng field trên.
    nên không nằm trong bảng này — đưa chúng vào adjustment sẽ bị
    `validateAdjustmentLayer` của N3 từ chối ở tầng spec, còn qua đường
    duck-typing của preview thì bị bỏ qua lặng lẽ (không báo).
-7. **Mask/SR/track trên clip lá được giữ** (spread toàn bộ field của clip
-   lá), nhưng mask keyframes và motion track vẫn tính theo thời gian cục
-   bộ của clip lá sau khi phẳng — nếu clip lá bị cắt mép trái do biên
-   nested, gốc thời gian của mask/track không được dời theo (lệch tối đa
-   bằng độ dài đoạn đã cắt).
-8. **Kéo-thả chữ trong nested chưa hoạt động.** Hit-test kéo chữ
-   (`hitText` trong `preview.tsx`) đọc `store.spec` gốc, không qua spec
-   đã phẳng, nên chữ nằm trong nested không bắt được bằng chuột. Chữ
-   tầng ngoài không ảnh hưởng.
+7. **Mask/SR/track trên clip lá được giữ VÀ dịch theo cửa sổ từ đợt
+   241** (spread toàn bộ field của clip lá + `shiftPreviewLeafTimedFields`
+   trong `nestedPreview.ts`: mask keyframes, motion track, animations,
+   volumeKeyframes, karaoke dịch theo `t' = (t − cắt trái)/speed`, nội suy
+   biên + hold như render; test `nestedPreview.test.ts` 6 test shift).
+   Còn lệch: clip phẳng tầng ngoài bị dịch sớm bởi transition qua biên
+   (plainShift) chưa được phản ánh trong hit-test chữ (xem LIMITS 241).
+8. **Kéo-thả chữ trong nested — ĐÃ HOẠT ĐỘNG từ đợt 241.** Hit-test kéo
+   chữ (`hitText` trong `preview.tsx`) nay đọc spec ĐÃ PHẲNG
+   (`flattenForPreview`), tìm gốc lồng nhau qua `resolveFlatClipOrigin`
+   rồi patch lá trong qua `updateNestedDeepInnerClip` (gộp 1 entry undo
+   khi kéo); chữ tầng ngoài không đổi. Chữ trong nested được chọn bằng
+   cách chọn clip nested ngoài cùng trên timeline.
 9. **Giới hạn kỹ thuật:** độ sâu nested tối đa 16 cấp; nested tạo chu
    trình theo id, nested có `speed <= 0`, `duration <= 0` hoặc số không
    hữu hạn đều bị bỏ qua và ghi vào `FlattenResult.skipped` (không crash,

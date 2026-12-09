@@ -35,10 +35,11 @@
  *   Layer được lưu trên track video đầu tiên (host track) chỉ để có chỗ chứa
  *   trong spec — Timeline lọc nó ra khỏi lane thường.
  */
-import type { AdjustmentLayer, Clip, ComposedLeafWindow, NestedClip, SpeedCurve, SpeedKeyframe, Track, VideoSpec } from "@repo-1/video-spec";
+import type { AdjustmentLayer, Clip, ComposedLeafWindow, NestedClip, SpeedCurve, SpeedKeyframe, TextStyle, Track, VideoSpec } from "@repo-1/video-spec";
 import {
   applySpeedEasing,
   composeNestedLeafWindow,
+  integrateSpeed,
   nestedEffectiveSpeed,
   nestedEffectiveTrim,
   nestedSourceDuration,
@@ -509,6 +510,13 @@ export interface NestedInnerPatch {
   duration?: number;
   /** Chỉ áp dụng khi clip con là kind "text", clip khác → error. */
   text?: string;
+  /**
+   * Đợt 241 P1: vị trí chữ (x/y 0..1) — chỉ clip con kind "text", clip
+   * khác → error. Dùng cho kéo chữ trực tiếp trên preview khi chữ nằm
+   * trong nested (hit-test tìm qua spec đã phẳng, patch qua đây).
+   * Gộp vào style hiện có, không thay cả object.
+   */
+  style?: Partial<TextStyle>;
 }
 
 /** Sửa 1 clip con trong compound clip (không cần rã ra — xem header R5). */
@@ -532,6 +540,9 @@ export function updateNestedInnerClip(
   if (!inner) return { error: `Không tìm thấy clip con ${innerClipId}.` };
   if (patch.text !== undefined && inner.kind !== "text") {
     return { error: "Chỉ clip chữ mới sửa được nội dung text." };
+  }
+  if (patch.style !== undefined && inner.kind !== "text") {
+    return { error: "Chỉ clip chữ mới sửa được vị trí chữ." };
   }
   const newStart = patch.start ?? inner.start;
   const newDuration = patch.duration ?? inner.duration;
@@ -623,6 +634,9 @@ export function updateNestedInnerClip(
     start: Math.round(newStart * 100) / 100,
     duration: Math.round(newDuration * 100) / 100,
     ...(patch.text !== undefined ? { text: patch.text } : {}),
+    ...(patch.style !== undefined
+      ? { style: { ...((inner as unknown as { style?: Record<string, unknown> }).style ?? {}), ...patch.style } }
+      : {}),
   };
   if (innerCurveTouched) {
     if (innerCurveNext) updatedRec["speedKeyframes"] = innerCurveNext;
@@ -3055,6 +3069,10 @@ function applyDeepLeafPatch(
   if (patch.text !== undefined && leaf.kind !== "text") {
     return { error: "Chỉ clip chữ mới sửa được nội dung text." };
   }
+  // Đợt 241 P1: style vị trí chữ (xem NestedInnerPatch) — chỉ clip text.
+  if (patch.style !== undefined && leaf.kind !== "text") {
+    return { error: "Chỉ clip chữ mới sửa được vị trí chữ." };
+  }
   const oldCurve = leafCurveOf(leaf);
   const hasCurvePatch = patch.speedKeyframes !== undefined;
   if (hasCurvePatch && leaf.kind !== "video" && leaf.kind !== "audio") {
@@ -3129,6 +3147,9 @@ function applyDeepLeafPatch(
     start: newStart,
     duration: newDuration,
     ...(patch.text !== undefined ? { text: patch.text } : {}),
+    ...(patch.style !== undefined
+      ? { style: { ...((leaf as unknown as { style?: Record<string, unknown> }).style ?? {}), ...patch.style } }
+      : {}),
     ...(patch.speed !== undefined ? { speed: patch.speed } : {}),
     ...(newOut !== undefined ? { out: newOut } : {}),
   };
@@ -3250,6 +3271,84 @@ export function updateNestedDeepInnerClip(
       : t,
   );
   return { spec: { ...spec, tracks }, nested: newTop, curveDropped: applied.curveDropped };
+}
+
+/** Một clip lá trong nhóm kéo khi drill-in (địa chỉ + start lúc bắt đầu kéo). */
+export interface NestedDeepMoveItem {
+  innerTrackId: string;
+  innerClipId: string;
+  origStart: number;
+}
+
+/**
+ * Đợt 242 P1 — Kéo NHÓM clip lá khi drill-in (đóng nợ phase 2): dời nhiều
+ * clip con cùng một delta, giữ nguyên offset tương đối — cùng ngữ nghĩa
+ * với moveClipsBy tầng ngoài (R1-052), chỉ khác tầng chứa là subSpec sâu.
+ *
+ * NGUYÊN TỬ: áp lần lượt updateNestedDeepInnerClip lên bản sao làm việc;
+ * clip nào bị chặn (đè clip khác, vượt ngoài nested, co nguồn cha khi cha
+ * không ghi trim — guard kế thừa từ hàm đơn, xem dưới) thì TRẢ ERROR và
+ * caller giữ spec cũ — KHÔNG commit nửa vời. Tương đương: kéo nhóm mà 1
+ * clip kẹt thì cả nhóm đứng yên (khác moveClipsBy tầng ngoài: clip kẹt
+ * đứng yên, clip còn lại vẫn dời — ở đây không làm vậy vì rebuild cây
+ * sâu theo từng clip đã dời sẽ đổi guard nguồn/đè cho clip sau, khó đảm
+ * bảo "cả nhóm cùng delta" nếu cho phép dời lẻ).
+ *
+ * `snap` (tuỳ chọn): làm tròn start mới từng clip (vd. snap về frame —
+ * R1-056), giống tham số snap của moveClipsBy; caller (store) truyền
+ * snapToFrame, Timeline đã snap delta theo clip chính trước đó.
+ * KHÔNG kiểm tra track khóa của tầng chứa sâu (giống hàm đơn — chỉ host
+ * ngoài có khái niệm khóa ở tầng store); KHÔNG đụng undo — store chịu
+ * trách nhiệm execCommand / không exec khi bị chặn.
+ */
+export function moveNestedDeepInnerClips(
+  spec: VideoSpec,
+  hostTrackId: string,
+  topId: string,
+  chainIds: string[],
+  items: NestedDeepMoveItem[],
+  dxSec: number,
+  snap?: (t: number) => number,
+): { spec: VideoSpec; nested: NestedClip; curveDropped: number } | { error: string; twoLevelCheck?: TwoLevelCheck } {
+  if (items.length === 0 || dxSec === 0) {
+    const host = trackOf(spec, hostTrackId);
+    const top = host ? asNestedClip(clipOf(host, topId)) : null;
+    if (!top) return { error: "Clip này không phải nested clip." };
+    return { spec, nested: top, curveDropped: 0 };
+  }
+  let cur = spec;
+  let totalDropped = 0;
+  let lastNested: NestedClip | null = null;
+  // THỨ TỰ ÁP CÓ CHỦ ĐÍCH (kéo nhóm): các clip kề nhau dời cùng chiều —
+  // clip đi sau phải dời vào đúng chỗ clip đi trước vừa bỏ trống (vd:
+  // A [0,1), B [1,2) cùng +0,5: B dời trước lên [1,5, 2,5) rồi A mới
+  // vào [0,5, 1,5) được — áp theo thứ tự ngược lại thì A đè lên vị trí
+  // CŨ của B và bị từ chối oan). Dời phải → target start GIẢM dần;
+  // dời trái → TĂNG dần. Mỗi bước vẫn qua đủ guard của hàm đơn (đè clip
+  // KHÔNG dời, vượt ngoài nested, guard nguồn cha) — sai ở bước nào thì
+  // cả nhóm đứng yên (caller giữ spec cũ).
+  const ordered = [...items].sort((a, b) => {
+    const ta = Math.max(0, a.origStart + dxSec);
+    const tb = Math.max(0, b.origStart + dxSec);
+    return dxSec > 0 ? tb - ta : ta - tb;
+  });
+  for (const item of ordered) {
+    // Giống moveClipsBy: kẹp start >= 0 trước khi kiểm tra (clip ở mép
+    // trái bị kẹp về 0 thay vì từ chối cả nhóm — dx đã snap theo clip
+    // chính nên trường hợp này chỉ xảy ra khi clip khác ở sát mép hơn).
+    const raw = Math.max(0, item.origStart + dxSec);
+    const newStart = snap ? snap(raw) : raw;
+    const res = updateNestedDeepInnerClip(
+      cur, hostTrackId, topId, chainIds,
+      item.innerTrackId, item.innerClipId, { start: newStart },
+    );
+    if ("error" in res) return res;
+    cur = res.spec;
+    totalDropped += res.curveDropped ?? 0;
+    lastNested = res.nested;
+  }
+  // lastNested luôn non-null khi items.length > 0 và không lỗi.
+  return { spec: cur, nested: lastNested as NestedClip, curveDropped: totalDropped };
 }
 
 /** Patch vị trí cho 1 nested TRUNG GIAN ở cấp sâu (chỉ start/duration). */
@@ -4075,4 +4174,152 @@ export function setNestedClipBoundary(
       : t,
   );
   return { spec: { ...spec, tracks }, nested: updated };
+}
+
+/* ==========================================================================
+ * Đợt 241 P1 — Drill-in timeline: mở nested clip để sửa trực tiếp các
+ * clip con trên timeline (phase 2 nested clips).
+ *
+ * Mô hình: store giữ `drillPath: DrillStep[]` (chuỗi nested từ ngoài vào
+ * trong; rỗng = timeline tầng ngoài). `resolveDrillView` đi theo chuỗi đó
+ * trong spec gốc và trả tracks của subSpec đang mở + thông tin ánh xạ
+ * thời gian. Timeline vẽ `view.tracks` thay vì `spec.tracks` khi đã drill.
+ *
+ * Ánh xạ thời gian (giữa thời gian NGOÀI — timeline tầng ngoài — và thời
+ * gian CON — timeline đang mở):
+ *  - tốc độ hằng v: child = in + (outer − outerStart)·v;
+ *    outer = outerStart + (child − in)/v.
+ *  - ramp (speedKeyframes): child = in + ∫curve(0, outer−outerStart);
+ *    outer = đảo hàm tích phân bằng chia đôi (60 vòng, đủ chính xác).
+ * Ngoài khoảng nested thì ngoại suy tuyến tính bằng tốc độ tại mép.
+ * Fail-soft: mọi bước lookup hụt (track/clip đã xóa sau khi drill) →
+ * resolveDrillView trả null → Timeline về tầng ngoài.
+ * ========================================================================== */
+
+/** Một bước drill-in: nested clip cần mở, nằm trên track hostTrackId. */
+export interface DrillStep {
+  hostTrackId: string;
+  nestedId: string;
+}
+
+export interface DrillView {
+  /** Nested clip đang mở (tầng sâu nhất). */
+  nested: NestedClip;
+  /** Tracks của subSpec đang hiển thị. */
+  tracks: Track[];
+  /** Nhãn breadcrumb: ["Timeline", tên/id tầng 1, …]. */
+  labels: string[];
+  /** Track chứa nested ngoài cùng (để patch qua updateNestedDeepInnerClip). */
+  hostTrackId: string;
+  /** Id nested ngoài cùng. */
+  topId: string;
+  /** Id các nested trung gian (ngoài → trong), không gồm topId. */
+  chainIds: string[];
+  /** Độ dài timeline con = độ dài nguồn của nested (giây). */
+  sourceDuration: number;
+  /** Điểm vào trong timeline con (= trim.in ?? in ?? 0). */
+  inPoint: number;
+  /** Start ngoài của nested đang mở. */
+  outerStart: number;
+  /** true khi nested (tầng đang mở) có speedKeyframes biến thiên. */
+  isRamp: boolean;
+  /** Tốc độ hằng (khi không ramp). */
+  speed: number;
+  /** Curve đã chuẩn hóa (khi ramp), null khi tốc độ hằng. */
+  curve: SpeedCurve | null;
+  /** Tổng nguồn đã tiêu thụ trong cửa sổ (ramp): ∫curve(0, duration). */
+  totalConsumed: number;
+}
+
+/** Độ dài nguồn của 1 nested clip (timeline con dài bao nhiêu giây). */
+export function drillSourceDuration(nested: NestedClip): number {
+  const inPoint = nested.trim?.in ?? (nested as unknown as { in?: number }).in ?? 0;
+  // SpeedCurve là OBJECT { keyframes: [...] } — chuẩn hóa mảng keyframes
+  // bên trong rồi gói lại thành curve (integrateSpeed/speedAt nhận curve).
+  const curve = nested.speedKeyframes
+    ? { keyframes: normalizeSpeedKeyframes(nested.speedKeyframes.keyframes) }
+    : null;
+  if (curve) return integrateSpeed(curve, 0, nested.duration);
+  const speed = nested.speed ?? 1;
+  if (nested.trim) return nested.trim.out - inPoint;
+  return nested.duration * speed;
+}
+
+export function resolveDrillView(
+  spec: VideoSpec,
+  drillPath: DrillStep[],
+  // Đợt 242 P1 — i18n breadcrumb: nhãn gốc ("Timeline") qua tham số để
+  // Timeline truyền chuỗi đã dịch; mặc định "Timeline" giữ test thuần
+  // cũ + caller không cần nhãn (chỉ dùng tracks/ánh xạ) không đổi.
+  rootLabel = "Timeline",
+): DrillView | null {
+  if (drillPath.length === 0) return null;
+  let curSpec: VideoSpec = spec;
+  const levels: NestedClip[] = [];
+  for (const step of drillPath) {
+    const host = curSpec.tracks.find((t) => t.id === step.hostTrackId);
+    if (!host) return null;
+    const nested = asNestedClip(host.clips.find((c) => c.id === step.nestedId));
+    if (!nested) return null;
+    levels.push(nested);
+    curSpec = nested.subSpec;
+  }
+  const nested = levels[levels.length - 1];
+  const curve = nested.speedKeyframes
+    ? { keyframes: normalizeSpeedKeyframes(nested.speedKeyframes.keyframes) }
+    : null;
+  const isRamp = curve !== null && curve.keyframes.some((k) => k.v !== curve.keyframes[0].v);
+  const effCurve = isRamp ? curve : null;
+  return {
+    nested,
+    tracks: nested.subSpec.tracks,
+    labels: [rootLabel, ...levels.map((l) => l.name ?? l.id)],
+    hostTrackId: drillPath[0].hostTrackId,
+    topId: drillPath[0].nestedId,
+    chainIds: drillPath.slice(1).map((s) => s.nestedId),
+    sourceDuration: drillSourceDuration(nested),
+    inPoint: nested.trim?.in ?? (nested as unknown as { in?: number }).in ?? 0,
+    outerStart: nested.start,
+    isRamp,
+    speed: nested.speed ?? 1,
+    curve: effCurve,
+    totalConsumed: effCurve
+      ? integrateSpeed(effCurve, 0, nested.duration)
+      : nested.duration * (nested.speed ?? 1),
+  };
+}
+
+/** Thời gian ngoài → thời gian con (vị trí playhead khi đã drill). */
+export function drillOuterToChild(view: DrillView, outerT: number): number {
+  const dt = outerT - view.outerStart;
+  if (view.curve) {
+    if (dt <= 0) return view.inPoint + dt * speedAt(view.curve, 0);
+    if (dt >= view.nested.duration) {
+      return view.inPoint + view.totalConsumed +
+        (dt - view.nested.duration) * speedAt(view.curve, view.nested.duration);
+    }
+    return view.inPoint + integrateSpeed(view.curve, 0, dt);
+  }
+  return view.inPoint + dt * view.speed;
+}
+
+/** Thời gian con → thời gian ngoài (scrub trên ruler khi đã drill). */
+export function drillChildToOuter(view: DrillView, childT: number): number {
+  const dc = childT - view.inPoint;
+  if (view.curve) {
+    if (dc <= 0) return view.outerStart + dc / speedAt(view.curve, 0);
+    if (dc >= view.totalConsumed) {
+      return view.outerStart + view.nested.duration +
+        (dc - view.totalConsumed) / speedAt(view.curve, view.nested.duration);
+    }
+    let lo = 0;
+    let hi = view.nested.duration;
+    for (let i = 0; i < 60; i++) {
+      const mid = (lo + hi) / 2;
+      if (integrateSpeed(view.curve, 0, mid) < dc) lo = mid;
+      else hi = mid;
+    }
+    return view.outerStart + (lo + hi) / 2;
+  }
+  return view.outerStart + dc / view.speed;
 }

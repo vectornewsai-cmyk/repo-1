@@ -743,14 +743,16 @@ if [ -n "$(ls $GST_SYS/*.dpkg-new 2>/dev/null)" ]; then say "WARN GST: còn file
 
 # 4. apt: các package cần có (ledger OS-intent đã ghi — replay sẽ cài lại dần).
 # Q7 đợt 114: thêm libevdev2 (package thứ 11) — mục libs ở trên đòi
+# Dot 233: them libwebkitgtk-6.0-4 + libgtk-4-media-gstreamer (package thu 12+13) — lo T5-232:
+# NEED 11 package khong chua 2 goi WebKitGTK nen replay #179 PASS poll0 o 170/172 (thieu 2 goi nay).
 # libevdev.so.2 nhưng NEED cũ (10 package) không chứa nó; trên các boot
 # replay chạy thì libevdev2 về theo ~170 package replay, còn boot #45
 # replay KHÔNG chạy nên --repair phải tự cài nó, nếu không postboot
 # mãi FAIL libs dù 10 package kia đã đủ.
-NEED="libevent-2.1-7t64 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-gl gstreamer1.0-libav gstreamer1.0-x libavif16 libgstreamer1.0-0 libevdev2"
+NEED="libevent-2.1-7t64 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-gl gstreamer1.0-libav gstreamer1.0-x libavif16 libgstreamer1.0-0 libevdev2 libwebkitgtk-6.0-4 libgtk-4-media-gstreamer"
 MISS_PKGS=""
 for p in $NEED; do dpkg-query -W -f '${Status}' "$p" 2>/dev/null | grep -q "install ok installed" || MISS_PKGS="$MISS_PKGS $p"; done
-if [ -z "$MISS_PKGS" ]; then say "PASS apt: đủ 11 package WebKit/GST (kể cả libevdev2, Q7 đợt 114)"
+if [ -z "$MISS_PKGS" ]; then say "PASS apt: đủ 13 package WebKit/GST (kể cả libevdev2, Q7 đợt 114; +2 WebKitGTK, đợt 233)"
 else
   say "FAIL apt: chưa cài:$MISS_PKGS (replay hệ thống có thể đang cài dần — kiểm tra ps apt/dpkg)"
   if [ "$REPAIR" = 1 ]; then
@@ -812,7 +814,7 @@ if [ "$REPAIR" = 1 ]; then
   else say "RE-CHECK GST: FAIL thiếu isomp4=$((1-HAS_ISOMP4)) libav=$((1-HAS_LIBAV))"; FAIL=1; fi
   MISS_PKGS=""
   for p in $NEED; do dpkg-query -W -f '${Status}' "$p" 2>/dev/null | grep -q "install ok installed" || MISS_PKGS="$MISS_PKGS $p"; done
-  if [ -z "$MISS_PKGS" ]; then say "RE-CHECK apt: PASS đủ 11 package"
+  if [ -z "$MISS_PKGS" ]; then say "RE-CHECK apt: PASS đủ 13 package"
   else say "RE-CHECK apt: FAIL chưa cài:$MISS_PKGS"; FAIL=1; fi
 fi
 
