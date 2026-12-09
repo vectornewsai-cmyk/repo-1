@@ -1,0 +1,27 @@
+[2026-11-24T18:00:05Z] [HB128] P6-wait wait elapsed=5s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:00:10Z] [HB128] P6-wait wait elapsed=10s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:00:15Z] [HB128] P6-wait wait elapsed=15s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:00:20Z] [HB128] P6-wait wait elapsed=20s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:00:25Z] [HB128] P6-wait wait elapsed=25s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:00:30Z] [HB128] P6-wait wait elapsed=30s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:00:35Z] [HB128] P6-wait wait elapsed=35s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:00:40Z] [HB128] P6-wait wait elapsed=40s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:00:45Z] [HB128] P6-wait wait elapsed=45s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:00:50Z] [HB128] P6-wait wait elapsed=50s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:00:55Z] [HB128] P6-wait wait elapsed=55s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:01:00Z] [HB128] P6-wait wait elapsed=60s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:01:00Z] WATCHDOG-137: evaluate im lang >60s tai P6-wait — chup chan doan (khong doi verdict)
+[2026-11-24T18:01:05Z] [HB128] P6-wait wait elapsed=65s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:01:10Z] [HB128] P6-wait wait elapsed=70s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:01:15Z] [HB128] P6-wait wait elapsed=75s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:01:20Z] [HB128] P6-wait wait elapsed=80s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:01:25Z] [HB128] P6-wait wait elapsed=85s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:01:30Z] [HB128] P6-wait wait elapsed=90s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:01:35Z] [HB128] P6-wait wait elapsed=95s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:01:40Z] [HB128] P6-wait wait elapsed=100s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:01:45Z] [HB128] P6-wait wait elapsed=105s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:01:50Z] [HB128] P6-wait wait elapsed=110s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:01:55Z] [HB128] P6-wait wait elapsed=115s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:02:00Z] [HB128] P6-wait wait elapsed=120s playhead=30 ct=29.5 paused=false seeking=true playing=true
+[2026-11-24T18:02:05Z] [HB128] P6-wait wait elapsed=125s playhead=30 ct=29.5 paused=false seeking=true playing=true
+

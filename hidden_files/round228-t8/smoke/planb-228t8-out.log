@@ -1,0 +1,17 @@
+--- planb-b2-setup-150s last_ts=2026-11-24T18:02:05Z
+TRIGGER elapsed=125s span=120s run_len=25 via=f run=5s..125s tag=setupProject setup playhead=? ct=? ts=2026-11-24T18:02:05Z
+--- planb-b2-startplaying-150s last_ts=2026-11-24T18:02:05Z
+TRIGGER elapsed=125s span=120s run_len=25 via=f run=5s..125s tag=startPlaying start playhead=0 ct=0 ts=2026-11-24T18:02:05Z
+--- planb-b2-p6wait-150s-wd last_ts=2026-11-24T18:02:05Z
+TRIGGER elapsed=125s span=120s run_len=25 via=wd run=5s..125s tag=P6-wait wait playhead=30 ct=29.5 ts=2026-11-24T18:02:05Z
+--- planb-b2-p6wait-150s-nowd last_ts=2026-11-24T18:02:35Z
+OK maxspan=150s wd=0 maxgap=5s
+--- planb-b2-p6-clean-90s last_ts=2026-11-24T18:01:30Z
+OK maxspan=85s wd=0 maxgap=5s
+--- planb-b2-setup-clean-60s last_ts=2026-11-24T18:01:00Z
+OK maxspan=55s wd=0 maxgap=5s
+--- planb-b2-samplefor-150s last_ts=2026-11-24T18:02:05Z
+TRIGGER elapsed=125s span=120s run_len=25 via=f run=5s..125s tag=sampleFor P5-phaseB-long playhead=3.333 ct=3.335 ts=2026-11-24T18:02:05Z
+--- planb-b2-waitforplaysync-150s-wd last_ts=2026-11-24T18:02:05Z
+TRIGGER elapsed=125s span=120s run_len=25 via=wd run=5s..125s tag=waitForPlaySync P3 playhead=0.633 ct=0.233 ts=2026-11-24T18:02:05Z
+XONG kiem offline B2

@@ -1,0 +1,7 @@
+WAIT-GATE-228T8-START 2026-12-03T20:48:15Z boot=19114ccf-6283-4c84-9e4b-0c588eb6c2c6 deadline=22:30Z
+GATE-MET-HELD-BUFFER (marker hien, khong ghi file):
+2026-12-03T21:24:16Z poll 37: t4=0 postboot228=1
+2026-12-03T21:25:16Z poll 38: t4=0 postboot228=1
+2026-12-03T21:26:16Z poll 39: t4=1 postboot228=1
+2026-12-03T21:26:16Z GATE MET (t4=1 postboot228=1)
+GATE-MET 2026-12-03T21:26:16Z t4=1 postboot228=1

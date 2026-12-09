@@ -1,0 +1,34 @@
+[2026-12-04T01:11:26.074Z] vite dev sẵn sàng: http://127.0.0.1:5490/ (clip30: http://127.0.0.1:8990/h_h264_320x180_30s.mp4)
+[2026-12-04T01:11:35.649Z] [chromium] setup (clip 30 s): {"mediaName":"h_h264_320x180_30s.mp4","mediaKind":"video","clips":[{"trackId":"v1","clipId":"c-m4","src":"h_h264_320x180_30s.mp4","start":0,"duration":30}]}
+[2026-12-04T01:11:37.221Z] [chromium] P1: element đồng bộ sau 0.5 s (playhead=0.933, ct=1.073)
+[2026-12-04T01:11:39.052Z] [chromium] P1: ép ended → restart 0→2 (fired=true), gỡ ghi đè: endedNow=false; sau settle 1,5 s: restart=2, events=2
+[2026-12-04T01:11:44.053Z] [HB128] sampleFor P1-phaseA elapsed=5s n=22/100 lastCt=7.292 lastPlayhead=7.267 seeking=false
+[2026-12-04T01:11:49.053Z] [HB128] sampleFor P1-phaseA elapsed=10s n=46/100 lastCt=12.44 lastPlayhead=12.4 seeking=false
+[2026-12-04T01:11:54.053Z] [HB128] sampleFor P1-phaseA elapsed=15s n=70/100 lastCt=17.378 lastPlayhead=17.333 seeking=false
+[2026-12-04T01:11:59.054Z] [HB128] sampleFor P1-phaseA elapsed=20s n=94/100 lastCt=22.404 lastPlayhead=22.333 seeking=false
+[2026-12-04T01:11:59.213Z] [chromium] P1 PASS (không restart dư) — extraEvents=[]
+[2026-12-04T01:12:05.311Z] [HB128] sampleFor P2-phaseB elapsed=5s n=25/75 lastCt=5.577 lastPlayhead=5.433 seeking=false
+[2026-12-04T01:12:10.311Z] [HB128] sampleFor P2-phaseB elapsed=10s n=49/75 lastCt=10.531 lastPlayhead=10.4 seeking=false
+[2026-12-04T01:12:15.311Z] [HB128] sampleFor P2-phaseB elapsed=15s n=72/75 lastCt=15.399 lastPlayhead=15.233 seeking=false
+[2026-12-04T01:12:15.338Z] [chromium] P2 PASS (không restart dư) — reset lúc 2026-12-04T01:11:59.801Z (xong 510 ms), extraEvents=[]
+[2026-12-04T01:12:16.917Z] [chromium] P3: element đồng bộ sau 0.5 s (playhead=0.967, ct=1.01)
+[2026-12-04T01:12:21.921Z] [HB128] sampleFor P3-control elapsed=5s n=25/100 lastCt=6.007 lastPlayhead=5.933 seeking=false
+[2026-12-04T01:12:26.921Z] [HB128] sampleFor P3-control elapsed=10s n=48/100 lastCt=10.997 lastPlayhead=10.967 seeking=false
+[2026-12-04T01:12:31.921Z] [HB128] sampleFor P3-control elapsed=15s n=72/100 lastCt=15.925 lastPlayhead=15.867 seeking=false
+[2026-12-04T01:12:36.921Z] [HB128] sampleFor P3-control elapsed=20s n=95/100 lastCt=20.828 lastPlayhead=20.8 seeking=false
+[2026-12-04T01:12:36.942Z] [chromium] P3 PASS (0 restart — phát thường ổn định) — extraEvents=[]
+[2026-12-04T01:12:38.756Z] [chromium] P4-lần1: element đồng bộ sau 0.5 s (playhead=0.933, ct=1.001)
+[2026-12-04T01:12:40.401Z] [chromium] P4-lần1 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.14, playing=true, errors=0
+[2026-12-04T01:12:41.928Z] [chromium] P4-lần2: element đồng bộ sau 1.0 s (playhead=1.333, ct=1.481)
+[2026-12-04T01:12:43.418Z] [chromium] P4-lần2 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.52, playing=true, errors=0
+[2026-12-04T01:12:44.979Z] [chromium] P4-lần3: element đồng bộ sau 1.0 s (playhead=1.467, ct=1.513)
+[2026-12-04T01:12:46.645Z] [chromium] P4-lần3 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.746, playing=true, errors=0
+[2026-12-04T01:12:52.187Z] [HB128] sampleFor P5-phaseB-long elapsed=5s n=24/200 lastCt=5.247 lastPlayhead=5.167 seeking=false
+[2026-12-04T01:12:57.193Z] [HB128] sampleFor P5-phaseB-long elapsed=10s n=48/200 lastCt=10.296 lastPlayhead=10.2 seeking=false
+[2026-12-04T01:13:02.194Z] [HB128] sampleFor P5-phaseB-long elapsed=15s n=72/200 lastCt=15.387 lastPlayhead=15.3 seeking=false
+[2026-12-04T01:13:07.194Z] [HB128] sampleFor P5-phaseB-long elapsed=20s n=96/200 lastCt=20.388 lastPlayhead=20.333 seeking=false
+[2026-12-04T01:13:12.194Z] [HB128] sampleFor P5-phaseB-long elapsed=25s n=120/200 lastCt=25.43 lastPlayhead=25.333 seeking=false
+[2026-12-04T01:13:17.194Z] [HB128] sampleFor P5-phaseB-long elapsed=30s n=144/200 lastCt=29.967 lastPlayhead=29.967 seeking=false
+[2026-12-04T01:13:22.194Z] [HB128] sampleFor P5-phaseB-long elapsed=35s n=168/200 lastCt=29.967 lastPlayhead=30 seeking=false
+[2026-12-04T01:13:27.194Z] [HB128] sampleFor P5-phaseB-long elapsed=40s n=192/200 lastCt=29.967 lastPlayhead=30 seeking=false
+[2026-12-04T01:13:27.336Z] [chromium] P5 CÓ-RESTART (+2) — xem trace event — seek kẹt dài nhất 0 mẫu (~0.0 s), extraEvents=[{"dtResetMs":30089,"causeTag":"ended-at-duration","ct":30,"dur":30,"seeking":false,"paused":true,"ticksEndedTrue":1,"ticksSinceSeekLanded":274,"endedFlippedThisTick":true,"seekJustLanded":false,"prevCt":29.9242,"prevSeeking":false,"prevEnded":false},{"dtResetMs":30208,"causeTag":"ended-at-duration","ct":30,"dur":30,"seeking":false,"paused":true,"ticksEndedTrue":2,"ticksSinceSeekLanded":275,"endedFlippedThisTick":false,"seekJustLanded":false,"prevCt":30,"prevSeeking":false,"prevEnded":true}]

@@ -1,0 +1,16 @@
+PASS: W0 waiter không còn glob ls *.done
+PASS: W0 waiter kiểm .done bằng [ -f ]
+FAIL: W0 waiter sai boot/postboot
+PASS: W0 waiter có buffer + marker_present (không ghi trong cửa)
+PASS: W1 glob cũ KHÔNG khớp .done (tái hiện đúng lỗi F-225-T8-6)
+PASS: W1 [ -f ] khớp .done
+FAIL: W2 waiter exit=1 out=WAIT-GATE-227T8-START 2026-12-01T10:30:51Z boot=ea6a7aec-fac7-4d03-92ff-4103eed5ade4 deadline=08:00Z
+GATE-NOT-MET 2026-12-01T10:30:51Z t4=1 postboot173=0
+FAIL: W2 log file thiếu/không ghi
+PASS: W3 waiter thật GATE-NOT-MET exit=1 khi thiếu .done + hết hạn
+FAIL: W4 waiter exit=1
+PASS: W4 KHÔNG ghi file log khi W1 hiện (buffer giữ, in stdout)
+FAIL: W4 không in buffer ra stdout
+FAIL: W5 waiter exit=1
+PASS: W5 KHÔNG ghi file log khi DECODE hiện
+=== test-waiter-glob-227t8: PASS=8 FAIL=6 ===
