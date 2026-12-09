@@ -49,6 +49,15 @@ export interface PartialDecodeOk {
   decodeMs: number;
   /** Số mẫu priming đã cắt ở đầu (0 nếu decoder không sinh priming). */
   primingTrimmedSamples: number;
+  /** Đợt 213 P3 — phân rã thời gian decode từng phần (ms): demux
+   * (parse MP4) / feed (chọn frame + configure + nạp chunk vào
+   * AudioDecoder) / flush (chờ AudioDecoder trả hết output) /
+   * assemble (gộp PCM từng kênh sau flush). Tổng ≈ decodeMs; dùng
+   * để điều tra "partial decode chậm" (xem LIMITS 213). */
+  phaseMs: { demuxMs: number; feedMs: number; flushMs: number; assembleMs: number };
+  /** Đợt 213 P3 — số frame AAC đã nạp vào decoder (kể cả frame tiền
+   * lệ): đối chiếu khối lượng công việc khi so decode nhanh/chậm. */
+  framesFed: number;
   /** Chỉ số frame AAC đầu tiên của cửa sổ (để đối chiếu mốc tuyệt đối). */
   firstSampleIndex: number;
   /** Số mẫu PCM mỗi frame AAC (1024 với AAC-LC thật; đo từ stts sample đầu). */
@@ -140,6 +149,10 @@ export async function decodeAudioWindowPartial(
   } catch (e) {
     return fail(`demux audio lỗi: ${e instanceof Error ? e.message : String(e)}`);
   }
+  const tDemux = Date.now(); // Đợt 213 P3 — mốc phân rã demux/feed/flush/assemble.
+  let tFeed = 0;
+  let tFlush = 0;
+  let tAsm0 = 0;
   if (track.samples.length === 0) return fail("track audio rỗng");
   const sr0 = track.sampleRate;
   const spf =
@@ -228,6 +241,7 @@ export async function decodeAudioWindowPartial(
       );
       decoder.decode(new EACCtor(init));
     }
+    tFeed = Date.now(); // Đợt 213 P3 — mốc phân rã (feed xong, trước flush).
     // Tránh treo mãi nếu decoder kẹt: flush quá 30 s thì bỏ (fallback).
     const flushed = await Promise.race([
       decoder.flush().then(() => true),
@@ -256,6 +270,7 @@ export async function decodeAudioWindowPartial(
   } catch {
     /* bỏ qua */
   }
+  tFlush = Date.now(); // Đợt 213 P3 — mốc phân rã (flush xong).
   if (decoderErrors.length > 0) {
     return fail(`AudioDecoder error: ${decoderErrors[0].message}`);
   }
@@ -303,6 +318,7 @@ export async function decodeAudioWindowPartial(
     );
   }
   // Gộp PCM từng kênh theo thứ tự output (chỉ các output còn lại).
+  tAsm0 = Date.now(); // Đợt 213 P3 — mốc phân rã (bắt đầu gộp PCM).
   const sr = track.sampleRate;
   const chCount = track.channels;
   // Đợt 199 P3 — độ trôi timestamp (mẫu, ≥ 0; xem ghi chú ở vòng drop
@@ -406,6 +422,14 @@ export async function decodeAudioWindowPartial(
     samplesPerFrame: spf,
     timestampDriftSamples,
     totalPcmSamples,
+    // Đợt 213 P3 — phân rã decode + số frame đã nạp (xem PartialDecodeOk).
+    phaseMs: {
+      demuxMs: tDemux - t0,
+      feedMs: tFeed - tDemux,
+      flushMs: tFlush - tFeed,
+      assembleMs: Date.now() - tAsm0,
+    },
+    framesFed: sel.lastIndex - feedFirstIndex + 1,
   };
 }
 

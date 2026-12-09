@@ -92,6 +92,10 @@ export interface MediaItem {
    * Đợt 194 P2 — fps nguồn của video (frame/giây, đo lúc probe import
    * bằng requestVideoFrameCallback: presentedFrames/mediaTime, snap về
    * tốc độ chuẩn gần nhất — xem probeVideoFps/snapVideoFpsEstimate).
+   * Đợt 249 P2: ước lượng ngoài cửa snap ±0,6 (đo lệch do tải — vd
+   * comb720 30fps đo 25,71) thì probe trả undefined thay vì lưu số sai
+   * (bob field sai/lật giữa các lần import — F-248-P2-2-bob); bob giữ
+   * top field tất định khi fps undefined.
    * Dùng để chọn đúng field cho bob luân phiên ở mode 1 (yadif mode=1
    * tăng gấp đôi fps: field = floor(thời gian nguồn đã tiêu × 2×fps)
    * % 2 — xem deintBobFieldForConsumedTime trong lib/enhancePreview.ts).
@@ -201,7 +205,12 @@ export function snapVideoFpsEstimate(fps: number): number | undefined {
 /** fps từ hai mẫu rVFC: ΔpresentedFrames / ΔmediaTime. presentedFrames
  * tăng 1 mỗi frame trình chiếu nên tỉ lệ này = fps trung bình trên cửa
  * sổ đo (VFR: trung bình, không phải fps tức thời). Không đủ mẫu
- * (Δframe ≤ 0 hoặc Δt ≤ 0) → undefined. Thuần — test được không cần DOM. */
+ * (Δframe ≤ 0 hoặc Δt ≤ 0) → undefined. Thuần — test được không cần DOM.
+ * LƯU Ý đợt 249 P2: KHÔNG cộng droppedVideoFrames vào đây — đo thật
+ * trên Chromium detached cho thấy dropped tăng ~bằng presented (mỗi
+ * frame trình chiếu cũng bị đếm là bỏ — hai bộ đếm đếm trùng nhau, tổng
+ * còn vượt totalVideoFrames), cộng vào sẽ nhân đôi ước lượng (30fps →
+ * 51,43); xem probeVideoFps về cách xử lý ước lượng lệch. */
 export function fpsFromPresentedFrames(
   first: VideoFrameCallbackSample,
   last: VideoFrameCallbackSample,
@@ -228,6 +237,16 @@ export const VIDEO_FPS_PROBE_MIN_DURATION_SEC = 0.4;
  * requestVideoFrameCallback. HTMLVideoElement KHÔNG có sẵn thuộc tính
  * fps nên đây là cách duy nhất đo được trong trình duyệt (không dùng
  * ffprobe — app local-first, import chạy hoàn toàn phía client).
+ * Đợt 249 P2 — fail-open khi ước lượng không snap về tốc độ chuẩn:
+ * máy tải nặng làm presentedFrames tăng chậm hơn mediaTime (comb720
+ * 30fps đo được 25,71 — ngoài cửa snap ±0,6); lưu số sai đó thì bob
+ * field sai và LẬT giữa các lần import (F-248-P2-2-bob: run 1 field 0,
+ * run 2 field 1 @2,0 s, MAE 5,92 → 6,40). Trả undefined để bob giữ
+ * top field tất định (đúng với preview 30fps: currentTime luôn khớp
+ * biên frame nên field thật luôn 0) thay vì lưu số đo lệch. KHÔNG sửa
+ * bằng droppedVideoFrames — đo thật cho thấy dropped tăng ~bằng
+ * presented (đếm trùng, tổng vượt totalVideoFrames), cộng vào nhân đôi
+ * ước lượng (30fps → 51,43); xem fpsFromPresentedFrames.
  * - Không có rVFC / video quá ngắn / play() bị từ chối / decode lỗi →
  *   undefined NGAY (không chờ hết timeout — import không bị chậm oan).
  * - Hết VIDEO_FPS_PROBE_MAX_MS mà chưa đủ cửa sổ 0,5 s: dùng mẫu đã có
@@ -235,6 +254,22 @@ export const VIDEO_FPS_PROBE_MIN_DURATION_SEC = 0.4;
  * - Luôn pause() lại trước khi resolve; element do caller sở hữu (probe
  *   sẽ xóa src sau đó). Không throw — mọi lỗi đều là undefined.
  */
+/** Đợt 249 P2 — snap ước lượng fps, CHỈ giữ khi về tốc độ chuẩn.
+ * snapVideoFpsEstimate trả số làm tròn 2 chữ số khi ngoài cửa ±0,6 —
+ * số đó là ước lượng lệch do tải (không phải fps thật), lưu lại sẽ
+ * làm bob field sai/lật giữa các lần import; trả undefined để bob giữ
+ * top field tất định (xem probeVideoFps). Kiểm tra bằng includes là
+ * đủ: số làm tròn mà trùng tốc độ chuẩn thì |est − chuẩn| ≤ 0,005 nên
+ * đã snap từ đầu. */
+export function snapVideoFpsEstimateOrUndefined(
+  fps: number | undefined,
+): number | undefined {
+  if (fps === undefined) return undefined;
+  const snapped = snapVideoFpsEstimate(fps);
+  if (snapped === undefined) return undefined;
+  return VIDEO_FPS_STANDARD_RATES.includes(snapped) ? snapped : undefined;
+}
+
 export function probeVideoFps(v: HTMLVideoElement): Promise<number | undefined> {
   return new Promise((resolve) => {
     const rvfc = (v as unknown as { requestVideoFrameCallback?: unknown })
@@ -266,7 +301,7 @@ export function probeVideoFps(v: HTMLVideoElement): Promise<number | undefined> 
     timer = setTimeout(() => {
       if (first && last) {
         const est = fpsFromPresentedFrames(first, last);
-        finish(est === undefined ? undefined : snapVideoFpsEstimate(est));
+        finish(snapVideoFpsEstimateOrUndefined(est));
       } else {
         finish(undefined);
       }
@@ -286,7 +321,7 @@ export function probeVideoFps(v: HTMLVideoElement): Promise<number | undefined> 
         last.presentedFrames - first.presentedFrames >= 10
       ) {
         const est = fpsFromPresentedFrames(first, last);
-        finish(est === undefined ? undefined : snapVideoFpsEstimate(est));
+        finish(snapVideoFpsEstimateOrUndefined(est));
         return;
       }
       try {

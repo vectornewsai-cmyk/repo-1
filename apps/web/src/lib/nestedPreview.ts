@@ -51,9 +51,13 @@
 import type { Clip, Track, VideoSpec } from "@repo-1/video-spec";
 import {
   integrateSpeed,
+  interpolateKeyframes,
+  interpolateMaskAt,
   normalizeSpeedKeyframes,
   sliceSpeedKeyframes,
   speedAt,
+  type ClipMask,
+  type Keyframe,
   type SpeedCurve,
   type SpeedKeyframe,
 } from "@repo-1/video-spec";
@@ -1485,6 +1489,16 @@ function nestedRampLeafRefusal(raw: Record<string, unknown>): string | null {
     return "karaoke";
   }
   if (raw["volumeKeyframes"] !== undefined) return "volumeKeyframes";
+  // Đợt 241 P1: mask keyframes cũng là attachment thời gian — trước đây
+  // không có ở đây nên lá có mask dưới nested ramp đi qua lặng lẽ mà
+  // không được dịch (render fail, preview sai lệch).
+  if (
+    isRecord(raw["mask"]) &&
+    Array.isArray(raw["mask"]["keyframes"]) &&
+    (raw["mask"]["keyframes"] as unknown[]).length > 0
+  ) {
+    return "mask keyframes";
+  }
   if (isRecord(raw["animations"])) {
     for (const v of Object.values(raw["animations"] as Record<string, unknown>)) {
       if (
@@ -1497,6 +1511,196 @@ function nestedRampLeafRefusal(raw: Record<string, unknown>): string | null {
     }
   }
   return null;
+}
+
+/**
+ * Đợt 241 P1 — dịch keyframe/track/mask/karaoke/volume của 1 lá khi bị
+ * cửa sổ nested cắt trái / đổi tốc độ (mirror shiftTimedFields +
+ * trimTimedFields của render `server/render/src/nested.js`).
+ *
+ * `tEdge` = thời gian cục bộ của lá tại mép cửa sổ thấy được (cLo −
+ * raw.start; âm khi lá dịch sớm bởi cặp biên trong — khi đó không có
+ * keyframe nào bị bỏ). `mapT` ánh xạ thời gian cục bộ t sang thời gian
+ * output tương đối so với đầu clip đã phẳng (qua childMap của tầng này,
+ * đã gồm map tổ tiên). `outerDuration` = duration đã phẳng (để cắt
+ * phải). Keyframe trước cửa sổ bị bỏ nhưng giá trị tại mép cắt được nội
+ * suy (easing-aware cho {t,v} qua interpolateKeyframes, tuyến tính cho
+ * track/mask) rồi chèn thành keyframe t' = 0; mọi keyframe đều trước
+ * cửa sổ thì giữ 1 keyframe hold t' = 0; cắt phải giữ 1 keyframe hold
+ * t = 0 khi mọi keyframe đều vượt phải; từ karaoke chạm biên phải thì
+ * kẹp end. Không đụng gì khi không có attachment (no-op).
+ */
+function shiftPreviewLeafTimedFields(
+  copy: LeafClipInput,
+  tEdge: number,
+  mapT: (t: number) => number,
+  outerDuration: number,
+  /**
+   * Đợt 243 P1 — `trimRight: false` (chỉ splitClipByAdjustments dùng):
+   * cắt bởi adjustment KHÔNG phải cắt cửa sổ — clip vẫn tiếp tục ở
+   * đoạn sau nên keyframe vượt mép phải phải GIỮ làm điểm nội suy cho
+   * đoạn này (bỏ đi thì nội suy trong đoạn sẽ hold sai ở mép phải).
+   * Mặc định true = hành vi cũ của flattenNested (cắt cửa sổ: phần
+   * ngoài cửa sổ không còn được vẽ nên trim như render).
+   * Karaoke không chịu cờ này: từ là khoảng, vẫn kẹp end theo đoạn.
+   */
+  opts?: { trimRight?: boolean },
+): void {
+  const trimRight = opts?.trimRight !== false;
+  const rec = copy as unknown as Record<string, unknown>;
+  const EPS = PREVIEW_EPS;
+  const deep = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
+  const lerpAt = (
+    pts: Array<Record<string, unknown>>,
+    key: string,
+  ): number | undefined => {
+    if (pts.length === 0) return undefined;
+    const first = pts[0];
+    const last = pts[pts.length - 1];
+    if (tEdge <= (first["t"] as number)) return first[key] as number;
+    if (tEdge >= (last["t"] as number)) return last[key] as number;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i];
+      const b = pts[i + 1];
+      const at = a["t"] as number;
+      const bt = b["t"] as number;
+      if (tEdge >= at && tEdge <= bt) {
+        const span = bt - at;
+        const p = span <= 0 ? 0 : (tEdge - at) / span;
+        return (a[key] as number) + ((b[key] as number) - (a[key] as number)) * p;
+      }
+    }
+    return last[key] as number;
+  };
+  const shiftList = (
+    list: Array<Record<string, unknown>>,
+    boundaryValue: (
+      sorted: Array<Record<string, unknown>>,
+      base: Record<string, unknown>,
+    ) => Record<string, unknown> | null,
+  ): Array<Record<string, unknown>> => {
+    const sorted = [...list].sort(
+      (a, b) => (a["t"] as number) - (b["t"] as number),
+    );
+    const droppedList = sorted.filter(
+      (k) => typeof k["t"] === "number" && Number.isFinite(k["t"]) && mapT(k["t"] as number) < -EPS,
+    );
+    const kept = sorted.filter(
+      (k) => typeof k["t"] === "number" && Number.isFinite(k["t"]) && mapT(k["t"] as number) >= -EPS,
+    );
+    const shifted = kept.map((k) => ({ ...k, t: Math.max(0, mapT(k["t"] as number)) }));
+    if (droppedList.length > 0) {
+      const base = droppedList[droppedList.length - 1];
+      const b = boundaryValue(sorted, base);
+      if (b) {
+        if (shifted.length === 0) shifted.push({ ...b, t: 0 });
+        else if ((shifted[0]["t"] as number) > EPS) shifted.unshift({ ...b, t: 0 });
+      }
+    }
+    return shifted;
+  };
+  const trimList = (
+    list: Array<Record<string, unknown>>,
+  ): Array<Record<string, unknown>> => {
+    const sorted = [...list].sort(
+      (a, b) => (a["t"] as number) - (b["t"] as number),
+    );
+    const kept = sorted.filter(
+      (k) => typeof k["t"] === "number" && Number.isFinite(k["t"]) && (k["t"] as number) <= outerDuration + EPS,
+    );
+    if (kept.length === 0 && sorted.length > 0 && typeof sorted[0]["t"] === "number") {
+      return [{ ...sorted[0], t: 0 }];
+    }
+    return kept;
+  };
+  if (isRecord(rec["animations"])) {
+    const anims = deep(rec["animations"] as Record<string, unknown>);
+    let changed = false;
+    for (const key of Object.keys(anims)) {
+      const v = anims[key];
+      if (isRecord(v) && Array.isArray(v["keyframes"]) && (v["keyframes"] as unknown[]).length > 0) {
+        const kfs = v["keyframes"] as Array<Record<string, unknown>>;
+        const shifted = shiftList(kfs, (sorted, base) => ({
+          ...base,
+          v: interpolateKeyframes(
+            sorted as unknown as Keyframe[],
+            tEdge,
+          ),
+        }));
+        const trimmed = trimRight ? trimList(shifted) : shifted;
+        if (trimmed.length === 0) delete anims[key];
+        else (v as Record<string, unknown>)["keyframes"] = trimmed;
+        changed = true;
+      }
+    }
+    if (changed) {
+      if (Object.keys(anims).length === 0) delete rec["animations"];
+      else rec["animations"] = anims;
+    }
+  }
+  if (isRecord(rec["volumeKeyframes"]) && Array.isArray(rec["volumeKeyframes"]["keyframes"])) {
+    const vk = deep(rec["volumeKeyframes"] as Record<string, unknown>);
+    const kfs = vk["keyframes"] as Array<Record<string, unknown>>;
+    if (kfs.length > 0) {
+      const shifted = shiftList(kfs, (sorted, base) => ({
+        ...base,
+        v: interpolateKeyframes(
+          sorted as unknown as Keyframe[],
+          tEdge,
+        ),
+      }));
+      const trimmed = trimRight ? trimList(shifted) : shifted;
+      if (trimmed.length === 0) delete rec["volumeKeyframes"];
+      else rec["volumeKeyframes"] = { ...vk, keyframes: trimmed };
+    }
+  }
+  if (isRecord(rec["track"]) && Array.isArray(rec["track"]["points"])) {
+    const tr = deep(rec["track"] as Record<string, unknown>);
+    const pts = tr["points"] as Array<Record<string, unknown>>;
+    if (pts.length > 0) {
+      const shifted = shiftList(pts, (sorted, base) => ({
+        ...base,
+        x: lerpAt(sorted, "x"),
+        y: lerpAt(sorted, "y"),
+      }));
+      const trimmed = trimRight ? trimList(shifted) : shifted;
+      if (trimmed.length === 0) delete rec["track"];
+      else rec["track"] = { ...tr, points: trimmed };
+    }
+  }
+  if (isRecord(rec["mask"]) && Array.isArray(rec["mask"]["keyframes"])) {
+    const m = deep(rec["mask"] as Record<string, unknown>);
+    const kfs = m["keyframes"] as Array<Record<string, unknown>>;
+    if (kfs.length > 0) {
+      const shifted = shiftList(kfs, (_sorted, base) => {
+        const g = interpolateMaskAt(
+          m as unknown as ClipMask,
+          tEdge,
+        );
+        return { ...base, x: g.x, y: g.y, w: g.w, h: g.h };
+      });
+      const trimmed = trimRight ? trimList(shifted) : shifted;
+      if (trimmed.length === 0) delete (rec["mask"] as Record<string, unknown>)["keyframes"];
+      else rec["mask"] = { ...m, keyframes: trimmed };
+    }
+  }
+  if (Array.isArray(rec["karaoke"]) && (rec["karaoke"] as unknown[]).length > 0) {
+    const words = deep(rec["karaoke"] as Array<Record<string, unknown>>);
+    const kept: Array<Record<string, unknown>> = [];
+    for (const w of words) {
+      if (typeof w["end"] !== "number" || !Number.isFinite(w["end"] as number)) continue;
+      if ((w["end"] as number) <= tEdge + EPS) continue;
+      const s = typeof w["start"] === "number" && Number.isFinite(w["start"] as number)
+        ? Math.max(w["start"] as number, tEdge)
+        : tEdge;
+      const ns = Math.max(0, mapT(s));
+      const ne = Math.max(0, mapT(w["end"] as number));
+      if (ns >= outerDuration - EPS) continue;
+      kept.push({ ...w, start: ns, end: Math.min(ne, outerDuration) });
+    }
+    if (kept.length === 0) delete rec["karaoke"];
+    else rec["karaoke"] = kept;
+  }
 }
 
 interface FlattenSink {
@@ -1633,6 +1837,13 @@ function flattenNested(
   postLeaf?: LeafPostFn,
   /** Đợt 56 M5: lookup i18n tùy chọn (xem ghi chú I18nLookup ở đầu file). */
   lookup?: I18nLookup,
+  /**
+   * Đợt 241 P1: true khi một tổ tiên là nested ramp — lá dưới tổ tiên
+   * ramp mà mang attachment thời gian thì render fail (đợt 18 §5) nên
+   * preview cũng throw (không phẳng lệch); chỉ chuyền xuống đệ quy,
+   * không đổi chữ ký gọi cũ (mặc định false).
+   */
+  ancestorRamp?: boolean,
 ): void {
   if (path.length >= MAX_NEST_DEPTH) {
     sink.skipped.push(
@@ -1961,7 +2172,7 @@ function flattenNested(
         flattenNested(norm, childMap, seqLo, seqHi, childPath, sink, [...parentStack, iti], {
           opacityMul: effMul,
           ...innerCtx,
-        }, childPost, lookup);
+        }, childPost, lookup, (ancestorRamp ?? false) || isRamp);
       } else if (trackKind === "adjustment" || isAdjustmentLayer(raw)) {
         // U3: legacy normalize ở entry — scope host track (hoặc không
         // scope nếu là track adjustment chuyên biệt), không còn xét
@@ -2012,16 +2223,19 @@ function flattenNested(
         } as LeafClipInput;
         // G1: lá dưới nested ramp — mirror render đợt 18 §3/§5. Lá mang
         // attachment thời gian / reverse thì render fail fast nên
-        // preview cũng throw (không phẳng lệch). T1 (đợt 21): lá media
-        // mang curve RIÊNG dưới ramp nay được hợp hai tầng qua
-        // composeTwoLevelCurve (mirror render đợt 20 R1) thay vì throw;
-        // lá phi-media mang curve vẫn throw (không có trục nguồn).
+        // preview cũng throw (không phẳng lệch). Đợt 241 P1: kiểm cả
+        // tổ tiên ramp (ancestorRamp) — render fail ở tầng ramp ngoài
+        // cho lá sâu có attachment dù tầng trực tiếp là tốc độ hằng.
+        // T1 (đợt 21): lá media mang curve RIÊNG dưới ramp nay được hợp
+        // hai tầng qua composeTwoLevelCurve (mirror render đợt 20 R1)
+        // thay vì throw; lá phi-media mang curve vẫn throw (không có
+        // trục nguồn).
         // Lá media tốc độ hằng c thành clip ramp tổng hợp: curve =
         // slice của curve lồng nhau trên đoạn output của lá, nhân v
         // với c; in' theo thời gian con, out' capped ở out gốc; speed
         // hằng bị xóa (curve đã chứa c). Lá text/image/sticker không
         // có trục nguồn nên chỉ đổi start/duration qua τ là đủ.
-        if (isRamp && ramp !== null && rampCurve !== null) {
+        if (isRamp || ancestorRamp === true) {
           const refusal = nestedRampLeafRefusal(raw as Record<string, unknown>);
           if (refusal !== null) {
             throw new Error(
@@ -2032,6 +2246,8 @@ function flattenNested(
                 `phi tuyến chưa được hỗ trợ (render đợt 18 §5), không phẳng lệch`),
             );
           }
+        }
+        if (isRamp && ramp !== null && rampCurve !== null) {
           if (raw.speedKeyframes !== undefined) {
             // T1: hợp hai tầng cho lá media mang curve riêng (R1).
             // Render bỏ qua speed của lá khi lá đã có curve (nhánh
@@ -2274,6 +2490,20 @@ function flattenNested(
             copy.fadeOut = Math.max(0, fOut - rightOut);
           }
         }
+        // Đợt 241 P1: dịch keyframe/track/mask/karaoke/volume theo cắt
+        // trái / tốc độ (mirror render shiftTimedFields). Mép cửa sổ
+        // tính theo thời gian cục bộ của lá: cLo − raw.start (âm khi lá
+        // dịch sớm bởi cặp biên — khi đó không keyframe nào bị bỏ).
+        // Chạy TRƯỚC applyPreviewLeafVisual để fade biên (thêm keyframes
+        // opacity ở thời gian output) thấy keyframes đã dịch, giống thứ
+        // tự mapClip rồi applyNestedLeafVisual bên render. Lá dưới ramp
+        // đã throw ở trên nên tới đây ánh xạ là tuyến tính từng đoạn.
+        shiftPreviewLeafTimedFields(
+          copy,
+          cLo - raw.start,
+          (t) => childMap.toOuter(raw.start + t) - outerStart,
+          outerDuration,
+        );
         // R3: opacity kế thừa + fade biên (mirror render). Vị trí biên
         // quy về timeline ngoài qua map của tầng cha (top-level map là
         // identity nên bằng đúng placeLo/placeHi). Shift đã gộp vào
@@ -2893,6 +3123,37 @@ function splitClipByAdjustments(
         }
       }
     }
+    // Đợt 243 P1 — dịch attachment gắn theo thời gian cục bộ của clip
+    // khi cắt đoạn bởi adjustment (nợ P1-241 §7): animations keyframes,
+    // track.points, mask.keyframes, volumeKeyframes.keyframes, karaoke
+    // đều đo từ clip.start nên phải rebase về đầu đoạn mới
+    // (t' = t − (s − s0), nội suy biên + hold như render
+    // shiftTimedFields/trimTimedFields; dùng chung
+    // shiftPreviewLeafTimedFields với flattenNested). Không đụng
+    // speedKeyframes (đã slice ở trên) và không sửa clip gốc (copy
+    // nông + helper deep-copy từng field trước khi ghi). Chỉ chạy khi
+    // đoạn thật sự là đoạn con (s > s0 hoặc e < e0): layer phủ kín
+    // (1 đoạn = cả clip) thì attachment giữ nguyên vẹn như cũ.
+    // Fade audio (fadeIn/fadeOut) cũng neo theo đầu/cuối clip gốc nên
+    // phải co theo đoạn — mirror flattenNested (render afade chỉ áp 1
+    // lần trên cả clip, audio path đọc clip gốc không tách): đoạn sau
+    // không được fade-in lại, đoạn trước cuối không được fade-out sớm.
+    if (s > s0 || e < e0) {
+      // trimRight: false — cắt bởi adjustment không trim phải (xem
+      // shiftPreviewLeafTimedFields): keyframe vượt mép phải còn là
+      // điểm nội suy cho đoạn này.
+      shiftPreviewLeafTimedFields(copy, s - s0, (t) => t - (s - s0), e - s, { trimRight: false });
+      if (clip.kind === "video" || clip.kind === "audio") {
+        const fIn = (copy as Record<string, unknown>)["fadeIn"];
+        if (typeof fIn === "number" && Number.isFinite(fIn) && fIn > 0) {
+          (copy as Record<string, unknown>)["fadeIn"] = Math.max(0, fIn - (s - s0));
+        }
+        const fOut = (copy as Record<string, unknown>)["fadeOut"];
+        if (typeof fOut === "number" && Number.isFinite(fOut) && fOut > 0) {
+          (copy as Record<string, unknown>)["fadeOut"] = Math.max(0, fOut - (e0 - e));
+        }
+      }
+    }
     // Đợt 57 N4: truyền lookup xuống applyAdjustmentPreview để
     // skippedReasons dịch theo locale (trước đây rớt lookup ở đây).
     const merged = applyAdjustmentPreview(clip, adjustments, (s + e) / 2, clipScope, lookup);
@@ -3140,6 +3401,82 @@ export function flatSpecSkippedAttributions(spec: VideoSpec, lookup?: I18nLookup
     }
   }
   return out;
+}
+
+/**
+ * Đợt 241 P1 — gốc lồng nhau của 1 clip lá đã phẳng (dùng cho hit-test
+ * kéo chữ trong nested ở preview.tsx): từ `nestedPath` + `trackIndex`
+ * + `outerTrackIndex` của FlatClip, đi theo cây subSpec gốc để tìm
+ * (hostTrackId, topId, chainIds, innerTrackId, innerClipId) mà
+ * `updateNestedDeepInnerClip` cần. `nestedPath` rỗng (clip tầng ngoài)
+ * → null (caller dùng đường phẳng thường). Mọi bước lookup hụt (nested
+ * đã bị xóa/đổi sau khi flatten, track con không có id) → null thay vì
+ * throw — hit-test chỉ bỏ qua cú click đó. Không phụ thuộc validator
+ * spec: đọc duck-typed (subSpec hoặc tracks trực tiếp) như
+ * normalizeNestedClip.
+ */
+export interface FlatClipOrigin {
+  hostTrackId: string;
+  topId: string;
+  chainIds: string[];
+  innerTrackId: string;
+  innerClipId: string;
+}
+
+export function resolveFlatClipOrigin(
+  spec: unknown,
+  flat: FlatClip,
+): FlatClipOrigin | null {
+  if (flat.nestedPath.length === 0) return null;
+  if (!isRecord(spec) || !Array.isArray(spec["tracks"])) return null;
+  const tracks = spec["tracks"] as Array<Record<string, unknown>>;
+  const hostTrack = tracks[flat.outerTrackIndex];
+  if (!isRecord(hostTrack) || typeof hostTrack["id"] !== "string") return null;
+  if (!Array.isArray(hostTrack["clips"])) return null;
+  const topId = flat.nestedPath[0];
+  let current = (hostTrack["clips"] as unknown[]).find(
+    (c) => isRecord(c) && c["id"] === topId && isNestedClip(c),
+  ) as Record<string, unknown> | undefined;
+  if (!current) return null;
+  const chainIds = flat.nestedPath.slice(1);
+  for (const id of chainIds) {
+    const sub = nestedSubSpecTracks(current);
+    if (!sub) return null;
+    let next: Record<string, unknown> | undefined;
+    for (const t of sub) {
+      if (!isRecord(t) || !Array.isArray(t["clips"])) continue;
+      const found = (t["clips"] as unknown[]).find(
+        (c) => isRecord(c) && c["id"] === id && isNestedClip(c),
+      ) as Record<string, unknown> | undefined;
+      if (found) { next = found; break; }
+    }
+    if (!next) return null;
+    current = next;
+  }
+  const innerTracks = nestedSubSpecTracks(current);
+  if (!innerTracks) return null;
+  const innerTrack = innerTracks[flat.trackIndex];
+  if (!isRecord(innerTrack) || typeof innerTrack["id"] !== "string") return null;
+  return {
+    hostTrackId: hostTrack["id"] as string,
+    topId,
+    chainIds,
+    innerTrackId: innerTrack["id"] as string,
+    innerClipId: flat.sourceId,
+  };
+}
+
+/** Tracks của project con (subSpec chuẩn hoặc tracks trực tiếp cũ). */
+function nestedSubSpecTracks(
+  nested: Record<string, unknown>,
+): Array<Record<string, unknown>> | null {
+  if (isRecord(nested["subSpec"]) && Array.isArray(nested["subSpec"]["tracks"])) {
+    return nested["subSpec"]["tracks"] as Array<Record<string, unknown>>;
+  }
+  if (Array.isArray(nested["tracks"])) {
+    return nested["tracks"] as Array<Record<string, unknown>>;
+  }
+  return null;
 }
 
 /**

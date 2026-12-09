@@ -414,7 +414,15 @@ await okAsync("wiring long: tới gần mép cửa sổ thì decode cửa sổ m
   w.tick(74, [entryLong({ sourceTimeSec: 59 })]);
   await tick();
   await tick();
-  assert.equal(f.decodeCalls(), 2);
+  // Đợt 208 P3 (F-208-P3-1): rebuild dùng cache decode-once (đợt 197)
+  // nên decodeAudioData KHÔNG gọi lại — decodeCalls vẫn 1 (khẳng định
+  // cũ "== 2" viết trước cache, đã lỗi thời); kiểm rebuild qua
+  // snapshot: windowRebuilds + cửa sổ mới [29, 59].
+  assert.equal(f.decodeCalls(), 1);
+  const snapAfterRebuild = w.debugSnapshot();
+  assert.equal(snapAfterRebuild.counters.windowRebuilds, 1);
+  assert.equal(snapAfterRebuild.windows[0].windowStartSec, 29);
+  assert.equal(snapAfterRebuild.windows[0].windowEndSec, 59);
   assert.equal(f.sources.length, 2); // đoạn 2 bắt ở tick 59 (offset 26,0 s)
   // Cửa sổ mới đã đổi: đoạn sau phát từ cửa sổ mới (source 58,5 →
   // offset (90−58,5)*1000 = 31500; cửa sổ mới bắt đầu offset tuyệt đối

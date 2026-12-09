@@ -13,7 +13,13 @@
 //   ./node_modules/.bin/esbuild apps/web/src/media.fpsProbe94P2.test.ts --bundle --format=esm --platform=node --outfile=/tmp/fps-probe-94p2.test.mjs && node /tmp/fps-probe-94p2.test.mjs
 // Hoặc chạy cả 4 test media.* cùng lúc:
 //   node apps/web/scripts/run-media-tests.mjs
-import { fileToMediaItem, fpsFromPresentedFrames, probeVideoFps, snapVideoFpsEstimate } from "./media";
+// Đợt 249 P2 — fail-open: ước lượng fps ngoài cửa snap ±0,6 (đo lệch do
+// tải — comb720 30fps đo 25,71) thì probe trả undefined thay vì lưu số
+// sai (bob field sai/lật giữa các lần import — F-248-P2-2-bob); xem
+// snapVideoFpsEstimateOrUndefined trong media.ts. KHÔNG hiệu chỉnh bằng
+// droppedVideoFrames — đo thật cho thấy dropped tăng ~bằng presented
+// (đếm trùng, tổng vượt totalVideoFrames), cộng vào nhân đôi ước lượng.
+import { fileToMediaItem, fpsFromPresentedFrames, probeVideoFps, snapVideoFpsEstimate, snapVideoFpsEstimateOrUndefined } from "./media";
 import { SAMPLE_MEDIA_FPS } from "./sample";
 
 /** Khai báo tối thiểu để không cần @types/node. */
@@ -34,6 +40,12 @@ const PNG_1X1 =
 let fireLoadedData = true;
 let fakeRvfc = true;
 let fakeDuration = 70.1;
+/** Đợt 249 P2 — cờ cho FakeVideo mô phỏng video bị bỏ frame khi trình
+ * chiếu (máy tải nặng): fakeDropEvery6 = true thì mỗi frame nguồn thứ 6
+ * bị bỏ — callback rVFC vẫn bắn cho frame trình chiếu tiếp theo nhưng
+ * mediaTime nhảy 2/30 (frame bị bỏ không có callback), nên ước lượng
+ * presented-only chỉ còn ~26fps cho video 30fps (đo lệch do tải). */
+let fakeDropEvery6 = false;
 class FakeVideo {
   muted = false;
   preload = "";
@@ -47,14 +59,21 @@ class FakeVideo {
   onseeked: (() => void) | null = null;
   private _src = "";
   private _pf = 0;
+  private _srcFrame = 0;
   requestVideoFrameCallback: ((cb: (now: number, md: { presentedFrames: number; mediaTime: number }) => void) => number) | undefined;
   constructor() {
     this.duration = fakeDuration;
     this.requestVideoFrameCallback = fakeRvfc
       ? (cb) => {
           setTimeout(() => {
+            // Frame nguồn tiếp theo; nếu là frame thứ 6 thì bị bỏ:
+            // không có callback cho nó, mediaTime nhảy thêm 1/30.
+            this._srcFrame += 1;
+            if (fakeDropEvery6 && this._srcFrame % 6 === 0) {
+              this._srcFrame += 1;
+            }
             this._pf += 1;
-            cb(0, { presentedFrames: this._pf, mediaTime: this._pf / 30 });
+            cb(0, { presentedFrames: this._pf, mediaTime: this._srcFrame / 30 });
           }, 0);
           return 1;
         }
@@ -155,6 +174,24 @@ async function main(): Promise<void> {
     eq(fpsFromPresentedFrames({ presentedFrames: 5, mediaTime: 0 }, { presentedFrames: 5, mediaTime: 0.5 }), undefined, "Δframe = 0");
     eq(fpsFromPresentedFrames({ presentedFrames: 5, mediaTime: 0.5 }, { presentedFrames: 6, mediaTime: 0.5 }), undefined, "Δt = 0");
   });
+  await test("fpsFromPresentedFrames đợt 249 P2: mẫu lệch do tải (pf 1→14, t 1/30→16/30) = 26 — công thức chỉ đếm presented, KHÔNG cộng dropped (dropped đếm trùng, xem media.ts)", () => {
+    approx(
+      fpsFromPresentedFrames(
+        { presentedFrames: 1, mediaTime: 1 / 30 },
+        { presentedFrames: 14, mediaTime: 16 / 30 },
+      ) ?? -1,
+      26,
+    );
+  });
+  await test("snapVideoFpsEstimateOrUndefined đợt 249 P2: 30 → 30; 29,7 → 29,97; 25,71 → undefined; 26 → undefined; 22 → undefined; undefined → undefined", () => {
+    eq(snapVideoFpsEstimateOrUndefined(30), 30, "30");
+    eq(snapVideoFpsEstimateOrUndefined(29.7), 29.97, "29,7");
+    eq(snapVideoFpsEstimateOrUndefined(30.4), 30, "30,4");
+    eq(snapVideoFpsEstimateOrUndefined(25.71), undefined, "25,71");
+    eq(snapVideoFpsEstimateOrUndefined(26), undefined, "26");
+    eq(snapVideoFpsEstimateOrUndefined(22), undefined, "22");
+    eq(snapVideoFpsEstimateOrUndefined(undefined), undefined, "undefined");
+  });
 
   console.log("== P2c: probeVideoFps trên FakeVideo 30fps ==");
   await test("probeVideoFps: video 30fps → 30 (chốt trong <900 ms)", async () => {
@@ -166,6 +203,16 @@ async function main(): Promise<void> {
     const dt = Date.now() - t0;
     eq(fps, 30, "fps");
     if (dt >= 900) throw new Error(`mất ${dt} ms — phải chốt sớm khi đủ cửa sổ 0,5 s`);
+  });
+  await test("probeVideoFps đợt 249 P2: video 30fps đo lệch ~26fps do tải (bỏ 1 frame/6) → undefined (fail-open, không lưu số sai); đo đúng → 30", async () => {
+    fakeRvfc = true;
+    fakeDuration = 70.1;
+    fakeDropEvery6 = true;
+    const v = new FakeVideo() as unknown as HTMLVideoElement;
+    eq(await probeVideoFps(v), undefined, "fps lệch do tải → undefined");
+    fakeDropEvery6 = false;
+    const v2 = new FakeVideo() as unknown as HTMLVideoElement;
+    eq(await probeVideoFps(v2), 30, "fps đo đúng → 30");
   });
   await test("probeVideoFps: không có rVFC → undefined ngay (không chờ timeout)", async () => {
     fakeRvfc = false;

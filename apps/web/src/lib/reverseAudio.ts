@@ -25,6 +25,22 @@ import {
   slicePartialPcmFailureReason,
   type PartialDecodeDeps,
 } from "./reverseAudioPartial.ts";
+/** Đợt 213 P3 — phân rã thời gian lần loadReversedWindow gần nhất
+ * (ms): demux/feed/flush/assemble từ decodeAudioWindowPartial (đường
+ * partial) hoặc 0 khi đường full/cache; totalMs = toàn bộ
+ * loadReversedWindow; framesFed = số frame AAC đã nạp (partial);
+ * path = đường đã dùng. Probe headed đọc qua wiring.debugSnapshot để
+ * điều tra "partial decode chậm" (xem LIMITS 213). */
+export interface LastWindowPhase {
+  demuxMs: number;
+  feedMs: number;
+  flushMs: number;
+  assembleMs: number;
+  totalMs: number;
+  framesFed: number;
+  path: "partial" | "full" | "cache";
+}
+
 export const MAX_REVERSED_AUDIO_SECONDS = 60;
 
 /** Clip dài hơn 60 s mà không quá ngưỡng này thì phát đảo theo cửa sổ. */
@@ -75,7 +91,11 @@ export function reversedSampleOffset(args: {
   if (!(clipDurationSec > 0) || !(sampleRate > 0)) return -1;
   const local = playheadSec - clipStartSec;
   if (local < 0 || local >= clipDurationSec) return -1;
-  const offset = Math.floor((clipDurationSec - local) * sampleRate);
+  // Đợt 208 P3 (F-208-P3-1): +1e-9 mẫu trước floor — (4 − 3,999) × 1000
+  // ra 0,9999999999994458 ở dạng float nên floor về 0, sai 1 mẫu ở
+  // đúng biên (test kỳ vọng 1); epsilon chỉ lật các giá trị cách số
+  // nguyên < 1e-9 mẫu (sai số float), không đổi giá trị lẻ thật.
+  const offset = Math.floor((clipDurationSec - local) * sampleRate + 1e-9);
   return Math.max(0, Math.min(Math.floor(clipDurationSec * sampleRate), offset));
 }
 
@@ -120,7 +140,10 @@ export function reversedSampleOffsetFromSourceTime(args: {
   if (!(sourceDurationSec > 0) || !(sampleRate > 0)) return -1;
   if (!(sourceTimeSec >= 0) || sourceTimeSec > sourceDurationSec) return -1;
   const total = Math.floor(sourceDurationSec * sampleRate);
-  const offset = Math.floor((sourceDurationSec - sourceTimeSec) * sampleRate);
+  // Đợt 208 P3 (F-208-P3-1): +1e-9 mẫu như reversedSampleOffset —
+  // cùng sai số float ở đúng biên ((D − t) × sr ra x,999999999999
+  // thay vì x nguyên); chỉ lật các giá trị cách số nguyên < 1e-9 mẫu.
+  const offset = Math.floor((sourceDurationSec - sourceTimeSec) * sampleRate + 1e-9);
   return Math.max(0, Math.min(total, offset));
 }
 
@@ -163,6 +186,8 @@ export interface ReversedGainNodeLike {
   readonly gain: {
     value: number;
     setTargetAtTime(v: number, t: number, tc: number): void;
+    /** Đợt 254 P3 — FIX (A): playSegmentAt dùng để lên lịch fade-in. */
+    setValueAtTime(v: number, t: number): void;
     linearRampToValueAtTime(v: number, t: number): void;
   };
   connect(node: unknown): void;
@@ -229,6 +254,10 @@ export class ReverseAudioPlayer {
    * null ở đầu mỗi lần load. */
   private lastPartialFailReasonValue: string | null = null;
 
+  /** Đợt 213 P3 — phân rã thời gian lần load cửa sổ gần nhất (xem
+   * LastWindowPhase); null = chưa load lần nào. */
+  private lastWindowPhaseValue: LastWindowPhase | null = null;
+
   /** Lần loadReversedWindow gần nhất có dùng cache decode không. */
   get lastWindowDecodeCached(): boolean {
     return this.lastWindowUsedCache;
@@ -253,6 +282,11 @@ export class ReverseAudioPlayer {
   /** Đợt 199 P3 — lý do lần load gần nhất không dùng được partial (null = không có lỗi partial ở lần load này). */
   get lastPartialFailReason(): string | null {
     return this.lastPartialFailReasonValue;
+  }
+
+  /** Đợt 213 P3 — phân rã thời gian lần load cửa sổ gần nhất (null = chưa load lần nào). */
+  get lastWindowPhase(): LastWindowPhase | null {
+    return this.lastWindowPhaseValue;
   }
 
   /** Đợt 198 P3 — offset đảo TUYỆT ĐỐI của mẫu đầu cửa sổ hiện tại. */
@@ -390,6 +424,7 @@ export class ReverseAudioPlayer {
       // Đợt 199 P3 — lý do partial fail của lần load này (ghi đè mỗi
       // lần load; cache hit thì giữ null vì lần này không thử partial).
       this.lastPartialFailReasonValue = null;
+      const tLoad0 = Date.now(); // Đợt 213 P3 — mốc totalMs của LastWindowPhase.
       let decoded: ReversedAudioBufferLike;
       if (this.decodedCache && this.decodedCache.data === data) {
         decoded = this.decodedCache.decoded;
@@ -411,6 +446,7 @@ export class ReverseAudioPlayer {
               `partial ok nhưng durationSec ${partial.durationSec} > max ${maxSeconds}`;
             return false;
           }
+          const tAsm0 = Date.now(); // Đợt 213 P3 — mốc assemble (slice + đảo cửa sổ).
           const slice = slicePartialPcmForWindow(
             partial,
             windowStartSec,
@@ -436,6 +472,16 @@ export class ReverseAudioPlayer {
             this.fullDurationSec = partial.durationSec;
             this.lastWindowDecodePartialValue = true;
             this.lastWindowUsedCache = false;
+            // Đợt 213 P3 — ghi phân rã decode (partial + lắp ráp cửa sổ
+            // ở đây; assemble = gộp PCM trong partial + slice/đảo).
+            this.lastWindowPhaseValue = {
+              ...partial.phaseMs,
+              assembleMs:
+                partial.phaseMs.assembleMs + (Date.now() - tAsm0),
+              totalMs: Date.now() - tLoad0,
+              framesFed: partial.framesFed,
+              path: "partial",
+            };
             return true;
           }
           // PCM từng phần thiếu mẫu cho cửa sổ (decoder rớt frame):
@@ -487,6 +533,7 @@ export class ReverseAudioPlayer {
       const startIdx = Math.max(0, endIdx - Math.floor(windowSec * sr));
       const len = endIdx - startIdx;
       if (len <= 0) return false;
+      const tAsm1 = Date.now(); // Đợt 213 P3 — mốc assemble (đảo cửa sổ) đường cache/full.
       const out = this.ctx.createBuffer(decoded.numberOfChannels, len, sr);
       for (let ch = 0; ch < decoded.numberOfChannels; ch++) {
         const src = decoded.getChannelData(ch);
@@ -501,6 +548,17 @@ export class ReverseAudioPlayer {
       this.windowStartSecValue = startIdx / sr;
       this.windowEndSecValue = endIdx / sr;
       this.fullDurationSec = D;
+      // Đợt 213 P3 — ghi phân rã decode (đường cache/full: không có
+      // pha demux/feed/flush của partial; assemble = đảo cửa sổ).
+      this.lastWindowPhaseValue = {
+        demuxMs: 0,
+        feedMs: 0,
+        flushMs: 0,
+        assembleMs: Date.now() - tAsm1,
+        totalMs: Date.now() - tLoad0,
+        framesFed: 0,
+        path: this.lastWindowUsedCache ? "cache" : "full",
+      };
       return true;
     } catch {
       return false;
@@ -552,6 +610,18 @@ export class ReverseAudioPlayer {
       const prevSrc = this.source;
       const prevGain = this.gainNode;
       const overlapping = prevSrc !== null && prevGain !== null && fadeSec > 0;
+      // Đợt 254 P3 — FIX (A): đoạn cũ đang chờ mờ dần từ playSegmentAt
+      // trước (đoạn đang phát thật lúc lên lịch) mà lần phát ngay này
+      // thay thế thì tắt nó NGAY (không đợi tới whenSec đã lên lịch) để
+      // không chồng tiếng với đoạn mới. Đoạn đang mờ dần kiểu cũ (đã gần
+      // 0) tắt sớm cũng không nghe thấy khác biệt.
+      if (this.prevSource && this.prevGainNode && this.prevSource !== prevSrc) {
+        const staleSrc = this.prevSource;
+        const staleGain = this.prevGainNode;
+        this.prevSource = null;
+        this.prevGainNode = null;
+        this.silenceSource(staleSrc, staleGain, t0);
+      }
       if (prevSrc && prevGain) {
         if (overlapping) {
           try {
@@ -616,6 +686,157 @@ export class ReverseAudioPlayer {
         (this.reversed.length - relStart) / this.reversed.sampleRate,
       );
       src.start(t0, relStart / this.reversed.sampleRate, dur);
+      this.source = src;
+      this.gainNode = gainNode;
+      this.lastSegLength = Math.max(0, Math.floor(dur * this.reversed.sampleRate));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Đợt 254 P3 — FIX (A) (quyết (b)/(k)-253): lên lịch đoạn lặp TRƯỚC
+   * trên đồng hồ AudioContext thay vì chờ tick rAF rơi vào cửa sổ 0,1 s
+   * trước khi đoạn hết.
+   *
+   * GỐC RỄ (đo thật pass d-253): tick đảo chạy trong vòng rAF của
+   * preview; rAF headless stall 250–1.182 ms lặp lại (10 lần >250 ms
+   * chỉ riêng pass d). Đoạn đang phát ở d hết hạn giữa lúc stall 590 ms
+   * (tick 563→564): tick 563 chạy TRƯỚC khi cửa sổ overlap mở, tick
+   * 564 chạy SAU khi đoạn đã hết → im lặng ~280 ms, 2 mẫu RMS=0
+   * (idx 663–664, ctxT 18,384–18,431). Stall 1.182 ms ở idx 611 không
+   * lộ mẫu RMS=0 chỉ vì im lặng rơi trọn vào khoảng không có mẫu
+   * (không phải vì không im lặng).
+   *
+   * playSegmentAt tạo đoạn kế với `src.start(whenSec)` + gain mờ vào
+   * neo tại whenSec, đồng thời lên lịch mờ ra cho đoạn cũ CŨNG tại
+   * whenSec (setTargetAtTime/stop trên đồng hồ audio) — mọi mốc thời
+   * gian quan trọng đều do audio thread thực thi, không phụ thuộc
+   * main thread/rAF nữa. Nghe giống hệt restart tick đúng giờ (cùng
+   * điểm nối segEnd − 0,1 s, cùng crossfade 80 ms); khác duy nhất là
+   * quyết định được đưa sớm ~0,4 s.
+   *
+   * Thứ tự trong hàm có chủ ý: tạo + lên lịch đoạn mới TRƯỚC khi chạm
+   * đoạn cũ — nếu setValueAtTime/start không có (fake ctx cũ) thì trả
+   * false mà KHÔNG đổi trạng thái player (đoạn cũ vẫn phát như cũ,
+   * wiring rơi về restart bằng tick như trước).
+   * whenSec ≤ now + 5 ms thì phát ngay như playSegment (không lên lịch
+   * ngược thời gian).
+   */
+  playSegmentAt(
+    startSample: number,
+    seconds: number,
+    gain = 1,
+    rate = 1,
+    whenSec: number,
+    crossfadeSec: number = REVERSED_AUDIO_CROSSFADE_SEC,
+  ): boolean {
+    if (!this.reversed) return false;
+    if (!(seconds > 0) || !(startSample >= 0)) return false;
+    if (!Number.isFinite(whenSec)) return false;
+    const t0 = this.ctx.currentTime;
+    if (whenSec <= t0 + 0.005) {
+      return this.playSegment(startSample, seconds, gain, rate, crossfadeSec);
+    }
+    const relStart = startSample - this.windowBaseSample;
+    if (relStart < 0 || relStart >= this.reversed.length) return false;
+    const targetGain = Number.isFinite(gain) ? Math.min(1, Math.max(0, gain)) : 1;
+    const playRate = Number.isFinite(rate) && rate > 0 ? rate : 1;
+    const fadeSec = Number.isFinite(crossfadeSec) && crossfadeSec > 0 ? crossfadeSec : 0;
+    try {
+      if (this.ctx.state === "suspended") {
+        void this.ctx.resume().catch(() => {});
+      }
+      // Đợt 254 P3 — probe API TRƯỚC khi tạo node mới: fake ctx cũ
+      // (test 193–253) không có gain.setValueAtTime — phải trả false
+      // NGAY mà không tạo source/gain nào (test cũ đếm sources phải
+      // giữ nguyên; tạo source rồi mới throw sẽ làm sai số đếm dù
+      // schedule thất bại). Probe trên gain node của đoạn đang phát
+      // (luôn có khi lên lịch successor); chưa có đoạn nào thì probe
+      // trên gain node vừa tạo, trước khi tạo source.
+      if (this.gainNode && typeof this.gainNode.gain.setValueAtTime !== "function") {
+        return false;
+      }
+      const gainNode = this.ctx.createGain();
+      if (typeof gainNode.gain.setValueAtTime !== "function") {
+        try {
+          gainNode.disconnect();
+        } catch {
+          /* bỏ qua */
+        }
+        return false;
+      }
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.reversed;
+      if (src.playbackRate && playRate !== 1) {
+        try {
+          src.playbackRate.value = playRate;
+        } catch {
+          /* context không cho đặt rate — phát ở 1×, wiring restart bù */
+        }
+      }
+      const fadeInSec = fadeSec > 0 ? fadeSec : REVERSED_AUDIO_FADE_SEC;
+      // Trước whenSec source chưa phát nên gain trước đó không quan
+      // trọng: đặt 0 đúng tại whenSec rồi mờ lên targetGain.
+      gainNode.gain.setValueAtTime(0, whenSec);
+      gainNode.gain.linearRampToValueAtTime(targetGain, whenSec + fadeInSec);
+      src.connect(gainNode);
+      gainNode.connect(this.destination);
+      const dur = Math.min(
+        seconds,
+        (this.reversed.length - relStart) / this.reversed.sampleRate,
+      );
+      src.start(whenSec, relStart / this.reversed.sampleRate, dur);
+      // Đoạn mới đã lên lịch xong mới chạm đoạn cũ: mờ dần TRÊN ĐỒNG HỒ
+      // AUDIO tại whenSec (đoạn cũ vẫn phát bình thường tới lúc đó).
+      const prevSrc = this.source;
+      const prevGain = this.gainNode;
+      if (prevSrc && prevGain) {
+        if (fadeSec > 0) {
+          try {
+            prevGain.gain.setTargetAtTime(0, whenSec, fadeSec / 3);
+          } catch {
+            /* gain lạ — vẫn dừng đoạn cũ bên dưới */
+          }
+          try {
+            prevSrc.stop(whenSec + fadeSec);
+          } catch {
+            /* dừng lỗi — vẫn dọn tham chiếu bên dưới */
+          }
+          // Đợt 255 P3 — FIX (A): BỎ setTimeout ngắt kết nối đoạn cũ.
+          // Gốc rễ 254: setTimeout chạy đồng hồ WALL trong khi thời
+          // lượng tính bằng đồng hồ AUDIO (lag wall 50–500 ms dưới tải)
+          // → timeout nổ sớm ~120 ms (audio-time) trước khi đoạn kế
+          // bắt đầu → ngắt đoạn đang phát → 141 mẫu RMS=0 (A). Đoạn cũ
+          // đã có stop(whenSec+fadeSec) trên đồng hồ audio (tự lặng
+          // đúng giờ); tham chiếu prevSource giữ lại để stop()/dispose()
+          // tắt nốt nếu gọi giữa chừng (xem silencePrev) và sẽ được
+          // ghi đè ở lần lên lịch/phát sau; GC thu hồi node đã dừng.
+          // Bài học đứng: KHÔNG BAO GIỜ trộn đồng hồ wall với thời
+          // lượng đồng hồ audio.
+          this.prevSource = prevSrc;
+          this.prevGainNode = prevGain;
+        } else {
+          // fadeSec = 0: vẫn mờ nhanh đoạn cũ TẠI whenSec (không cắt
+          // ngay — đoạn mới chưa tới giờ phát, cắt ngay sẽ thành gap).
+          try {
+            prevGain.gain.setTargetAtTime(0, whenSec, 0.005);
+          } catch {
+            /* gain lạ — vẫn dừng đoạn cũ bên dưới */
+          }
+          try {
+            prevSrc.stop(whenSec + REVERSED_AUDIO_FADE_SEC * 2);
+          } catch {
+            /* dừng lỗi — vẫn dọn tham chiếu bên dưới */
+          }
+          // Đợt 255 P3 — FIX (A): BỎ setTimeout ngắt kết nối đoạn cũ
+          // (cùng gốc rễ như nhánh fadeSec>0 — xem trên). Đoạn cũ đã
+          // có stop(whenSec + 2×fade) trên đồng hồ audio.
+          this.prevSource = prevSrc;
+          this.prevGainNode = prevGain;
+        }
+      }
       this.source = src;
       this.gainNode = gainNode;
       this.lastSegLength = Math.max(0, Math.floor(dur * this.reversed.sampleRate));

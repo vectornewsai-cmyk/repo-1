@@ -60,6 +60,7 @@ import {
   REVERSED_AUDIO_WINDOW_SEC,
   ReverseAudioPlayer,
   reversedSampleOffsetFromSourceTime,
+  type LastWindowPhase,
   type ReversedAudioContextLike,
 } from "./reverseAudio.ts";
 import type { PartialDecodeDeps } from "./reverseAudioPartial.ts";
@@ -96,8 +97,61 @@ export const REVERSED_AUDIO_EXACT_CONTINUATION_TOLERANCE_SEC =
 
 /** Đợt 193 P3 — đổi cửa sổ đảo khi playhead còn cách mép dưới cửa sổ
  * ngần này (giây): decode cửa sổ mới chạy nền trong lúc cửa sổ cũ vẫn
- * phát được; quá 5 s thì decode file ≤ 600 s vẫn kịp (xem LIMITS §2). */
+ * phát được; quá 5 s thì decode file ≤ 600 s vẫn kịp (xem LIMITS §2).
+ * Đợt 207 P3 — ADAPTIVE PRELOAD R2 (quyết (a3)-206/(r)-206 (3)): hằng
+ * này nay là SÀN (5 s); preload thật tính bằng `adaptivePreloadSec`
+ * từ thời gian decode cửa sổ trước: 2×decode + 1 s, sàn 5 s, trần
+ * 25 s (khảo sát 206 §6: R2 bao phủ 6/7 lần rebuild đã đo; chỉ trượt
+ * case tải vọt 205-B — decode trước 3,33 s không dự báo được decode
+ * sau 18,62 s). Đợt 212 P3 — R2' (J) (quyết (o2)-211): công thức nay
+ * là 3×decode + 1 s, sàn 15 s, trần 25 s (xem `adaptivePreloadSec`);
+ * hằng 5 s này chỉ còn giá trị lịch sử, sàn thật là
+ * REVERSED_AUDIO_WINDOW_PRELOAD_MIN_SEC = 15. Nếu một lần rebuild decode lâu hơn preload đã trigger
+ * (tính theo tốc độ phát lúc trigger) thì slot leo lên dự phòng CỐ
+ * ĐỊNH 20 s cho mọi lần trigger sau (dính — xem escalation ở
+ * tickInner). Trần 25 s < cửa sổ 30 s (còn 5 s sau khi vào cửa sổ mới
+ * trước khi trigger — decode dài nhất đã đo 18,6 s vẫn lọt). */
 export const REVERSED_AUDIO_WINDOW_PRELOAD_SEC = 5;
+/** Đợt 214 P3 — sàn R2' (J) (quyết (o2)-213): 15 s (dự phòng D).
+ * Tăng từ 12 s (đợt 212): tỉ lệ vọt decode max 6,61× (213-a #2) đã
+ * vượt ngưỡng 4× mà (o2)-212 đặt ra — decode ~2 s có thể vọt ~13,2 s
+ * > sàn 12 s; sàn 15 s bao được vọt xấu nhất đã quan sát áp cho
+ * decode-trước ~2 s. Hệ số 3× GIỮ NGUYÊN (đổi một biến một lúc);
+ * leo thang 20 s vẫn làm cứu. Vạch cảnh báo tiếp: vọt > 7,5×.
+ * Tách khỏi REVERSED_AUDIO_WINDOW_PRELOAD_SEC (= 5, hằng cố định cũ —
+ * nay chỉ còn giá trị lịch sử, không dùng làm sàn nữa). */
+export const REVERSED_AUDIO_WINDOW_PRELOAD_MIN_SEC = 15;
+/** Đợt 207 P3 — trần adaptive preload R2 (25 s < cửa sổ 30 s). */
+export const REVERSED_AUDIO_WINDOW_PRELOAD_MAX_SEC = 25;
+/** Đợt 207 P3 — preload dự phòng cố định khi R2 trượt dưới tải vọt
+ * (decode lâu hơn preload đã trigger — xem escalation ở tickInner). */
+export const REVERSED_AUDIO_WINDOW_PRELOAD_FALLBACK_SEC = 20;
+
+/**
+ * Đợt 212 P3 — R2' (J) (quyết (o2)-211, parent xác nhận lại):
+ * preload (giây) = min(25, max(15, 3×decode trước + 1)).
+ * Thay R2 (2×decode + 1, sàn 5): dữ liệu 211 — J 0/42 trượt, biên xấu
+ * nhất 1,016 s; H (2,5×) LOẠI (1/42); D (sàn 12, hệ số 2) 0/42 nhưng
+ * MỎNG 0,391 s; tỉ lệ vọt decode max 3,00× (211-c #2: 3,875 s →
+ * 11,609 s) chạm đúng hệ số 3× — hệ số 3× là mức TỐI THIỂU vừa đủ cho
+ * dữ liệu đã thấy. lastDecodeMs ≤ 0 / không hữu hạn → sàn 15 s.
+ * Đợt 214 P3 (quyết (o2)-213): sàn 12 s → 15 s — tỉ lệ vọt max
+ * 6,61× (213-a #2: 1,013 s → 6,691 s) đã vượt ngưỡng 4×; J offline
+ * vẫn 0/78 nhưng decode ~2 s có thể vọt ~13,2 s > sàn 12 s nên sàn
+ * 15 s mới bao được; hệ số 3× GIỮ NGUYÊN.
+ * Hàm thuần — test trực tiếp (xem reverseAudio207P3.test.ts §1 và
+ * reverseAudio214P3.test.ts — khóa sàn 15 s).
+ */
+export function adaptivePreloadSec(lastDecodeMs: number): number {
+  if (!Number.isFinite(lastDecodeMs) || lastDecodeMs <= 0) {
+    return REVERSED_AUDIO_WINDOW_PRELOAD_MIN_SEC;
+  }
+  const s = 3 * (lastDecodeMs / 1000) + 1;
+  return Math.min(
+    REVERSED_AUDIO_WINDOW_PRELOAD_MAX_SEC,
+    Math.max(REVERSED_AUDIO_WINDOW_PRELOAD_MIN_SEC, s),
+  );
+}
 
 /** Đợt 194 P3 (quyết (a2)-193) — audio đảo chạy xuyên hold: playhead bị
  * giữ chờ frame thì đoạn đảo KHÔNG bị dừng nữa (nghe liền mạch hơn);
@@ -225,6 +279,30 @@ interface PlayerSlot {
   /** Đợt 202 P3 (C3-loop) — gain lần phát đoạn gần nhất: tick hold
    * lặp đoạn dùng lại gain này (nhánh hold không có entry/gain mới). */
   lastGain: number;
+  /** Đợt 206 P3 (hold-branch restart) — slot đã phát đoạn thành công
+   * ít nhất 1 lần: hold-restart chỉ chạy cho slot này (dùng đúng
+   * gain/rate đã đo; slot chưa từng phát thì tickEntry phát lần đầu
+   * như cũ, tránh đoán gain=1 sai mức clip). */
+  hasPlayedOnce: boolean;
+  /** Đợt 206 P3 — ctx.currentTime lần thử hold-restart gần nhất của
+   * slot này: thử tối đa 1 lần/giây ctxT (tránh spam playFalse khi
+   * rebuild chưa xong / playhead ngoài cửa sổ). */
+  lastHoldRestartAttemptCtxSec: number;
+  /** Đợt 254 P3 — FIX (A) schedule-ahead: ctx.currentTime mà đoạn lặp
+   * đã lên lịch trước sẽ bắt đầu (null = chưa lên lịch). */
+  loopAheadAtCtxSec: number | null;
+  /** Đợt 254 P3 — FIX (A): độ dài đoạn đã lên lịch (mẫu) — tick nhận
+   * (adopt) khi tới giờ. */
+  loopAheadSegLengthSamples: number;
+  /** Đợt 207 P3 (R2) — slot đã leo lên preload dự phòng cố định 20 s
+   * (một lần rebuild decode lâu hơn preload đã trigger — xem
+   * escalation ở tickInner); dính tới hết phiên của slot. */
+  preloadFallback20: boolean;
+  /** Đợt 207 P3 (R2) — preload (giây) + tốc độ phát dùng ở lần trigger
+   * rebuild gần nhất (để .then so sánh decode wall với preload: trượt
+   * khi decode > preload / tốc độ). 0 = chưa trigger lần nào. */
+  preloadSecAtTrigger: number;
+  preloadSpeedAtTrigger: number;
 }
 
 /** Fetch mặc định: GET rồi đọc body (lỗi HTTP → throw, wiring nuốt). */
@@ -249,6 +327,10 @@ export class ReverseAudioWiring {
   /** Đợt 199 P3 — lý do partial fail gần nhất (từ player, xem
    * countWindowDecode): probe headed đọc qua debugSnapshot. */
   private lastPartialFailReasonValue: string | null = null;
+  /** Đợt 213 P3 — phân rã thời gian lần load cửa sổ gần nhất (từ
+   * player, xem countWindowDecode): probe headed đọc qua
+   * debugSnapshot.lastWindowPhaseMs. */
+  private lastWindowPhaseValue: LastWindowPhase | null = null;
   /**
    * Đợt 194 P3 (a2) — ctx.currentTime lúc playhead BẮT ĐẦU bị giữ (null =
    * không giữ): drift hình-tiếng khi chạy xuyên hold = currentTime −
@@ -276,6 +358,29 @@ export class ReverseAudioWiring {
      * GIỮA HOLD được phát LẠI cùng đoạn ngay trong tick hold (thay
      * cho im lặng tới tick không-hold đầu tiên). */
     holdLoopRestart: 0,
+    /** Đợt 254 P3 — FIX (A) schedule-ahead: số lần đoạn lặp kế tiếp
+     * được lên lịch trước trên đồng hồ audio (khi đoạn hiện tại vừa
+     * bắt đầu / tick đầu sau đó). */
+    loopAheadScheduled: 0,
+    /** Đợt 254 P3 — FIX (A) schedule-ahead: số lần tick nhận (adopt)
+     * đoạn đã lên lịch khi tới giờ — tức đường audio-clock đã gánh
+     * vòng lặp thay cho tick rAF. */
+    loopAheadAdopted: 0,
+    /** Đợt 206 P3 (khảo sát (a3)-205) — HOLD-BRANCH RESTART: số lần
+     * nhánh hold bắt ĐOẠN MỚI khi không còn đoạn active (đoạn cũ chết
+     * ở mép cửa sổ, cửa sổ mới đã về) mà playhead vẫn giữ — sửa phần
+     * đóng băng 3,03 s sau rebuild của pass A-205 (xem LIMITS 206). */
+    holdBranchRestart: 0,
+    /** Đợt 207 P3 (R2) — preload dùng ở lần trigger rebuild gần nhất
+     * (giây); probe headed đọc để biết R2 hay dự phòng 20 s đã chạy. */
+    preloadSecUsed: 0,
+    /** Đợt 207 P3 (R2) — số lần trigger rebuild dùng R2 (2×decode+1). */
+    preloadR2Triggers: 0,
+    /** Đợt 207 P3 (R2) — số lần trigger rebuild dùng dự phòng 20 s. */
+    preloadFallbackTriggers: 0,
+    /** Đợt 207 P3 (R2) — số lần R2 trượt (decode lâu hơn preload đã
+     * trigger) → slot leo lên dự phòng 20 s. */
+    preloadEscalations: 0,
     /** Đợt 195 P3: thời gian giữ playhead dài nhất từng thấy (giây) —
      * chứng minh headed trần drift khi hold > 0,3 s (nợ §5.1 đợt 194;
      * đợt 196 P3 siết trần từ 0,5 s về 0,3 s, quyết parent (a4)-195). */
@@ -329,6 +434,8 @@ export class ReverseAudioWiring {
   /** Đợt 197 P3 (mở rộng 198 P3) — đếm 1 lần load cửa sổ theo đường
    * đã dùng: partial (decode từng phần) / cache / decode toàn file. */
   private countWindowDecode(slot: PlayerSlot): void {
+    // Đợt 213 P3 — chép phân rã decode của lần load này để probe đọc.
+    this.lastWindowPhaseValue = slot.player.lastWindowPhase ?? null;
     if (slot.player.lastWindowDecodePartial) this.counters.windowDecodePartial++;
     else if (slot.player.lastWindowDecodeCached) this.counters.windowDecodeCached++;
     else {
@@ -376,6 +483,11 @@ export class ReverseAudioWiring {
       windowEndSec: number;
       rebuilding: boolean;
       lastDecodeMs: number;
+      /** Đợt 207 P3 (R2) — preload hiệu dụng hiện tại của slot (giây):
+       * 20 khi đã leo thang dự phòng, còn lại R2 từ decode trước. */
+      preloadSec: number;
+      /** Đợt 207 P3 (R2) — slot đã leo lên dự phòng cố định 20 s. */
+      preloadFallback20: boolean;
     }>;
     /** Đợt 193 P3 — bộ đếm chẩn đoán (xem counters). */
     counters: { [k: string]: number };
@@ -383,6 +495,9 @@ export class ReverseAudioWiring {
      * partial ở lần load nào, hoặc lần load gần nhất partial thành
      * công / lấy từ cache). */
     partialFailReason: string | null;
+    /** Đợt 213 P3 — phân rã thời gian lần load cửa sổ gần nhất
+     * (null = chưa load lần nào). */
+    lastWindowPhaseMs: LastWindowPhase | null;
   } {
     const longClips: string[] = [];
     const windows: Array<{
@@ -391,6 +506,8 @@ export class ReverseAudioWiring {
       windowEndSec: number;
       rebuilding: boolean;
       lastDecodeMs: number;
+      preloadSec: number;
+      preloadFallback20: boolean;
     }> = [];
     for (const [key, s] of this.players) {
       if (s.windowed && !s.loading && s.player.loaded) longClips.push(key);
@@ -401,6 +518,10 @@ export class ReverseAudioWiring {
           windowEndSec: s.player.windowEndSec,
           rebuilding: s.rebuilding,
           lastDecodeMs: s.lastDecodeMs,
+          preloadSec: s.preloadFallback20
+            ? REVERSED_AUDIO_WINDOW_PRELOAD_FALLBACK_SEC
+            : adaptivePreloadSec(s.lastDecodeMs),
+          preloadFallback20: s.preloadFallback20,
         });
       }
     }
@@ -413,7 +534,45 @@ export class ReverseAudioWiring {
       lastPlayheadSec: this.lastPlayheadSec,
       counters: { ...this.counters },
       partialFailReason: this.lastPartialFailReasonValue,
+      lastWindowPhaseMs: this.lastWindowPhaseValue,
     };
+  }
+
+  /**
+   * Đợt 254 P3 — FIX (A) schedule-ahead: lên lịch đoạn lặp KẾ TIẾP
+   * trên đồng hồ audio ngay khi đoạn hiện tại vừa bắt đầu (hoặc ở
+   * tick đầu sau đó), thay vì chờ tick rAF rơi vào cửa sổ 0,1 s trước
+   * khi đoạn hết (cửa sổ này trượt khi rAF stall 250–1.182 ms — gốc
+   * rễ 2 mẫu RMS=0 pass d-253).
+   *
+   * Điểm nối giữ nguyên segEnd − OVERLAP (0,1 s) nên nghe giống hệt
+   * restart tick đúng giờ; chỉ khác là quyết định đưa sớm ~0,4 s và
+   * do audio thread thực thi. Trả false (không đổi trạng thái) khi đã
+   * có lịch chờ, khi đoạn không active, hoặc khi giờ lên lịch đã quá
+   * gần/quá khứ (wiring rơi về restart bằng tick như cũ).
+   */
+  private scheduleLoopAhead(slot: PlayerSlot): boolean {
+    if (slot.loopAheadAtCtxSec !== null) return false;
+    if (!slot.segActive || !slot.player.loaded) return false;
+    const sr = slot.player.bufferSampleRate || this.ctx.sampleRate;
+    if (!(sr > 0) || !(slot.segLengthSamples > 0)) return false;
+    const segEnd =
+      slot.segStartCtxSec +
+      slot.segLengthSamples / (sr * (slot.segRate || 1));
+    const when = segEnd - REVERSED_AUDIO_OVERLAP_SEC;
+    if (when <= this.ctx.currentTime + 0.02) return false;
+    const ok = slot.player.playSegmentAt(
+      slot.segStartSample,
+      REVERSED_AUDIO_SEGMENT_SEC,
+      slot.lastGain,
+      slot.segRate,
+      when,
+    );
+    if (!ok) return false;
+    slot.loopAheadAtCtxSec = when;
+    slot.loopAheadSegLengthSamples = slot.player.lastSegmentLengthSamples;
+    this.counters.loopAheadScheduled++;
+    return true;
   }
 
   /**
@@ -470,12 +629,67 @@ export class ReverseAudioWiring {
       // lệch đồng bộ; hết giữ thì re-sync như cũ).
       for (const slot of this.players.values()) {
         if (!slot.segActive) continue;
+        // Đợt 254 P3 — FIX (A) schedule-ahead: đoạn lặp kế đã lên lịch
+        // trước thì để đồng hồ audio gánh, tick chỉ nhận (adopt) khi
+        // tới giờ — KHÔNG restart bằng tick nữa (tránh lên lịch trùng).
+        if (slot.loopAheadAtCtxSec !== null) {
+          if (this.ctx.currentTime >= slot.loopAheadAtCtxSec) {
+            slot.segStartCtxSec = slot.loopAheadAtCtxSec;
+            if (slot.loopAheadSegLengthSamples > 0) {
+              slot.segLengthSamples = slot.loopAheadSegLengthSamples;
+            }
+            slot.loopAheadAtCtxSec = null;
+            this.counters.loopAheadAdopted++;
+            this.scheduleLoopAhead(slot);
+          }
+          continue;
+        }
+        // Chưa lên lịch: thử lên lịch ngay từ tick đầu sau khi đoạn
+        // bắt đầu (kể cả khi đoạn còn xa mới hết — chính là điểm sửa:
+        // trước đây chỉ restart khi tick rơi vào cửa sổ 0,1 s cuối).
+        this.scheduleLoopAhead(slot);
         const sr = slot.player.bufferSampleRate || this.ctx.sampleRate;
         if (!(sr > 0) || !(slot.segLengthSamples > 0)) continue;
         const segEnd =
           slot.segStartCtxSec +
           slot.segLengthSamples / (sr * (slot.segRate || 1));
         if (this.ctx.currentTime < segEnd - REVERSED_AUDIO_OVERLAP_SEC) continue;
+        // Đợt 243 P3 — fix (A) đúng gốc (parent QUYẾT (k)-242, F-242-P4-4):
+        // clamp về mép cửa sổ trước khi lặp đoạn trong hold — CHỈ khi cờ
+        // vừa đổi cửa sổ còn tươi (≤ 3 s) và offset ngoài cửa sổ ≤ 1 s
+        // (như nhánh (ii)/(iii)); ngoài > 1 s là playhead nhảy/seek thật
+        // → KHÔNG gọi playSegment, chỉ tắt segActive KHÔNG đếm playFalse,
+        // để hold-branch restart cùng tick bắt đoạn mới tại playhead giữ.
+        // KHÔNG xóa cờ ở đây (khác (ii)/(iii)): nhánh (i) chỉ lặp đoạn
+        // cũ, không bắt đoạn mới — xóa cờ sẽ làm nhánh (ii) cùng tick
+        // mất clamp khi (i) thất bại vì lý do khác.
+        let skipReplay = false;
+        if (slot.windowJustRebuiltAtCtxSec !== null) {
+          const fresh =
+            this.ctx.currentTime - slot.windowJustRebuiltAtCtxSec <= 3;
+          if (fresh) {
+            const clamped = slot.player.clampSampleOffsetToWindow(slot.segStartSample);
+            if (clamped !== slot.segStartSample) {
+              const lo = slot.player.windowBaseSampleAbs;
+              const hi = lo + slot.player.windowLengthSamples - 1;
+              const outsideBy =
+                slot.segStartSample < lo
+                  ? lo - slot.segStartSample
+                  : slot.segStartSample - hi;
+              if (outsideBy <= sr) {
+                this.counters.playClamped++;
+                slot.segStartSample = clamped;
+              } else {
+                skipReplay = true;
+              }
+            }
+          }
+        }
+        if (skipReplay) {
+          slot.segActive = false;
+          slot.loopAheadAtCtxSec = null;
+          continue;
+        }
         const ok = slot.player.playSegment(
           slot.segStartSample,
           REVERSED_AUDIO_SEGMENT_SEC,
@@ -500,9 +714,13 @@ export class ReverseAudioWiring {
                     Math.floor(slot.player.durationSec * sr) - slot.segStartSample,
                   ),
                 );
+          // Đợt 254 P3 — FIX (A): lên lịch đoạn lặp kế ngay khi đoạn
+          // này vừa bắt đầu (đồng hồ audio gánh từ đây).
+          this.scheduleLoopAhead(slot);
         } else {
           this.counters.playFalse++;
           slot.segActive = false;
+          slot.loopAheadAtCtxSec = null;
         }
       }
       let anyActive = false;
@@ -519,6 +737,89 @@ export class ReverseAudioWiring {
         // bao lâu cũng lặp tiếp, không im lặng.
         this.counters.holdKeep++;
         return;
+      }
+      // Đợt 206 P3 — HOLD-BRANCH RESTART (khảo sát (a3)-205): không còn
+      // đoạn active nào mà playhead vẫn giữ. Trước đây nhánh hold
+      // `return` luôn ở đây nên đoạn KHÔNG BAO GIỜ bắt lại trong hold:
+      // đoạn cũ chết ở mép cửa sổ (playFalse) + cửa sổ mới đã về mà
+      // frame chưa tới → im lặng kéo dài tới khi playhead nhích lại
+      // (pass A-205: 3,03 s ctxT SAU KHI rebuild xong — phần lớn im
+      // lặng, gấp 3× phần chờ decode 0,91 s). Nay bắt ĐOẠN MỚI tại
+      // playhead đang giữ (dùng gain/rate lần phát gần nhất — slot
+      // phải đã phát 1 lần; playhead đứng yên nên drift không tăng,
+      // C3-loop lặp tiếp đoạn này cho tới khi hết giữ, tickEntry
+      // re-sync như cũ). Thử tối đa 1 lần/giây ctxT mỗi slot; rebuild
+      // đang chạy vẫn thử được (cửa sổ cũ còn phủ playhead thì phát
+      // luôn trong lúc decode nền — playSegment tự false khi ngoài
+      // cửa sổ nên không phát nhầm).
+      for (const slot of this.players.values()) {
+        if (slot.segActive || slot.loading || !slot.player.loaded) continue;
+        if (!slot.hasPlayedOnce) continue;
+        if (this.ctx.currentTime - slot.lastHoldRestartAttemptCtxSec < 1) continue;
+        slot.lastHoldRestartAttemptCtxSec = this.ctx.currentTime;
+        const sr = slot.player.bufferSampleRate || this.ctx.sampleRate;
+        if (!(sr > 0)) continue;
+        let startSample = reversedSampleOffsetFromSourceTime({
+          sourceTimeSec: playheadSec,
+          sourceDurationSec: slot.player.durationSec,
+          sampleRate: sr,
+        });
+        if (startSample < 0) continue;
+        // Clamp về mép cửa sổ mới như tickEntry (đợt 198/199): chỉ khi
+        // cờ vừa đổi cửa sổ còn tươi (≤ 3 s) và offset ngoài cửa sổ
+        // ≤ 1 s; xa hơn là playhead nhảy/seek thật → để false, chờ
+        // rebuild/tick không-hold, không phát nhầm.
+        if (slot.windowJustRebuiltAtCtxSec !== null) {
+          const fresh =
+            this.ctx.currentTime - slot.windowJustRebuiltAtCtxSec <= 3;
+          let clampedNeeded = false;
+          if (fresh) {
+            const clamped = slot.player.clampSampleOffsetToWindow(startSample);
+            if (clamped !== startSample) {
+              const lo = slot.player.windowBaseSampleAbs;
+              const hi = lo + slot.player.windowLengthSamples - 1;
+              const outsideBy =
+                startSample < lo ? lo - startSample : startSample - hi;
+              if (outsideBy <= sr) {
+                this.counters.playClamped++;
+                startSample = clamped;
+                clampedNeeded = true;
+              }
+            }
+          }
+          if (!clampedNeeded) slot.windowJustRebuiltAtCtxSec = null;
+        }
+        const ok = slot.player.playSegment(
+          startSample,
+          REVERSED_AUDIO_SEGMENT_SEC,
+          slot.lastGain,
+          slot.segRate,
+        );
+        if (ok) {
+          this.counters.playOk++;
+          this.counters.holdBranchRestart++;
+          slot.segActive = true;
+          slot.segStartCtxSec = this.ctx.currentTime;
+          slot.segStartSample = startSample;
+          const scheduled = slot.player.lastSegmentLengthSamples;
+          slot.segLengthSamples =
+            scheduled > 0
+              ? scheduled
+              : Math.min(
+                  Math.floor(REVERSED_AUDIO_SEGMENT_SEC * sr),
+                  Math.max(
+                    0,
+                    Math.floor(slot.player.durationSec * sr) - startSample,
+                  ),
+                );
+          // Đợt 254 P3 — FIX (A): đoạn mới trong hold cũng lên lịch
+          // lặp kế ngay (C3-LOOP nhận tiếp khi tới giờ).
+          this.scheduleLoopAhead(slot);
+        } else {
+          this.counters.playFalse++;
+          slot.segActive = false;
+          slot.loopAheadAtCtxSec = null;
+        }
       }
       return;
     }
@@ -546,6 +847,7 @@ export class ReverseAudioWiring {
         this.counters.gainStop++;
         slot.player.stop();
         slot.segActive = false;
+        slot.loopAheadAtCtxSec = null;
       }
       return;
     }
@@ -581,6 +883,13 @@ export class ReverseAudioWiring {
         segLengthSamples: 0,
         segRate: 1,
         lastGain: 1,
+        hasPlayedOnce: false,
+        lastHoldRestartAttemptCtxSec: Number.NEGATIVE_INFINITY,
+        loopAheadAtCtxSec: null,
+        loopAheadSegLengthSamples: 0,
+        preloadFallback20: false,
+        preloadSecAtTrigger: 0,
+        preloadSpeedAtTrigger: 1,
       };
       this.players.set(entry.clipKey, slot);
       // Clip dài: cửa sổ đầu kết thúc ở source time hiện tại (phủ 30 s
@@ -617,13 +926,27 @@ export class ReverseAudioWiring {
     // 2 s (cooldown) thay vì thử mỗi tick.
     if (slot.windowed && !slot.rebuilding && slot.compressed) {
       const wStart = slot.player.windowStartSec;
+      // Đợt 207 P3 (R2) — preload thích ứng theo decode cửa sổ trước
+      // của chính slot này (2×decode + 1 s, sàn 5 s, trần 25 s); slot
+      // đã leo thang thì dùng cố định 20 s. Decode cửa sổ đầu
+      // (loadSlot) đã ghi lastDecodeMs nên lần rebuild đầu cũng có số
+      // đo thật để tính — chưa có số đo thì sàn 5 s (hành vi cũ).
+      const preloadSec = slot.preloadFallback20
+        ? REVERSED_AUDIO_WINDOW_PRELOAD_FALLBACK_SEC
+        : adaptivePreloadSec(slot.lastDecodeMs);
       if (
         Number.isFinite(wStart) &&
-        entry.sourceTimeSec < wStart + REVERSED_AUDIO_WINDOW_PRELOAD_SEC &&
+        entry.sourceTimeSec < wStart + preloadSec &&
         this.ctx.currentTime >= slot.rebuildCooldownUntilCtxSec
       ) {
         slot.rebuilding = true;
         slot.rebuildCooldownUntilCtxSec = this.ctx.currentTime + 2;
+        slot.preloadSecAtTrigger = preloadSec;
+        slot.preloadSpeedAtTrigger =
+          Number.isFinite(entry.speed) && entry.speed > 0 ? entry.speed : 1;
+        if (slot.preloadFallback20) this.counters.preloadFallbackTriggers++;
+        else this.counters.preloadR2Triggers++;
+        this.counters.preloadSecUsed = preloadSec;
         const buf = slot.compressed;
         const w0 = entry.sourceTimeSec - REVERSED_AUDIO_WINDOW_SEC;
         // Đợt 195 P3 — đo thời gian decode cửa sổ (decode toàn file tạm
@@ -645,6 +968,24 @@ export class ReverseAudioWiring {
             // Đợt 197 P3 — đếm cache-hit (trích + đảo) vs decode toàn file.
             // Đợt 198 P3 — thêm đường partial (decode từng phần).
             this.countWindowDecode(slot);
+            // Đợt 207 P3 (R2) — LEO THANG DỰ PHÒNG: decode lần này lâu
+            // hơn preload đã trigger (đổi ra giây playhead theo tốc độ
+            // lúc trigger — playhead đi preloadSec giây thì tới mép
+            // cửa sổ; decode chưa xong lúc đó nghĩa là R2 đã trượt,
+            // cửa sổ cũ hết trước khi cửa sổ mới về) → slot leo lên
+            // cố định 20 s cho mọi lần trigger sau (dính; chỉ leo 1
+            // lần — đã fallback thì không đếm nữa). Decode hỏng
+            // (.catch) KHÔNG leo thang — đó là lỗi decode, không phải
+            // tải vọt; cửa sổ cũ + cooldown 2 s thử lại như cũ.
+            if (
+              !slot.preloadFallback20 &&
+              slot.preloadSecAtTrigger > 0 &&
+              ms / 1000 >
+                slot.preloadSecAtTrigger / slot.preloadSpeedAtTrigger
+            ) {
+              slot.preloadFallback20 = true;
+              this.counters.preloadEscalations++;
+            }
             if (okRebuild) {
               this.counters.windowRebuilds++;
               // Đợt 198 P3 — fix F-197-P3-1: đánh dấu cửa sổ vừa đổi để
@@ -673,6 +1014,7 @@ export class ReverseAudioWiring {
         this.counters.negExpected++;
         slot.player.stop();
         slot.segActive = false;
+        slot.loopAheadAtCtxSec = null;
       }
       return;
     }
@@ -754,6 +1096,9 @@ export class ReverseAudioWiring {
       // Đợt 202 P3 (C3-loop) — ghi gain lần phát này để tick hold lặp
       // đoạn dùng lại khi đoạn hết hạn giữa hold.
       slot.lastGain = gain;
+      // Đợt 206 P3 — đánh dấu đã phát để hold-branch restart được dùng
+      // gain/rate này (xem PlayerSlot.hasPlayedOnce).
+      slot.hasPlayedOnce = true;
       slot.segStartCtxSec = this.ctx.currentTime;
       slot.segStartSample = startSample;
       // Độ dài đoạn thực phát: lấy số player đã lên lịch (đã clamp ở
@@ -768,9 +1113,15 @@ export class ReverseAudioWiring {
               Math.max(0, Math.floor(slot.player.durationSec * sampleRate) - startSample),
             );
       slot.segRate = rate;
+      // Đợt 254 P3 — FIX (A): restart này thay thế mọi lịch đã lên
+      // (đoạn mới tại playhead mới — playSegment đã hủy lịch cũ trong
+      // player) rồi lên lịch lặp kế ngay.
+      slot.loopAheadAtCtxSec = null;
+      this.scheduleLoopAhead(slot);
     } else {
       this.counters.playFalse++;
       slot.segActive = false;
+      slot.loopAheadAtCtxSec = null;
     }
   }
 
@@ -784,6 +1135,9 @@ export class ReverseAudioWiring {
         /* bỏ qua */
       }
       slot.segActive = false;
+      // Đợt 254 P3 — FIX (A): hủy lịch lặp đã lên (player.stop đã hủy
+      // source lên lịch; wiring quên lịch để không nhận nhầm sau này).
+      slot.loopAheadAtCtxSec = null;
     }
   }
 

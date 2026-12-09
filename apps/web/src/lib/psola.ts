@@ -571,7 +571,20 @@ export function psolaPitchShift(
     // mà two-stage áp đặt (độ sâu thích ứng + Q=4 + bù gain — xem
     // applyH3Notch). Chỉ ở đường twostage −12 này; đệ quy đã dùng mode
     // "none" nên không notch lặp. h3Notch: false để đo đối chứng.
-    if (o.h3Notch) return applyH3Notch(y, samples, sr, ratio).out;
+    // Đợt 205 P1 — notch 2 LƯỢT, Q=6, mỗi lượt cap 15 dB (KHÔNG nâng cap):
+    // lượt 1 cắt phần excess đo được; lượt 2 đo lại excess CÒN LẠI trên
+    // output lượt 1 và chỉ cắt phần dư đó (depth thích ứng, ≈ 0 khi đã về
+    // mức vào — tone hài sạch không bị cắt quá). Đo thật 243 khung giọng
+    // thật: Mai Anh dH3 3,62 → −0,4; pooled 2,34 → −0,64; |errSt| med
+    // 0,146; H2−H1 pooled −5,6 (bar −6); xem LIMITS 205 P1 §3–4. Vì sao
+    // Q=6 + 2 lượt thay vì 1 lượt Q=4: Q hẹp bớt cắn H2 (Q4c15 H2 −5,9;
+    // Q6c15 −5,4) nhưng 1 lượt Q6 cắt không đủ H3 trải rộng (Mai Anh 3,8)
+    // — lượt 2 bù đúng phần thiếu; nâng cap 18/20 ở Q=4 đẩy H2 qua bar
+    // (−6,11/−6,21) nên không dùng (P1-204 §5).
+    if (o.h3Notch) {
+      const once = applyH3Notch(y, samples, sr, ratio, { q: 6 });
+      return applyH3Notch(once.out, samples, sr, ratio, { q: 6 }).out;
+    }
     return y;
   }
   // "detune": lệch nhẹ tỉ lệ để lưới tổng hợp/phân tích trôi pha chậm.

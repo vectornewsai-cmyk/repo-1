@@ -343,5 +343,22 @@ ok("applyH3Notch: stats hợp lý — depth/makeup/peak guard (đợt 202 P1)", 
   assert.ok(stats.voicedBlocks > 0, "không có khối voiced nào được notch");
 });
 
+ok("psolaPitchShift: notch mặc định = 2 lượt Q=6 cap 15, lượt 2 thích ứng (đợt 205 P1 — khóa cấu hình đã đo trên giọng thật)", () => {
+  const x = harmonic(330, 4);
+  const yOff = psolaPitchShift(x, SR, semitoneRatio(-12), { h3Notch: false });
+  // Đường ship mặc định phải bit-identical với 2 lượt Q=6 gọi tay (đúng
+  // cấu hình diag205b đã đo: Mai Anh dH3 3,62 → −0,4).
+  const a = psolaPitchShift(x, SR, semitoneRatio(-12));
+  const r1 = applyH3Notch(yOff, x, SR, 0.5, { q: 6 });
+  const r2 = applyH3Notch(r1.out, x, SR, 0.5, { q: 6 });
+  let maxDiff = 0;
+  for (let i = 0; i < a.length; i++) maxDiff = Math.max(maxDiff, Math.abs(a[i] - r2.out[i]));
+  assert.equal(maxDiff, 0, `notch mặc định lệch khỏi 2 lượt Q=6 (maxDiff ${maxDiff} — phải = 0)`);
+  // Trên tone hài sạch, lượt 1 đã đưa H3 về mức vào nên lượt 2 gần như
+  // không cắt thêm (depth thích ứng theo excess còn lại) — chống cắt quá.
+  assert.ok(r2.stats.depthDbMedian < 5, `lượt 2 cắt quá sâu trên tone sạch (depth med ${r2.stats.depthDbMedian.toFixed(1)} dB, cần < 5)`);
+  assert.ok(r2.stats.peakAfter <= 0.98, `peak sau 2 lượt ${r2.stats.peakAfter.toFixed(3)} > 0,98`);
+});
+
 console.log(`\npsola.test: ${pass} pass, ${fail} fail`);
 process.exit(fail ? 1 : 0);
