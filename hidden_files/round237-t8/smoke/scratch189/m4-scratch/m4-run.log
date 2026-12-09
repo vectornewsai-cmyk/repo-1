@@ -1,0 +1,215 @@
+[2026-12-05T13:35:12.496Z] vite dev sẵn sàng: http://127.0.0.1:5490/ (clip30: http://127.0.0.1:8990/h_h264_320x180_30s.mp4)
+[2026-12-05T13:35:19.584Z] [webkit] setup (clip 30 s): {"mediaName":"h_h264_320x180_30s.mp4","mediaKind":"video","clips":[{"trackId":"v1","clipId":"c-m4","src":"h_h264_320x180_30s.mp4","start":0,"duration":30}]}
+[2026-12-05T13:35:23.032Z] [webkit] P1: element đồng bộ sau 0.7 s (playhead=0.7, ct=1.5)
+[2026-12-05T13:35:25.708Z] [webkit] P1: ép ended → restart 0→1 (fired=true), gỡ ghi đè: endedNow=false; sau settle 1,5 s: restart=1, events=1
+[2026-12-05T13:35:30.708Z] [HB128] sampleFor P1-phaseA elapsed=5s n=18/100 lastCt=6.978 lastPlayhead=6.833 seeking=false
+[2026-12-05T13:35:35.707Z] [HB128] sampleFor P1-phaseA elapsed=10s n=35/100 lastCt=11.767 lastPlayhead=11.633 seeking=false
+[2026-12-05T13:35:40.708Z] [HB128] sampleFor P1-phaseA elapsed=15s n=53/100 lastCt=16.633 lastPlayhead=16.567 seeking=false
+[2026-12-05T13:35:45.708Z] [HB128] sampleFor P1-phaseA elapsed=20s n=72/100 lastCt=21.8 lastPlayhead=21.667 seeking=false
+[2026-12-05T13:35:45.820Z] [webkit] P1 PASS (không restart dư) — extraEvents=[]
+[2026-12-05T13:35:52.429Z] [HB128] sampleFor P2-phaseB elapsed=5s n=19/75 lastCt=4.167 lastPlayhead=4.1 seeking=false
+[2026-12-05T13:35:57.429Z] [HB128] sampleFor P2-phaseB elapsed=10s n=36/75 lastCt=8.9 lastPlayhead=8.767 seeking=false
+[2026-12-05T13:36:02.430Z] [HB128] sampleFor P2-phaseB elapsed=15s n=55/75 lastCt=14.236 lastPlayhead=14.033 seeking=false
+[2026-12-05T13:36:02.711Z] [webkit] P2 PASS (không restart dư) — reset lúc 2026-12-05T13:35:46.714Z (xong 715 ms), extraEvents=[]
+[2026-12-05T13:36:05.980Z] [webkit] P3: element đồng bộ sau 1.8 s (playhead=1.2, ct=1.333)
+[2026-12-05T13:36:11.108Z] [HB128] sampleFor P3-control elapsed=5s n=18/100 lastCt=6.2 lastPlayhead=6.067 seeking=false
+[2026-12-05T13:36:16.108Z] [HB128] sampleFor P3-control elapsed=10s n=36/100 lastCt=11.3 lastPlayhead=11.167 seeking=false
+[2026-12-05T13:36:21.108Z] [HB128] sampleFor P3-control elapsed=15s n=55/100 lastCt=16.4 lastPlayhead=16.3 seeking=false
+[2026-12-05T13:36:26.108Z] [HB128] sampleFor P3-control elapsed=20s n=73/100 lastCt=21.267 lastPlayhead=21.133 seeking=false
+[2026-12-05T13:36:26.170Z] [webkit] P3 PASS (0 restart — phát thường ổn định) — extraEvents=[]
+[2026-12-05T13:36:29.327Z] [webkit] P4-lần1: element đồng bộ sau 1.8 s (playhead=1.333, ct=1.467)
+[2026-12-05T13:36:31.523Z] [webkit] P4-lần1 PASS — delta=+1, hạ-cánh-về-target=true, ct=1.868, playing=true, errors=0
+[2026-12-05T13:36:36.524Z] [HB128] resetPlayhead0 reset elapsed=5s playhead=? ct=?
+[2026-12-05T13:36:41.525Z] [HB128] resetPlayhead0 reset elapsed=10s playhead=? ct=?
+[2026-12-05T13:36:46.529Z] [HB128] resetPlayhead0 reset elapsed=15s playhead=? ct=?
+[2026-12-05T13:36:51.532Z] [HB128] resetPlayhead0 reset elapsed=20s playhead=? ct=?
+[2026-12-05T13:36:56.533Z] [HB128] resetPlayhead0 reset elapsed=25s playhead=? ct=?
+[2026-12-05T13:37:01.536Z] [HB128] resetPlayhead0 reset elapsed=30s playhead=? ct=?
+[2026-12-05T13:37:06.536Z] [HB128] resetPlayhead0 reset elapsed=35s playhead=? ct=?
+[2026-12-05T13:37:11.540Z] [HB128] resetPlayhead0 reset elapsed=40s playhead=? ct=?
+[2026-12-05T13:37:16.542Z] [HB128] resetPlayhead0 reset elapsed=45s playhead=? ct=?
+[2026-12-05T13:37:21.547Z] [HB128] resetPlayhead0 reset elapsed=50s playhead=? ct=?
+[2026-12-05T13:37:26.548Z] [HB128] resetPlayhead0 reset elapsed=55s playhead=? ct=?
+[2026-12-05T13:37:31.549Z] [HB128] resetPlayhead0 reset elapsed=60s playhead=? ct=?
+[2026-12-05T13:37:32.175Z] WATCHDOG-137: evaluate im lang >60s tai resetPlayhead0:348 — chup chan doan (khong doi verdict)
+[2026-12-05T13:37:32.368Z] WATCHDOG-137: diag script xong (xem smoke/stall-*)
+[2026-12-05T13:37:36.550Z] [HB128] resetPlayhead0 reset elapsed=65s playhead=? ct=?
+[2026-12-05T13:37:41.550Z] [HB128] resetPlayhead0 reset elapsed=70s playhead=? ct=?
+[2026-12-05T13:37:46.550Z] [HB128] resetPlayhead0 reset elapsed=75s playhead=? ct=?
+[2026-12-05T13:37:51.552Z] [HB128] resetPlayhead0 reset elapsed=80s playhead=? ct=?
+[2026-12-05T13:37:56.555Z] [HB128] resetPlayhead0 reset elapsed=85s playhead=? ct=?
+[2026-12-05T13:38:01.560Z] [HB128] resetPlayhead0 reset elapsed=90s playhead=? ct=?
+[2026-12-05T13:38:02.215Z] WATCHDOG-137 probe resetPlayhead0:348: probe-1+1 TIMEOUT 30s (kenh evaluate ket cung / page JS chet)
+[2026-12-05T13:38:06.563Z] [HB128] resetPlayhead0 reset elapsed=95s playhead=? ct=?
+[2026-12-05T13:38:11.564Z] [HB128] resetPlayhead0 reset elapsed=100s playhead=? ct=?
+[2026-12-05T13:38:16.569Z] [HB128] resetPlayhead0 reset elapsed=105s playhead=? ct=?
+[2026-12-05T13:38:21.572Z] [HB128] resetPlayhead0 reset elapsed=110s playhead=? ct=?
+[2026-12-05T13:38:26.577Z] [HB128] resetPlayhead0 reset elapsed=115s playhead=? ct=?
+[2026-12-05T13:38:31.582Z] [HB128] resetPlayhead0 reset elapsed=120s playhead=? ct=?
+[2026-12-05T13:38:36.583Z] [HB128] resetPlayhead0 reset elapsed=125s playhead=? ct=?
+[2026-12-05T13:38:41.588Z] [HB128] resetPlayhead0 reset elapsed=130s playhead=? ct=?
+[2026-12-05T13:38:46.590Z] [HB128] resetPlayhead0 reset elapsed=135s playhead=? ct=?
+[2026-12-05T13:38:51.594Z] [HB128] resetPlayhead0 reset elapsed=140s playhead=? ct=?
+[2026-12-05T13:38:56.600Z] [HB128] resetPlayhead0 reset elapsed=145s playhead=? ct=?
+[2026-12-05T13:39:01.601Z] [HB128] resetPlayhead0 reset elapsed=150s playhead=? ct=?
+[2026-12-05T13:39:06.605Z] [HB128] resetPlayhead0 reset elapsed=155s playhead=? ct=?
+[2026-12-05T13:39:11.610Z] [HB128] resetPlayhead0 reset elapsed=160s playhead=? ct=?
+[2026-12-05T13:39:16.616Z] [HB128] resetPlayhead0 reset elapsed=165s playhead=? ct=?
+[2026-12-05T13:39:21.621Z] [HB128] resetPlayhead0 reset elapsed=170s playhead=? ct=?
+[2026-12-05T13:39:26.626Z] [HB128] resetPlayhead0 reset elapsed=175s playhead=? ct=?
+[2026-12-05T13:39:31.631Z] [HB128] resetPlayhead0 reset elapsed=180s playhead=? ct=?
+[2026-12-05T13:39:36.633Z] [HB128] resetPlayhead0 reset elapsed=185s playhead=? ct=?
+[2026-12-05T13:39:41.636Z] [HB128] resetPlayhead0 reset elapsed=190s playhead=? ct=?
+[2026-12-05T13:39:46.641Z] [HB128] resetPlayhead0 reset elapsed=195s playhead=? ct=?
+[2026-12-05T13:39:51.643Z] [HB128] resetPlayhead0 reset elapsed=200s playhead=? ct=?
+[2026-12-05T13:39:56.649Z] [HB128] resetPlayhead0 reset elapsed=205s playhead=? ct=?
+[2026-12-05T13:40:01.654Z] [HB128] resetPlayhead0 reset elapsed=210s playhead=? ct=?
+[2026-12-05T13:40:06.659Z] [HB128] resetPlayhead0 reset elapsed=215s playhead=? ct=?
+[2026-12-05T13:40:11.664Z] [HB128] resetPlayhead0 reset elapsed=220s playhead=? ct=?
+[2026-12-05T13:40:16.666Z] [HB128] resetPlayhead0 reset elapsed=225s playhead=? ct=?
+[2026-12-05T13:40:21.672Z] [HB128] resetPlayhead0 reset elapsed=230s playhead=? ct=?
+[2026-12-05T13:40:26.677Z] [HB128] resetPlayhead0 reset elapsed=235s playhead=? ct=?
+[2026-12-05T13:40:31.678Z] [HB128] resetPlayhead0 reset elapsed=240s playhead=? ct=?
+[2026-12-05T13:40:36.683Z] [HB128] resetPlayhead0 reset elapsed=245s playhead=? ct=?
+[2026-12-05T13:40:41.688Z] [HB128] resetPlayhead0 reset elapsed=250s playhead=? ct=?
+[2026-12-05T13:40:46.693Z] [HB128] resetPlayhead0 reset elapsed=255s playhead=? ct=?
+[2026-12-05T13:40:51.696Z] [HB128] resetPlayhead0 reset elapsed=260s playhead=? ct=?
+[2026-12-05T13:40:56.697Z] [HB128] resetPlayhead0 reset elapsed=265s playhead=? ct=?
+[2026-12-05T13:41:01.701Z] [HB128] resetPlayhead0 reset elapsed=270s playhead=? ct=?
+[2026-12-05T13:41:06.704Z] [HB128] resetPlayhead0 reset elapsed=275s playhead=? ct=?
+[2026-12-05T13:41:11.709Z] [HB128] resetPlayhead0 reset elapsed=280s playhead=? ct=?
+[2026-12-05T13:41:16.714Z] [HB128] resetPlayhead0 reset elapsed=285s playhead=? ct=?
+[2026-12-05T13:41:21.719Z] [HB128] resetPlayhead0 reset elapsed=290s playhead=? ct=?
+[2026-12-05T13:41:26.720Z] [HB128] resetPlayhead0 reset elapsed=295s playhead=? ct=?
+[2026-12-05T13:41:31.721Z] [HB128] resetPlayhead0 reset elapsed=300s playhead=? ct=?
+[2026-12-05T13:41:36.722Z] [HB128] resetPlayhead0 reset elapsed=305s playhead=? ct=?
+[2026-12-05T13:41:41.727Z] [HB128] resetPlayhead0 reset elapsed=310s playhead=? ct=?
+[2026-12-05T13:41:46.731Z] [HB128] resetPlayhead0 reset elapsed=315s playhead=? ct=?
+[2026-12-05T13:41:51.737Z] [HB128] resetPlayhead0 reset elapsed=320s playhead=? ct=?
+[2026-12-05T13:41:56.742Z] [HB128] resetPlayhead0 reset elapsed=325s playhead=? ct=?
+[2026-12-05T13:42:01.745Z] [HB128] resetPlayhead0 reset elapsed=330s playhead=? ct=?
+[2026-12-05T13:42:06.749Z] [HB128] resetPlayhead0 reset elapsed=335s playhead=? ct=?
+[2026-12-05T13:42:11.754Z] [HB128] resetPlayhead0 reset elapsed=340s playhead=? ct=?
+[2026-12-05T13:42:16.756Z] [HB128] resetPlayhead0 reset elapsed=345s playhead=? ct=?
+[2026-12-05T13:42:21.760Z] [HB128] resetPlayhead0 reset elapsed=350s playhead=? ct=?
+[2026-12-05T13:42:26.766Z] [HB128] resetPlayhead0 reset elapsed=355s playhead=? ct=?
+[2026-12-05T13:42:31.768Z] [HB128] resetPlayhead0 reset elapsed=360s playhead=? ct=?
+[2026-12-05T13:42:36.772Z] [HB128] resetPlayhead0 reset elapsed=365s playhead=? ct=?
+[2026-12-05T13:42:41.777Z] [HB128] resetPlayhead0 reset elapsed=370s playhead=? ct=?
+[2026-12-05T13:42:46.783Z] [HB128] resetPlayhead0 reset elapsed=375s playhead=? ct=?
+[2026-12-05T13:42:51.787Z] [HB128] resetPlayhead0 reset elapsed=380s playhead=? ct=?
+[2026-12-05T13:42:56.790Z] [HB128] resetPlayhead0 reset elapsed=385s playhead=? ct=?
+[2026-12-05T13:43:01.792Z] [HB128] resetPlayhead0 reset elapsed=390s playhead=? ct=?
+[2026-12-05T13:43:06.797Z] [HB128] resetPlayhead0 reset elapsed=395s playhead=? ct=?
+[2026-12-05T13:43:11.802Z] [HB128] resetPlayhead0 reset elapsed=400s playhead=? ct=?
+[2026-12-05T13:43:16.806Z] [HB128] resetPlayhead0 reset elapsed=405s playhead=? ct=?
+[2026-12-05T13:43:21.811Z] [HB128] resetPlayhead0 reset elapsed=410s playhead=? ct=?
+[2026-12-05T13:43:26.816Z] [HB128] resetPlayhead0 reset elapsed=415s playhead=? ct=?
+[2026-12-05T13:43:31.821Z] [HB128] resetPlayhead0 reset elapsed=420s playhead=? ct=?
+[2026-12-05T13:43:36.826Z] [HB128] resetPlayhead0 reset elapsed=425s playhead=? ct=?
+[2026-12-05T13:43:41.831Z] [HB128] resetPlayhead0 reset elapsed=430s playhead=? ct=?
+[2026-12-05T13:43:46.836Z] [HB128] resetPlayhead0 reset elapsed=435s playhead=? ct=?
+[2026-12-05T13:43:51.842Z] [HB128] resetPlayhead0 reset elapsed=440s playhead=? ct=?
+[2026-12-05T13:43:56.846Z] [HB128] resetPlayhead0 reset elapsed=445s playhead=? ct=?
+[2026-12-05T13:44:01.851Z] [HB128] resetPlayhead0 reset elapsed=450s playhead=? ct=?
+[2026-12-05T13:44:06.853Z] [HB128] resetPlayhead0 reset elapsed=455s playhead=? ct=?
+[2026-12-05T13:44:11.856Z] [HB128] resetPlayhead0 reset elapsed=460s playhead=? ct=?
+[2026-12-05T13:44:16.859Z] [HB128] resetPlayhead0 reset elapsed=465s playhead=? ct=?
+[2026-12-05T13:44:21.864Z] [HB128] resetPlayhead0 reset elapsed=470s playhead=? ct=?
+[2026-12-05T13:44:26.869Z] [HB128] resetPlayhead0 reset elapsed=475s playhead=? ct=?
+[2026-12-05T13:44:31.870Z] [HB128] resetPlayhead0 reset elapsed=480s playhead=? ct=?
+[2026-12-05T13:44:36.875Z] [HB128] resetPlayhead0 reset elapsed=485s playhead=? ct=?
+[2026-12-05T13:44:41.880Z] [HB128] resetPlayhead0 reset elapsed=490s playhead=? ct=?
+[2026-12-05T13:44:46.885Z] [HB128] resetPlayhead0 reset elapsed=495s playhead=? ct=?
+[2026-12-05T13:44:51.889Z] [HB128] resetPlayhead0 reset elapsed=500s playhead=? ct=?
+[2026-12-05T13:44:56.893Z] [HB128] resetPlayhead0 reset elapsed=505s playhead=? ct=?
+[2026-12-05T13:45:01.894Z] [HB128] resetPlayhead0 reset elapsed=510s playhead=? ct=?
+[2026-12-05T13:45:06.898Z] [HB128] resetPlayhead0 reset elapsed=515s playhead=? ct=?
+[2026-12-05T13:45:11.904Z] [HB128] resetPlayhead0 reset elapsed=520s playhead=? ct=?
+[2026-12-05T13:45:16.908Z] [HB128] resetPlayhead0 reset elapsed=525s playhead=? ct=?
+[2026-12-05T13:45:21.913Z] [HB128] resetPlayhead0 reset elapsed=530s playhead=? ct=?
+[2026-12-05T13:45:26.918Z] [HB128] resetPlayhead0 reset elapsed=535s playhead=? ct=?
+[2026-12-05T13:45:31.920Z] [HB128] resetPlayhead0 reset elapsed=540s playhead=? ct=?
+[2026-12-05T13:45:36.925Z] [HB128] resetPlayhead0 reset elapsed=545s playhead=? ct=?
+[2026-12-05T13:45:41.930Z] [HB128] resetPlayhead0 reset elapsed=550s playhead=? ct=?
+[2026-12-05T13:45:46.935Z] [HB128] resetPlayhead0 reset elapsed=555s playhead=? ct=?
+[2026-12-05T13:45:51.935Z] [HB128] resetPlayhead0 reset elapsed=560s playhead=? ct=?
+[2026-12-05T13:45:56.939Z] [HB128] resetPlayhead0 reset elapsed=565s playhead=? ct=?
+[2026-12-05T13:46:01.945Z] [HB128] resetPlayhead0 reset elapsed=570s playhead=? ct=?
+[2026-12-05T13:46:06.950Z] [HB128] resetPlayhead0 reset elapsed=575s playhead=? ct=?
+[2026-12-05T13:46:11.950Z] [HB128] resetPlayhead0 reset elapsed=580s playhead=? ct=?
+[2026-12-05T13:46:16.955Z] [HB128] resetPlayhead0 reset elapsed=585s playhead=? ct=?
+[2026-12-05T13:46:21.959Z] [HB128] resetPlayhead0 reset elapsed=590s playhead=? ct=?
+[2026-12-05T13:46:26.963Z] [HB128] resetPlayhead0 reset elapsed=595s playhead=? ct=?
+[2026-12-05T13:46:31.968Z] [HB128] resetPlayhead0 reset elapsed=600s playhead=? ct=?
+[2026-12-05T13:46:36.980Z] [HB128] resetPlayhead0 reset elapsed=605s playhead=? ct=?
+[2026-12-05T13:46:41.971Z] [HB128] resetPlayhead0 reset elapsed=610s playhead=? ct=?
+[2026-12-05T13:46:46.977Z] [HB128] resetPlayhead0 reset elapsed=615s playhead=? ct=?
+[2026-12-05T13:46:51.979Z] [HB128] resetPlayhead0 reset elapsed=620s playhead=? ct=?
+[2026-12-05T13:46:56.985Z] [HB128] resetPlayhead0 reset elapsed=625s playhead=? ct=?
+[2026-12-05T13:47:01.988Z] [HB128] resetPlayhead0 reset elapsed=630s playhead=? ct=?
+[2026-12-05T13:47:06.993Z] [HB128] resetPlayhead0 reset elapsed=635s playhead=? ct=?
+[2026-12-05T13:47:11.993Z] [HB128] resetPlayhead0 reset elapsed=640s playhead=? ct=?
+[2026-12-05T13:47:16.993Z] [HB128] resetPlayhead0 reset elapsed=645s playhead=? ct=?
+[2026-12-05T13:47:21.994Z] [HB128] resetPlayhead0 reset elapsed=650s playhead=? ct=?
+[2026-12-05T13:47:26.995Z] [HB128] resetPlayhead0 reset elapsed=655s playhead=? ct=?
+[2026-12-05T13:47:31.996Z] [HB128] resetPlayhead0 reset elapsed=660s playhead=? ct=?
+[2026-12-05T13:47:37.001Z] [HB128] resetPlayhead0 reset elapsed=665s playhead=? ct=?
+[2026-12-05T13:47:42.002Z] [HB128] resetPlayhead0 reset elapsed=670s playhead=? ct=?
+[2026-12-05T13:47:47.005Z] [HB128] resetPlayhead0 reset elapsed=675s playhead=? ct=?
+[2026-12-05T13:47:52.010Z] [HB128] resetPlayhead0 reset elapsed=680s playhead=? ct=?
+[2026-12-05T13:47:57.015Z] [HB128] resetPlayhead0 reset elapsed=685s playhead=? ct=?
+[2026-12-05T13:48:02.017Z] [HB128] resetPlayhead0 reset elapsed=690s playhead=? ct=?
+[2026-12-05T13:48:07.018Z] [HB128] resetPlayhead0 reset elapsed=695s playhead=? ct=?
+[2026-12-05T13:48:12.018Z] [HB128] resetPlayhead0 reset elapsed=700s playhead=? ct=?
+[2026-12-05T13:48:17.023Z] [HB128] resetPlayhead0 reset elapsed=706s playhead=? ct=?
+[2026-12-05T13:48:22.024Z] [HB128] resetPlayhead0 reset elapsed=711s playhead=? ct=?
+[2026-12-05T13:48:27.026Z] [HB128] resetPlayhead0 reset elapsed=716s playhead=? ct=?
+[2026-12-05T13:48:32.032Z] [HB128] resetPlayhead0 reset elapsed=721s playhead=? ct=?
+[2026-12-05T13:48:37.035Z] [HB128] resetPlayhead0 reset elapsed=726s playhead=? ct=?
+[2026-12-05T13:48:42.035Z] [HB128] resetPlayhead0 reset elapsed=731s playhead=? ct=?
+[2026-12-05T13:48:47.040Z] [HB128] resetPlayhead0 reset elapsed=736s playhead=? ct=?
+[2026-12-05T13:48:52.041Z] [HB128] resetPlayhead0 reset elapsed=741s playhead=? ct=?
+[2026-12-05T13:48:57.042Z] [HB128] resetPlayhead0 reset elapsed=746s playhead=? ct=?
+[2026-12-05T13:49:02.047Z] [HB128] resetPlayhead0 reset elapsed=751s playhead=? ct=?
+[2026-12-05T13:49:07.052Z] [HB128] resetPlayhead0 reset elapsed=756s playhead=? ct=?
+[2026-12-05T13:49:12.052Z] [HB128] resetPlayhead0 reset elapsed=761s playhead=? ct=?
+[2026-12-05T13:49:17.057Z] [HB128] resetPlayhead0 reset elapsed=766s playhead=? ct=?
+[2026-12-05T13:49:22.062Z] [HB128] resetPlayhead0 reset elapsed=771s playhead=? ct=?
+[2026-12-05T13:49:27.066Z] [HB128] resetPlayhead0 reset elapsed=776s playhead=? ct=?
+[2026-12-05T13:49:32.069Z] [HB128] resetPlayhead0 reset elapsed=781s playhead=? ct=?
+[2026-12-05T13:49:37.074Z] [HB128] resetPlayhead0 reset elapsed=786s playhead=? ct=?
+[2026-12-05T13:49:42.075Z] [HB128] resetPlayhead0 reset elapsed=791s playhead=? ct=?
+[2026-12-05T13:49:47.076Z] [HB128] resetPlayhead0 reset elapsed=796s playhead=? ct=?
+[2026-12-05T13:49:52.077Z] [HB128] resetPlayhead0 reset elapsed=801s playhead=? ct=?
+[2026-12-05T13:49:57.082Z] [HB128] resetPlayhead0 reset elapsed=806s playhead=? ct=?
+[2026-12-05T13:50:02.086Z] [HB128] resetPlayhead0 reset elapsed=811s playhead=? ct=?
+[2026-12-05T13:50:07.091Z] [HB128] resetPlayhead0 reset elapsed=816s playhead=? ct=?
+[2026-12-05T13:50:11.402Z] [webkit] HARNESS/FAIL: page.evaluate: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /home/hatch/.cache/ms-playwright/webkit-2388/pw_run.sh --inspector-pipe --no-startup-window
+<launched> pid=20478
+[pid=20478][err] 
+[pid=20478][err] (MiniBrowser:20484): Gtk-WARNING **: 13:35:13.467: Unable to acquire session bus: Failed to execute child process ?dbus-launch? (No such file or directory)
+[pid=20478][err] 
+[pid=20478][err] ** (MiniBrowser:20484): CRITICAL **: 13:35:13.481: WebKitWebView is-controlled-by-automation set but automation is not allowed in the context, falling back to default session.
+[pid=20478][err] 
+[pid=20478][err] ** (process:20530): WARNING **: 13:35:17.561: Unable to get session D-Bus address: Failed to execute child process ?dbus-launch? (No such file or directory)
+[pid=20478][err] [W][00577.284005] pw.conf      | [          conf.c: 1031 try_load_conf()] can't load config client-rt.conf: No such file or directory
+[pid=20478][err] [E][00577.285111] pw.conf      | [          conf.c: 1060 pw_conf_load_conf_for_context()] can't load config client-rt.conf: No such file or directory
+[pid=20478][err] [ALSOFT] (EE) Failed to create PipeWire event context (errno: 2)
+[pid=20478][err] ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+[pid=20478][err] ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+[pid=20478][err] ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+[pid=20478][err] ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+[pid=20478][err] ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+[pid=20478][err] ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+[pid=20478][err] ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+[pid=20478][err] ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+[pid=20478] <gracefully close start>
+[pid=20478] <forcefully close>
+[pid=20478] <kill>
+[pid=20478] <will force kill>
+[pid=20478] <process did exit: exitCode=null, signal=SIGKILL>
+[pid=20478] starting temporary directories cleanup

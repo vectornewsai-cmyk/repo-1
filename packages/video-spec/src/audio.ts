@@ -303,6 +303,88 @@ export function validateAudioEffects(v: unknown): string[] {
 }
 
 // ---------------------------------------------------------------------------
+// Đợt 212 P2 — Pan (preview / FFmpeg render). Đợt 213 P2: preview dùng
+// balance pan gain-based (thay StereoPannerNode) theo quyết (d1) §14.2-212
+// (GIỮ balance) — preview theo render, vì đầu ra xuất file mới là thứ
+// user nhận được. 1 nguồn công thức chung cho preview (Web Audio) và
+// render (FFmpeg): effectivePan(clipPan, trackPan) = clamp(clipPan +
+// trackPan, -1, +1). CỘNG rồi kẹp — KHÔNG nhân: mặc định cả hai đều 0
+// nên nhân sẽ xóa pan của clip (clip -0,5 × track 0 = 0), và hai giá trị
+// âm nhân nhau đảo chiều (clip -1 × track -1 = +1 phải — sai). Cộng-kẹp
+// giữ: track 0 = không đổi, clip -0,5 + track -0,5 = -1 (trái hẳn),
+// clip + track cùng chiều không vượt biên.
+// Luật balance (mirror panGains của P1, server/render/src/audiomix.js):
+// gL = cos((p+1)·π/4), gR = sin((p+1)·π/4); pan 0 → gain (1, 1), tức
+// không thêm hệ số (render cũng không thêm filter khi pan 0).
+// Render mono upmix ×0,7071 (MONO_UPMIX_GAIN) trước khi nhân hệ số pan;
+// preview phát hiện mono/stereo lúc phát (probe analyser, xem
+// audioEngine.ts) rồi áp cùng hệ số 0,7071 cho mono.
+// Đính chính ghi chú cũ (đợt 213, theo số đo P1-212 §4 + P4-212 §5.1):
+// filter `pan` của FFmpeg KHÔNG có luật pan riêng — nó chỉ áp hệ số
+// được truyền; P1 truyền đúng hệ số equal-power nên đầu ra render tuân
+// đúng luật equal-power (P1 đo ≤ 0,05 dB, P4 đo độc lập ≤ 0,02 dB).
+// Chênh preview↔render KHÔNG ở giữa: pan 0 khớp (mono −0,02 dB,
+// stereo 0,00 dB). Chênh thật là CẤU TRÚC ở pan ≠ 0, tới 5,48 dB —
+// do StereoPanner cũ trộn chéo stereo + thiếu hệ số upmix mono;
+// balance pan đợt 213 xử lý cả hai (xem audioEngine.ts + LIMITS P2-213).
+// ---------------------------------------------------------------------------
+
+/** Hệ số upmix mono→stereo của FFmpeg (aresample/aformat): −3,01 dB. */
+export const MONO_UPMIX_GAIN = Math.SQRT1_2;
+
+/**
+ * Hệ số gain balance cho 1 pan hiệu dụng: mirror panGains của P1
+ * (server/render/src/audiomix.js) — cùng công thức equal-power,
+ * preview↔render không lệch nhau được. Pan 0 (|p| ≤ 1e-9) → (1, 1),
+ * tức không thêm hệ số (render cũng không thêm filter khi pan 0).
+ * NHÂN thêm MONO_UPMIX_GAIN ở engine khi nguồn là mono (xem audioEngine).
+ */
+export function balancePanGains(pan: number): { left: number; right: number } {
+  const p = clampPan(pan);
+  if (Math.abs(p) <= 1e-9) return { left: 1, right: 1 };
+  const a = ((p + 1) * Math.PI) / 4;
+  return { left: Math.cos(a), right: Math.sin(a) };
+}
+
+/** Kẹp pan về [-1, +1]; undefined/NaN/không phải số → 0 (giữa). */
+export function clampPan(v: unknown): number {
+  const n = typeof v === "number" && Number.isFinite(v) ? v : 0;
+  return Math.min(1, Math.max(-1, n));
+}
+
+/** Pan hiệu dụng của 1 clip trên 1 track: cộng rồi kẹp về [-1, +1]. */
+export function effectivePan(
+  clipPan?: number | null,
+  trackPan?: number | null,
+): number {
+  return clampPan(clampPan(clipPan) + clampPan(trackPan));
+}
+
+/** Validate pan. Trả về danh sách lỗi (rỗng = hợp lệ; undefined = mặc định 0). */
+export function validatePan(v: unknown): string[] {
+  if (v === undefined) return [];
+  if (typeof v !== "number" || !Number.isFinite(v) || v < -1 || v > 1) {
+    return [`pan phải là số trong [-1, 1], nhận được: ${JSON.stringify(v)}`];
+  }
+  return [];
+}
+
+/**
+ * Track có bị câm hiệu dụng không: muted, hoặc có track khác solo mà
+ * track này không solo. anySolo = có ≥1 track solo trong project.
+ * Solo là công tắc nghe, không xóa muted: track vừa solo vừa muted vẫn câm.
+ */
+export function effectiveTrackMuted(
+  track: { muted?: boolean; solo?: boolean } | undefined | null,
+  anySolo: boolean,
+): boolean {
+  if (!track) return true;
+  if (track.muted) return true;
+  if (anySolo && !track.solo) return true;
+  return false;
+}
+
+// ---------------------------------------------------------------------------
 // Audio ducking — nhạc tự nhỏ khi có lời thoại (kiểu CapCut "ducking").
 // Cấp PROJECT (không phải cấp clip): một cài đặt duy nhất cho toàn project.
 // Render: server/render/src/render.js tách mix thành 2 nhánh (voice mix từ
@@ -340,6 +422,13 @@ export interface DuckingSettings {
    * xấp xỉ qua dry/wet blend, không phải knee cứng — xem DUCKING_LIMITS.md.
    */
   duckAmountDb?: number;
+  /**
+   * Tần số cắt highpass trên bản sao sidechain (Hz), 0..2000, mặc định 0
+   * (= tắt — graph y hệt cũ). Khi > 0, render lọc highpass bản sao sidechain
+   * TRƯỚC sidechaincompress: tiếng trầm/rumble trong giọng không kích hoạt
+   * ducking nữa, giọng phẳng và mix cuối không đổi — xem DUCKING_LIMITS.md §12.
+   */
+  sidechainHpHz?: number;
 }
 
 /** Giá trị mặc định của ducking khi field bị bỏ trống (enabled vẫn tắt). */
@@ -351,6 +440,7 @@ export const DEFAULT_DUCKING_SETTINGS: Required<
   attackMs: 20,
   releaseMs: 250,
   duckAmountDb: 12,
+  sidechainHpHz: 0,
 };
 
 /** true khi ducking được bật rõ ràng (enabled === true). */
@@ -390,6 +480,7 @@ export function validateDuckingSettings(v: unknown): string[] {
   numIn("attackMs", 0.1, 2000);
   numIn("releaseMs", 10, 9000);
   numIn("duckAmountDb", 0, 24);
+  numIn("sidechainHpHz", 0, 2000);
   return errs;
 }
 

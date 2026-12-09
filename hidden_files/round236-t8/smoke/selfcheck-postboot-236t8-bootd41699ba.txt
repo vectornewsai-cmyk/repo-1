@@ -1,0 +1,28 @@
+=== T8-203 selfcheck postboot 2026-12-05T10:00:25Z boot=d41699ba-d4d8-48df-bc43-8e76beb67bc0 btime=1796462986 (2026-12-05T09:29:46Z) ===
+--- lib 6/6 ---
+libgstreamer: THIEU
+libEGL: THIEU
+libavif: THIEU
+libdw: THIEU
+libevdev: THIEU
+libevent-2.1.so.7: THIEU
+--- GST plugins (F-186-T8-1: gst-inspect VANG thi so 0 la loi phuong phap do — dem them plugin dir) ---
+gst-inspect-1.0: VANG (gstreamer1.0-tools chua cai)
+plugin dir .so count: 0
+libgst* count: 0
+libgstreamer-1.0.so.0: THIEU
+--- F-192-T8-3: gst-plugin-scanner + gst-inspect truoc pha WebKit dau tien ---
+gst-plugin-scanner: VANG
+gst-inspect-1.0: VANG
+--- dpkg.log ---
+2 /var/log/dpkg.log
+--- apt cache/lists ---
+0
+3
+--- RAM ---
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6613         782          28         859        1320
+Balloon:         5270424 kB
+--- dmesg/journalctl -k baseline ---
+dmesg: read kernel buffer failed: Operation not permitted
+-- No entries --

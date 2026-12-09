@@ -1,0 +1,12 @@
+🌉 VCut bridge server v0.1.0 đang chạy tại http://127.0.0.1:8861
+   render worker: /home/hatch/workspace/repo-1/server/render/src/render.js
+   work dir: /tmp/round87-o8/bridge-work-w | max concurrent: 2 | max queue: 100
+   hardening: rate-limit 120/phút (render 20/phút), global 600/phút, persist /tmp/round87-o8/bridge-work-w/rate-limit-o8w-33999.json, spec ≤10MB
+
+🛑 Đang tắt bridge server — huỷ job...
+🌉 VCut bridge server v0.1.0 đang chạy tại http://127.0.0.1:8861
+   render worker: /home/hatch/workspace/repo-1/server/render/src/render.js
+   work dir: /tmp/round87-o8/bridge-work-w | max concurrent: 2 | max queue: 100
+   hardening: rate-limit 120/phút (render 20/phút), global 600/phút, persist /tmp/round87-o8/bridge-work-w/rate-limit-o8w-34372.json, spec ≤10MB
+
+🛑 Đang tắt bridge server — huỷ job...

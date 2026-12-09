@@ -1,0 +1,24 @@
+PHASE-GATE driver-start 2026-12-05T13:32:24Z PASS (cho 0s; kiem lan 1; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE-NOW driver-exit-flush 2026-12-05T13:32:27Z PASS (7/7 VANG)
+PHASE-GATE driver-start 2026-12-05T13:33:31Z PASS (cho 0s; kiem lan 1; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE webkit-84l10-launch 2026-12-05T13:33:34Z PASS (cho 0s; kiem lan 2; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE-RELEASE webkit-84l10-release 2026-12-05T13:34:56Z PASS (cho 0s) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE webkit-84l10-flush 2026-12-05T13:34:56Z PASS (cho 0s; kiem lan 4; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE webkit-85m4-launch 2026-12-05T13:34:56Z PASS (cho 0s; kiem lan 5; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE-RELEASE webkit-85m4-release 2026-12-05T13:50:17Z PASS (cho 0s) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE webkit-85m4-flush 2026-12-05T13:50:17Z PASS (cho 0s; kiem lan 7; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE webkit-86n2-hb128-launch 2026-12-05T13:50:17Z PASS (cho 0s; kiem lan 8; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE-RELEASE webkit-86n2-hb128-release 2026-12-05T14:05:39Z PASS (cho 0s) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE webkit-86n2-hb128-flush 2026-12-05T14:05:39Z PASS (cho 0s; kiem lan 10; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE chromium-84l10-launch 2026-12-05T14:05:39Z PASS (cho 0s; kiem lan 11; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE-NOW driver-exit-flush 2026-12-05T14:06:39Z PASS (7/7 VANG)
+PHASE-GATE o8-acquire 2026-12-05T14:08:53Z PASS (cho 0s; kiem lan 1; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE o8-webkit-attempt1 2026-12-05T14:15:06Z PASS (cho 0s; kiem lan 2; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE o8-webkit-attempt1-flush 2026-12-05T14:16:07Z PASS (cho 0s; kiem lan 3; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE o8-webkit-attempt2 2026-12-05T14:16:07Z PASS (cho 0s; kiem lan 4; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE o8-webkit-attempt2-flush 2026-12-05T14:17:00Z PASS (cho 0s; kiem lan 5; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE o8-chromium 2026-12-05T14:17:00Z PASS (cho 0s; kiem lan 6; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE o8-chromium-flush 2026-12-05T14:17:51Z PASS (cho 0s; kiem lan 7; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE o8-end-flush 2026-12-05T14:17:51Z PASS (cho 0s; kiem lan 8; 7/7 VANG) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE-RELEASE o8-release 2026-12-05T14:17:52Z PASS (cho 0s) boot=f81f02ed-2eab-4fc0-800e-6e7bb7511435
+PHASE-GATE-NOW o8-exit-flush 2026-12-05T14:17:52Z PASS (7/7 VANG)

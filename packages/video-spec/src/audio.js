@@ -220,6 +220,58 @@ export function validateAudioEffects(v) {
     return errs;
 }
 // ---------------------------------------------------------------------------
+// Đợt 212 P2 — Pan (mirror audio.ts). effectivePan = clamp(clip + track).
+// CỘNG rồi kẹp — KHÔNG nhân (xem audio.ts: nhân với mặc định 0 xóa pan
+// của clip; hai giá trị âm nhân nhau đảo chiều).
+// Đợt 213 P2 — balancePanGains + MONO_UPMIX_GAIN (mirror audio.ts):
+// preview balance pan gain-based thay StereoPannerNode, quyết (d1) §14.2-212.
+// ---------------------------------------------------------------------------
+/** Kẹp pan về [-1, +1]; undefined/NaN/không phải số → 0 (giữa). */
+export function clampPan(v) {
+    const n = typeof v === "number" && Number.isFinite(v) ? v : 0;
+    return Math.min(1, Math.max(-1, n));
+}
+/** Pan hiệu dụng của 1 clip trên 1 track: cộng rồi kẹp về [-1, +1]. */
+export function effectivePan(clipPan, trackPan) {
+    return clampPan(clampPan(clipPan) + clampPan(trackPan));
+}
+/** Hệ số upmix mono→stereo của FFmpeg (aresample/aformat): −3,01 dB. */
+export const MONO_UPMIX_GAIN = Math.SQRT1_2;
+/**
+ * Hệ số gain balance cho 1 pan hiệu dụng: mirror panGains của P1
+ * (server/render/src/audiomix.js). Pan 0 (|p| ≤ 1e-9) → (1, 1).
+ * NHÂN thêm MONO_UPMIX_GAIN ở engine khi nguồn là mono (xem audioEngine).
+ */
+export function balancePanGains(pan) {
+    const p = clampPan(pan);
+    if (Math.abs(p) <= 1e-9)
+        return { left: 1, right: 1 };
+    const a = ((p + 1) * Math.PI) / 4;
+    return { left: Math.cos(a), right: Math.sin(a) };
+}
+/** Validate pan. Trả về danh sách lỗi (rỗng = hợp lệ; undefined = mặc định 0). */
+export function validatePan(v) {
+    if (v === undefined)
+        return [];
+    if (typeof v !== "number" || !Number.isFinite(v) || v < -1 || v > 1) {
+        return [`pan phải là số trong [-1, 1], nhận được: ${JSON.stringify(v)}`];
+    }
+    return [];
+}
+/**
+ * Track có bị câm hiệu dụng không: muted, hoặc có track khác solo mà
+ * track này không solo. anySolo = có ≥1 track solo trong project.
+ */
+export function effectiveTrackMuted(track, anySolo) {
+    if (!track)
+        return true;
+    if (track.muted)
+        return true;
+    if (anySolo && !track.solo)
+        return true;
+    return false;
+}
+// ---------------------------------------------------------------------------
 // Audio ducking — nhạc tự nhỏ khi có lời thoại (kiểu CapCut "ducking").
 // Cấp PROJECT. Render: server/render/src/render.js tách mix thành 2 nhánh
 // (voice mix + music mix), áp FFmpeg `sidechaincompress` rồi amix lại —
@@ -233,6 +285,7 @@ export const DEFAULT_DUCKING_SETTINGS = {
     attackMs: 20,
     releaseMs: 250,
     duckAmountDb: 12,
+    sidechainHpHz: 0,
 };
 /** true khi ducking được bật rõ ràng (enabled === true). */
 export function isDuckingEnabled(d) {
@@ -269,6 +322,7 @@ export function validateDuckingSettings(v) {
     numIn("attackMs", 0.1, 2000);
     numIn("releaseMs", 10, 9000);
     numIn("duckAmountDb", 0, 24);
+    numIn("sidechainHpHz", 0, 2000);
     return errs;
 }
 // ---------------------------------------------------------------------------

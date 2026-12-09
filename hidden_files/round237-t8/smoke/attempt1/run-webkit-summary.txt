@@ -1,0 +1,180 @@
+CHECK-FRESH-OK: /home/hatch/workspace/repo-1/hidden_files/round237-t8/check-fresh-237t8.py ton tai + chay duoc (smoke: OK maxspan=0s wd=0 maxgap=0s)
+BOOT-CHECK-OK: boot f81f02ed-2eab-4fc0-800e-6e7bb7511435 btime 1796477142 khop ky vong (F-226-T8-10)
+=== start 13:33:31Z boot f81f02ed-2eab-4fc0-800e-6e7bb7511435 btime 13:25:42Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6421         354          58        1515        1512
+Swap:           1023         281         742
+Balloon:         5105572 kB
+drwxr-xr-x 1 root root 8902 Dec  5 13:28 /usr/lib/x86_64-linux-gnu/gstreamer-1.0
+RAM sampler pgid=7523 (co cot balloon_kb — buoc 2)
+Xvfb :199 pid=7526
+baseline dmesg/journalctl -k da luu (dmesg co the EPERM trong cell nay — xem file)
+=== PHA WEBKIT ===
+=== webkit 84l10 lock-acquire 13:33:34Z ===
+GATE-CHECK webkit 84l10 13:33:34Z — T4 khong giu lock, load5=0.91 — acquire
+vite-lock-v2: đã lấy ticket 1-1796477614996412945-7583-t8-round237 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round237 port=5390 owner_pid=7494, chờ 1s, ticket 1-1796477614996412945-7583-t8-round237)
+--- webkit 84l10 acquire exit=0 13:33:35Z ---
+=== webkit 84l10 start 13:33:35Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6435         205          58        1650        1498
+Swap:           1023         281         742
+--- webkit 84l10 exit=0 end 13:34:56Z live_diags=0 ---
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6454         661          38        1154        1479
+Swap:           1023         348         675
+[2026-12-05T13:33:48.103Z] [webkit] setup W1 (clip 30 s): {"mediaName":"h_h264_320x180_30s.mp4","mediaKind":"video","clips":[{"trackId":"v1","clipId":"c-l10","src":"h_h264_320x180_30s.mp4","start":0,"duration":30}]}
+[2026-12-05T13:33:53.890Z] [webkit] W1-lần1 PASS — restartEndedVideo 0→1 (delta=+1, hạ-cánh-về-target=true); sau khi gỡ: playhead 1.4→1.867, ct=2, playing=true, errors=0
+[2026-12-05T13:33:59.601Z] [webkit] W1-lần2 PASS — restartEndedVideo 1→2 (delta=+1, hạ-cánh-về-target=true); sau khi gỡ: playhead 2→2.233, ct=2.167, playing=true, errors=0
+[2026-12-05T13:34:05.373Z] [webkit] W1-lần3 PASS — restartEndedVideo 2→3 (delta=+1, hạ-cánh-về-target=true); sau khi gỡ: playhead 1.233→1.833, ct=1.9, playing=true, errors=0
+[2026-12-05T13:34:12.773Z] [HB128] sampleFor W2 elapsed=5s n=14 lastPlayhead=3.733 lastCt=4.065 paused=false seeking=false playing=true
+[2026-12-05T13:34:17.773Z] [HB128] sampleFor W2 elapsed=10s n=28 lastPlayhead=8.867 lastCt=9.14 paused=false seeking=false playing=true
+[2026-12-05T13:34:22.774Z] [HB128] sampleFor W2 elapsed=15s n=42 lastPlayhead=14.033 lastCt=14.271 paused=false seeking=false playing=true
+[2026-12-05T13:34:27.774Z] [HB128] sampleFor W2 elapsed=20s n=53 lastPlayhead=18.6 lastCt=18.733 paused=false seeking=false playing=true
+[2026-12-05T13:34:32.774Z] [HB128] sampleFor W2 elapsed=25s n=71 lastPlayhead=23.9 lastCt=24.075 paused=false seeking=false playing=true
+[2026-12-05T13:34:37.774Z] [HB128] sampleFor W2 elapsed=30s n=91 lastPlayhead=29.1 lastCt=29.2 paused=false seeking=false playing=true
+[2026-12-05T13:34:38.717Z] [webkit] W2 PASS — playhead cuối=30 (tới cuối=true), restart tự nhiên Δ=0, errors=0
+[2026-12-05T13:34:49.016Z] [webkit] E4 PASS — tới cuối=true, playing cuối=false, restartEndedVideo tại cuối=3 → sau 3 s=3, ct cuối=4, ended=true, errors=0
+[2026-12-05T13:34:50.146Z] KẾT QUẢ: KHÔNG FAIL — xem /tmp/t8-237-run/l10-scratch/l10-webkit-loop-w1-report.json
+
+vite-lock-v2: ĐÃ NHẢ (thread=t8-round237 2026-12-05T13:34:56Z, giữ 81s)
+--- webkit 84l10 released 13:34:56Z release_gate_rc=0 ---
+=== webkit 85m4 lock-acquire 13:34:56Z ===
+GATE-CHECK webkit 85m4 13:34:56Z — T4 khong giu lock, load5=0.90 — acquire
+vite-lock-v2: cooldown sau nhả, chờ 14904ms trước khi lấy ticket
+vite-lock-v2: đã lấy ticket 1-1796477711240557835-20323-t8-round237 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round237 port=5490 owner_pid=7494, chờ 15s, ticket 1-1796477711240557835-20323-t8-round237)
+--- webkit 85m4 acquire exit=0 13:35:11Z ---
+=== webkit 85m4 start 13:35:11Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        6400         709          38        1160        1533
+Swap:           1023         347         676
+B1-TRIGGER-199: webkit 85m4 TRIGGER elapsed=125s span=120s run_len=25 via=f run=5s..125s tag=resetPlayhead0 reset playhead=? ct=? ts=2026-12-05T13:38:36.583Z (poll 13:38:42Z)
+FRESH-CONTENT-189: webkit 85m4 TRIGGER elapsed=125s span=120s run_len=25 via=f run=5s..125s tag=resetPlayhead0 reset playhead=? ct=? ts=2026-12-05T13:38:36.583Z — goi diag-stall (lan 1/2, devUrl=http://127.0.0.1:5490/) 13:38:42Z
+/tmp/t8-237-run/stall-freshcontent-webkit-85m4-1796477922
+FRESH-CONTENT-189: webkit 85m4 TRIGGER elapsed=125s span=120s run_len=25 via=f run=5s..125s tag=resetPlayhead0 reset playhead=? ct=? ts=2026-12-05T13:38:36.583Z — goi diag-stall (lan 2/2, devUrl=http://127.0.0.1:5490/) 13:42:44Z
+/tmp/t8-237-run/stall-freshcontent-webkit-85m4-1796478164
+--- webkit 85m4 exit=124 end 13:50:17Z live_diags=2 ---
+               total        used        free      shared  buff/cache   available
+Mem:            7934        7038         550          22         686         895
+Swap:           1023         426         597
+[2026-12-05T13:47:01.988Z] [HB128] resetPlayhead0 reset elapsed=630s playhead=? ct=?
+[2026-12-05T13:47:06.993Z] [HB128] resetPlayhead0 reset elapsed=635s playhead=? ct=?
+[2026-12-05T13:47:11.993Z] [HB128] resetPlayhead0 reset elapsed=640s playhead=? ct=?
+[2026-12-05T13:47:16.993Z] [HB128] resetPlayhead0 reset elapsed=645s playhead=? ct=?
+[2026-12-05T13:47:21.994Z] [HB128] resetPlayhead0 reset elapsed=650s playhead=? ct=?
+[2026-12-05T13:47:26.995Z] [HB128] resetPlayhead0 reset elapsed=655s playhead=? ct=?
+[2026-12-05T13:47:31.996Z] [HB128] resetPlayhead0 reset elapsed=660s playhead=? ct=?
+[2026-12-05T13:47:37.001Z] [HB128] resetPlayhead0 reset elapsed=665s playhead=? ct=?
+[2026-12-05T13:47:42.002Z] [HB128] resetPlayhead0 reset elapsed=670s playhead=? ct=?
+[2026-12-05T13:47:47.005Z] [HB128] resetPlayhead0 reset elapsed=675s playhead=? ct=?
+[2026-12-05T13:47:52.010Z] [HB128] resetPlayhead0 reset elapsed=680s playhead=? ct=?
+[2026-12-05T13:47:57.015Z] [HB128] resetPlayhead0 reset elapsed=685s playhead=? ct=?
+[2026-12-05T13:48:02.017Z] [HB128] resetPlayhead0 reset elapsed=690s playhead=? ct=?
+[2026-12-05T13:48:07.018Z] [HB128] resetPlayhead0 reset elapsed=695s playhead=? ct=?
+[2026-12-05T13:48:12.018Z] [HB128] resetPlayhead0 reset elapsed=700s playhead=? ct=?
+[2026-12-05T13:48:17.023Z] [HB128] resetPlayhead0 reset elapsed=706s playhead=? ct=?
+[2026-12-05T13:48:22.024Z] [HB128] resetPlayhead0 reset elapsed=711s playhead=? ct=?
+[2026-12-05T13:48:27.026Z] [HB128] resetPlayhead0 reset elapsed=716s playhead=? ct=?
+[2026-12-05T13:48:32.032Z] [HB128] resetPlayhead0 reset elapsed=721s playhead=? ct=?
+[2026-12-05T13:48:37.035Z] [HB128] resetPlayhead0 reset elapsed=726s playhead=? ct=?
+[2026-12-05T13:48:42.035Z] [HB128] resetPlayhead0 reset elapsed=731s playhead=? ct=?
+[2026-12-05T13:48:47.040Z] [HB128] resetPlayhead0 reset elapsed=736s playhead=? ct=?
+[2026-12-05T13:48:52.041Z] [HB128] resetPlayhead0 reset elapsed=741s playhead=? ct=?
+[2026-12-05T13:48:57.042Z] [HB128] resetPlayhead0 reset elapsed=746s playhead=? ct=?
+[2026-12-05T13:49:02.047Z] [HB128] resetPlayhead0 reset elapsed=751s playhead=? ct=?
+[2026-12-05T13:49:07.052Z] [HB128] resetPlayhead0 reset elapsed=756s playhead=? ct=?
+[2026-12-05T13:49:12.052Z] [HB128] resetPlayhead0 reset elapsed=761s playhead=? ct=?
+[2026-12-05T13:49:17.057Z] [HB128] resetPlayhead0 reset elapsed=766s playhead=? ct=?
+[2026-12-05T13:49:22.062Z] [HB128] resetPlayhead0 reset elapsed=771s playhead=? ct=?
+[2026-12-05T13:49:27.066Z] [HB128] resetPlayhead0 reset elapsed=776s playhead=? ct=?
+[2026-12-05T13:49:32.069Z] [HB128] resetPlayhead0 reset elapsed=781s playhead=? ct=?
+[2026-12-05T13:49:37.074Z] [HB128] resetPlayhead0 reset elapsed=786s playhead=? ct=?
+[2026-12-05T13:49:42.075Z] [HB128] resetPlayhead0 reset elapsed=791s playhead=? ct=?
+[2026-12-05T13:49:47.076Z] [HB128] resetPlayhead0 reset elapsed=796s playhead=? ct=?
+[2026-12-05T13:49:52.077Z] [HB128] resetPlayhead0 reset elapsed=801s playhead=? ct=?
+[2026-12-05T13:49:57.082Z] [HB128] resetPlayhead0 reset elapsed=806s playhead=? ct=?
+[2026-12-05T13:50:02.086Z] [HB128] resetPlayhead0 reset elapsed=811s playhead=? ct=?
+[2026-12-05T13:50:07.091Z] [HB128] resetPlayhead0 reset elapsed=816s playhead=? ct=?
+[2026-12-05T13:50:11.402Z] [webkit] HARNESS/FAIL: page.evaluate: Target page, context or browser has been closed
+[2026-12-05T13:50:11.404Z] KẾT QUẢ: CÓ FAIL — xem /tmp/t8-237-run/m4-scratch/m4-webkit-w7-report.json
+
+!!! webkit 85m4 TIMEOUT 124 — goi diag-stall (buoc 4)
+/tmp/t8-237-run/stall-webkit-85m4-timeout124-1796478617
+vite-lock-v2: ĐÃ NHẢ (thread=t8-round237 2026-12-05T13:50:17Z, giữ 906s)
+--- webkit 85m4 released 13:50:17Z release_gate_rc=0 ---
+=== webkit 86n2-hb128 lock-acquire 13:50:17Z ===
+GATE-CHECK webkit 86n2-hb128 13:50:18Z — T4 khong giu lock, load5=0.40 — acquire
+vite-lock-v2: cooldown sau nhả, chờ 14591ms trước khi lấy ticket
+vite-lock-v2: đã lấy ticket 1-1796478632699274825-24067-t8-round237 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round237 port=5490 owner_pid=7494, chờ 14s, ticket 1-1796478632699274825-24067-t8-round237)
+--- webkit 86n2-hb128 acquire exit=0 13:50:32Z ---
+=== webkit 86n2-hb128 start 13:50:32Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        7020         552          23         703         914
+Swap:           1023         426         597
+B1-TRIGGER-199: webkit 86n2-hb128 TRIGGER elapsed=125s span=120s run_len=25 via=f run=5s..125s tag=waitForPlaySync P4-lần2 playhead=0.267 ct=0.267 ts=2026-12-05T13:54:01.108Z (poll 13:54:04Z)
+FRESH-CONTENT-189: webkit 86n2-hb128 TRIGGER elapsed=125s span=120s run_len=25 via=f run=5s..125s tag=waitForPlaySync P4-lần2 playhead=0.267 ct=0.267 ts=2026-12-05T13:54:01.108Z — goi diag-stall (lan 1/2, devUrl=http://127.0.0.1:5490/) 13:54:04Z
+/tmp/t8-237-run/stall-freshcontent-webkit-86n2-hb128-1796478844
+FRESH-CONTENT-189: webkit 86n2-hb128 TRIGGER elapsed=125s span=120s run_len=25 via=f run=5s..125s tag=waitForPlaySync P4-lần2 playhead=0.267 ct=0.267 ts=2026-12-05T13:54:01.108Z — goi diag-stall (lan 2/2, devUrl=http://127.0.0.1:5490/) 13:58:05Z
+/tmp/t8-237-run/stall-freshcontent-webkit-86n2-hb128-1796479085
+--- webkit 86n2-hb128 exit=124 end 14:05:38Z live_diags=2 ---
+               total        used        free      shared  buff/cache   available
+Mem:            7934        7072         488          30         702         861
+Swap:           1023         453         570
+[2026-12-05T14:02:26.506Z] [HB128] waitForPlaySync P4-lần2 elapsed=630s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:31.510Z] [HB128] waitForPlaySync P4-lần2 elapsed=635s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:36.513Z] [HB128] waitForPlaySync P4-lần2 elapsed=640s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:41.515Z] [HB128] waitForPlaySync P4-lần2 elapsed=645s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:46.516Z] [HB128] waitForPlaySync P4-lần2 elapsed=650s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:51.521Z] [HB128] waitForPlaySync P4-lần2 elapsed=655s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:56.526Z] [HB128] waitForPlaySync P4-lần2 elapsed=660s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:01.529Z] [HB128] waitForPlaySync P4-lần2 elapsed=665s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:06.531Z] [HB128] waitForPlaySync P4-lần2 elapsed=670s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:11.535Z] [HB128] waitForPlaySync P4-lần2 elapsed=675s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:16.541Z] [HB128] waitForPlaySync P4-lần2 elapsed=680s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:21.546Z] [HB128] waitForPlaySync P4-lần2 elapsed=685s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:26.547Z] [HB128] waitForPlaySync P4-lần2 elapsed=690s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:31.551Z] [HB128] waitForPlaySync P4-lần2 elapsed=696s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:36.554Z] [HB128] waitForPlaySync P4-lần2 elapsed=701s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:41.559Z] [HB128] waitForPlaySync P4-lần2 elapsed=706s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:46.565Z] [HB128] waitForPlaySync P4-lần2 elapsed=711s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:51.569Z] [HB128] waitForPlaySync P4-lần2 elapsed=716s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:56.575Z] [HB128] waitForPlaySync P4-lần2 elapsed=721s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:01.579Z] [HB128] waitForPlaySync P4-lần2 elapsed=726s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:06.583Z] [HB128] waitForPlaySync P4-lần2 elapsed=731s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:11.587Z] [HB128] waitForPlaySync P4-lần2 elapsed=736s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:16.593Z] [HB128] waitForPlaySync P4-lần2 elapsed=741s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:21.598Z] [HB128] waitForPlaySync P4-lần2 elapsed=746s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:26.603Z] [HB128] waitForPlaySync P4-lần2 elapsed=751s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:31.607Z] [HB128] waitForPlaySync P4-lần2 elapsed=756s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:36.610Z] [HB128] waitForPlaySync P4-lần2 elapsed=761s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:41.614Z] [HB128] waitForPlaySync P4-lần2 elapsed=766s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:46.618Z] [HB128] waitForPlaySync P4-lần2 elapsed=771s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:51.621Z] [HB128] waitForPlaySync P4-lần2 elapsed=776s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:56.626Z] [HB128] waitForPlaySync P4-lần2 elapsed=781s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:01.628Z] [HB128] waitForPlaySync P4-lần2 elapsed=786s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:06.631Z] [HB128] waitForPlaySync P4-lần2 elapsed=791s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:11.637Z] [HB128] waitForPlaySync P4-lần2 elapsed=796s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:16.642Z] [HB128] waitForPlaySync P4-lần2 elapsed=801s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:21.647Z] [HB128] waitForPlaySync P4-lần2 elapsed=806s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:26.652Z] [HB128] waitForPlaySync P4-lần2 elapsed=811s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:31.657Z] [HB128] waitForPlaySync P4-lần2 elapsed=816s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:32.848Z] [webkit] HARNESS/FAIL: page.evaluate: Target page, context or browser has been closed
+[2026-12-05T14:05:32.850Z] KẾT QUẢ: CÓ FAIL — xem /tmp/t8-237-run/n2-hb128-scratch/n2-webkit-w7-report.json
+
+!!! webkit 86n2-hb128 TIMEOUT 124 — goi diag-stall (buoc 4)
+/tmp/t8-237-run/stall-webkit-86n2-hb128-timeout124-1796479538
+vite-lock-v2: ĐÃ NHẢ (thread=t8-round237 2026-12-05T14:05:39Z, giữ 907s)
+--- webkit 86n2-hb128 released 14:05:39Z release_gate_rc=0 ---
+=== PHA DOI CHUNG CHROMIUM (buoc 3 — kiem H3) ===
+=== chromium 84l10 lock-acquire 14:05:39Z ===
+GATE-CHECK chromium 84l10 14:05:39Z — T4 khong giu lock, load5=0.46 — acquire
+vite-lock-v2: cooldown sau nhả, chờ 14672ms trước khi lấy ticket
+vite-lock-v2: đã lấy ticket 1-1796479554118267170-27610-t8-round237 (prio=normal)
+vite-lock-v2: ĐÃ GIỮ (thread=t8-round237 port=5390 owner_pid=7494, chờ 15s, ticket 1-1796479554118267170-27610-t8-round237)
+--- chromium 84l10 acquire exit=0 14:05:54Z ---
+=== chromium 84l10 start 14:05:54Z ===
+               total        used        free      shared  buff/cache   available
+Mem:            7934        7180         349          31         733         753
+Swap:           1023         453         570

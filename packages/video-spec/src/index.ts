@@ -114,6 +114,24 @@ export interface Track {
    */
   volume?: number;
   /**
+   * Phase 9 đợt 212 P2 — Pan tổng của track (-1..+1, mặc định 0):
+   * -1 = hoàn toàn trái, 0 = giữa, +1 = hoàn toàn phải.
+   * Kết hợp với clip.pan bằng CỘNG rồi kẹp (xem effectivePan trong
+   * audio.ts): eff = clamp(clip.pan + track.pan, -1, +1).
+   * KHÔNG nhân: nhân với mặc định 0 sẽ xóa pan của clip
+   * (clip -0,5 × track 0 = 0), và hai giá trị âm nhân nhau đảo chiều
+   * (clip -1 × track -1 = +1 phải — sai). Preview (StereoPannerNode,
+   * equal-power) và render (FFmpeg pan) dùng cùng effectivePan.
+   */
+  pan?: number;
+  /**
+   * Phase 9 đợt 212 P2 — Solo track (mặc định false): khi ≥1 track solo,
+   * mọi track không solo bị coi như muted (cả preview lẫn render — cùng
+   * mặt nạ với muted, xem effectiveTrackMuted trong audio.ts). Solo là
+   * công tắc nghe, không xóa muted: track vừa solo vừa muted vẫn câm.
+   */
+  solo?: boolean;
+  /**
    * Ẩn track (R1-054): track không hiện trong preview và không được render.
    * Chỉ có ý nghĩa với track hình ảnh (video/text/sticker/image). Mặc định false.
    */
@@ -194,6 +212,12 @@ export interface VideoClip {
    * Render worker áp dụng sau aformat, trước volume.
    */
   audioEffects?: AudioEffects;
+  /**
+   * Phase 9 đợt 212 P2 — Pan cho tiếng kế thừa (-1..+1, mặc định 0),
+   * cùng ngữ nghĩa AudioClip.pan; kết hợp với track.pan bằng cộng-kẹp
+   * (effectivePan). Chỉ áp cho audio kế thừa, không ảnh hưởng hình.
+   */
+  pan?: number;
 }
 
 /** Clip audio trên timeline */
@@ -207,6 +231,12 @@ export interface AudioClip {
   out: number;
   /** 0..1, mặc định 1 */
   volume?: number;
+  /**
+   * Phase 9 đợt 212 P2 — Pan của clip (-1..+1, mặc định 0): -1 trái,
+   * 0 giữa, +1 phải. Kết hợp với track.pan bằng cộng-kẹp (xem effectivePan
+   * trong audio.ts). Preview: StereoPannerNode; render: filter pan (P1-212).
+   */
+  pan?: number;
   fadeIn?: number;
   fadeOut?: number;
   /** Phase 7 P3 — Đường cong fade (mặc định "linear"). Xem FadeCurve. */

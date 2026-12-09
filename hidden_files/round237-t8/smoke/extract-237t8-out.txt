@@ -1,0 +1,66 @@
+== HARNESS (tu summary) ==
+webkit 84l10: start=13:08:40Z exit=0 end=13:10:01Z live_diags=0
+webkit 85m4: start=13:10:16Z exit=0 end=13:12:38Z live_diags=0
+webkit 86n2-hb128: start=13:12:53Z exit=0 end=13:17:06Z live_diags=0
+chromium 84l10: start=13:17:21Z exit=0 end=13:18:32Z live_diags=0
+chromium 85m4: start=13:18:47Z exit=0 end=13:20:59Z live_diags=0
+chromium 86n2-hb128: start=13:21:14Z exit=0 end=13:25:07Z live_diags=0
+ALLDONE: === ALL DONE Sat Dec  5 13:25:07 UTC 2026 ec webkit: 84l10=0 85m4=0 86n2=0 ; chromium: 84l10=0 85m4=0 86n2=0 ===
+== REPORT JSON (ok/finishedAt) ==
+l10-scratch-chromium l10-webkit-loop-w1-report.json ok = True finishedAt = 2026-12-05T13:18:25.222Z
+l10-scratch l10-webkit-loop-w1-report.json ok = True finishedAt = 2026-12-05T13:34:50.145Z
+m4-scratch-chromium m4-webkit-w7-report.json ok = True finishedAt = 2026-12-05T13:20:52.221Z
+m4-scratch m4-webkit-w7-report.json ok = False finishedAt = 2026-12-05T13:50:11.402Z
+n2-hb128-scratch-chromium n2-webkit-w7-report.json ok = True finishedAt = 2026-12-05T13:25:02.843Z
+n2-hb128-scratch n2-webkit-w7-report.json ok = False finishedAt = 2026-12-05T14:05:32.848Z
+== O8 JSON stamped ==
+o8-clicktest-report-2026-12-05T14-17-00-f81f02ed-pid34695.json n = 21 ok_true = 21 run = {'stamp': '2026-12-05T14-17-00', 'bootId': 'f81f02ed', 'pid': 34695, 'file': '/tmp/t8-237-run/o8-chromium/o8-clicktest-report-2026-12-05T14-17-00-f81f02ed-pid34695.json'}
+o8w-clicktest-report-2026-12-05T14-15-06-f81f02ed-pid33999.json n = 21 ok_true = 21 run = {'stamp': '2026-12-05T14-15-06', 'bootId': 'f81f02ed', 'pid': 33999, 'file': '/tmp/t8-237-run/o8-webkit/o8w-clicktest-report-2026-12-05T14-15-06-f81f02ed-pid33999.json'}
+o8w-clicktest-report-2026-12-05T14-16-08-f81f02ed-pid34372.json n = 21 ok_true = 21 run = {'stamp': '2026-12-05T14-16-08', 'bootId': 'f81f02ed', 'pid': 34372, 'file': '/tmp/t8-237-run/o8-webkit/o8w-clicktest-report-2026-12-05T14-16-08-f81f02ed-pid34372.json'}
+== O8 log (S1 + loi) ==
+PASS: S1 -> 6 dòng
+FAIL: S1 -> 0 dòng
+HARNESS LỖI -> 0 dòng
+Target crashed -> 0 dòng
+WATCHDOG-137 -> 0 dòng
+O8 DONE 2026-12-05T14:17:51Z webkit1=0 webkit2=0 chromium=0
+== SAMPLER (ram-237t8-webkit.log + ram-237t8-chromium.log) ==
+(doc /home/hatch/workspace/repo-1/hidden_files/round237-t8/smoke/ram-237t8-webkit.log)
+(vang: /home/hatch/workspace/repo-1/hidden_files/round237-t8/smoke/ram-237t8-chromium.log)
+n=33 pinned=0 min=4837856 max=5558752 (86.3% tran) mean=5196993
+avail min=413MB max=1689MB
+balloon-max: 13:08:36Z avail=975MB mem_used=6958MB balloon_kb=5558752 1.93 1.59 1.68
+avail-min: 13:23:07Z avail=413MB mem_used=7520MB balloon_kb=5411532 2.70 2.66 2.33
+== WATCHDOG / LIVE-DIAG / KET (summary + log PHA KET — F-157-T8-7: khong hard-code 85m4) ==
+WATCHDOG-137 trong summary: 0
+LIVE-DIAG-189 trong summary: 0
+FRESH-CONTENT-189 trong summary: 4
+log 84l10: KHONG CO FILE (pha chua chay)
+log 85m4: KHONG CO FILE (pha chua chay)
+log 86n2-hb128: KHONG CO FILE (pha chua chay)
+stall dirs: ['stall-freshcontent-webkit-85m4-1796477922', 'stall-freshcontent-webkit-85m4-1796478164', 'stall-freshcontent-webkit-86n2-hb128-1796478844', 'stall-freshcontent-webkit-86n2-hb128-1796479085', 'stall-webkit-85m4-timeout124-1796478617', 'stall-webkit-86n2-hb128-timeout124-1796479538']
+== MD5 cay luc dong ==
+apps/web/src/preview.tsx 4ee77197
+apps/web/src/media.ts ac89aeb2
+apps/web/vite.config.ts ee80d093
+apps/web/scripts/clicktest-84l10-webkit-loop-w1.mjs 16e5e957
+apps/web/scripts/clicktest-85m4-webkit-w7-hb128.mjs 3fb2548b
+apps/web/scripts/clicktest-86n2-webkit-w7.mjs 628088bd
+apps/web/scripts/clicktest-86n2-webkit-w7-hb128.mjs de925614
+apps/web/scripts/clicktest-87o8-mask-track-webkit.mjs 4994b4fc
+apps/web/scripts/clicktest-87o8-mask-track-headed.mjs c8acd72e
+== WAITER (glob TAT CA log waiter — F-156-T8-4: khong hard-code 2 file) ==
+wait-gate-237t8-bootf81f02ed.log KHONG TON TAI (khong co waiter lan 1 — khong reboot giua phien)
+wait-gate-237t8.log polls: 98 | GATE-FOUND: False | WAIT-DEADLINE: False | REBOOT: False
+wait log boot moi, GATE-FOUND line (F-158-T8-3(c): pattern cu 't4=1' sai — dong GATE-FOUND ghi 't4=OK'): KHONG CO
+wait log boot moi, postboot=1 so dong: 0
+== CLEANUP (luc chay script) ==
+boot: f81f02ed | btime: 1796477142
+ps sot T8 (Xvfb :199/MiniBrowser/WebKitWebProcess + clicktest T8 — F-191-T8-3: khong grep rong 'chromium'): 0 | clicktest T8: 0
+X11 files: 0 | X11 list: 
+lock: vite-lock-v2: TRỐNG (không có lock)
+vite-lock-v2: hàng đợi:  (0 ticket + 59 cooldown)
+symlink repo: /home/hatch/workspace/repo-1/hidden_files/round224-t8/diag-stall-224t8.sh
+symlink hidden-root: /home/hatch/workspace/repo-1/hidden_files/round224-t8/diag-stall-224t8.sh
+ovsize LIMITS 236 = dot truoc (nhan DONG theo so dot hien tai — F-191-T8-2): 31391
+file size 86n2: 39194 | 86n2-hb128: 43653 | 84l10: 35917 | 85m4: 38737

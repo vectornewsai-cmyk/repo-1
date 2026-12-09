@@ -1,0 +1,1 @@
+BOOT-MISMATCH: boot hien tai f81f02ed-2eab-4fc0-800e-6e7bb7511435 btime 1796477142 != ky vong 00000000-0000-0000-0000-000000000000 btime 1 — DUNG NGAY, khong chay harness (F-226-T8-10)

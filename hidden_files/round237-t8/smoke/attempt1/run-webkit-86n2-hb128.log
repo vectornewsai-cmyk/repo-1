@@ -1,0 +1,189 @@
+[2026-12-05T13:50:34.563Z] vite dev sẵn sàng: http://127.0.0.1:5490/ (clip30: http://127.0.0.1:8990/h_h264_320x180_30s.mp4)
+[2026-12-05T13:50:44.221Z] [webkit] setup (clip 30 s): {"mediaName":"h_h264_320x180_30s.mp4","mediaKind":"video","clips":[{"trackId":"v1","clipId":"c-m4","src":"h_h264_320x180_30s.mp4","start":0,"duration":30}]}
+[2026-12-05T13:50:46.676Z] [webkit] P1: element đồng bộ sau 0.7 s (playhead=1, ct=1.2)
+[2026-12-05T13:50:49.132Z] [webkit] P1: ép ended → restart 0→1 (fired=true), gỡ ghi đè: endedNow=false; sau settle 1,5 s: restart=1, events=1
+[2026-12-05T13:50:54.133Z] [HB128] sampleFor P1-phaseA elapsed=5s n=18/100 lastCt=7.738 lastPlayhead=7.533 seeking=false
+[2026-12-05T13:50:59.134Z] [HB128] sampleFor P1-phaseA elapsed=10s n=35/100 lastCt=12.5 lastPlayhead=12.4 seeking=false
+[2026-12-05T13:51:04.134Z] [HB128] sampleFor P1-phaseA elapsed=15s n=53/100 lastCt=17.629 lastPlayhead=17.433 seeking=false
+[2026-12-05T13:51:09.134Z] [HB128] sampleFor P1-phaseA elapsed=20s n=71/100 lastCt=22.4 lastPlayhead=22.267 seeking=false
+[2026-12-05T13:51:09.447Z] [webkit] P1 PASS (không restart dư) — extraEvents=[]
+[2026-12-05T13:51:16.095Z] [HB128] sampleFor P2-phaseB elapsed=5s n=18/75 lastCt=4.467 lastPlayhead=4.4 seeking=false
+[2026-12-05T13:51:21.097Z] [HB128] sampleFor P2-phaseB elapsed=10s n=36/75 lastCt=9.467 lastPlayhead=9.4 seeking=false
+[2026-12-05T13:51:26.097Z] [HB128] sampleFor P2-phaseB elapsed=15s n=54/75 lastCt=14.611 lastPlayhead=14.467 seeking=false
+[2026-12-05T13:51:26.240Z] [webkit] P2 PASS (không restart dư) — reset lúc 2026-12-05T13:51:10.423Z (xong 672 ms), extraEvents=[]
+[2026-12-05T13:51:29.477Z] [webkit] P3: element đồng bộ sau 1.9 s (playhead=1.267, ct=1.333)
+[2026-12-05T13:51:34.594Z] [HB128] sampleFor P3-control elapsed=5s n=17/100 lastCt=6.233 lastPlayhead=6.167 seeking=false
+[2026-12-05T13:51:39.594Z] [HB128] sampleFor P3-control elapsed=10s n=35/100 lastCt=11.233 lastPlayhead=11.133 seeking=false
+[2026-12-05T13:51:44.594Z] [HB128] sampleFor P3-control elapsed=15s n=53/100 lastCt=16.367 lastPlayhead=16.3 seeking=false
+[2026-12-05T13:51:49.594Z] [HB128] sampleFor P3-control elapsed=20s n=71/100 lastCt=21.467 lastPlayhead=21.4 seeking=false
+[2026-12-05T13:51:49.846Z] [webkit] P3 PASS (0 restart — phát thường ổn định) — extraEvents=[]
+[2026-12-05T13:51:53.016Z] [webkit] P4-lần1: element đồng bộ sau 1.8 s (playhead=1.467, ct=1.6)
+[2026-12-05T13:51:55.334Z] [webkit] P4-lần1 PASS — delta=+1, hạ-cánh-về-target=true, ct=2.8, playing=true, errors=0
+[2026-12-05T13:52:01.051Z] [HB128] waitForPlaySync P4-lần2 elapsed=5s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:52:06.051Z] [HB128] waitForPlaySync P4-lần2 elapsed=10s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:52:11.052Z] [HB128] waitForPlaySync P4-lần2 elapsed=15s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:52:16.055Z] [HB128] waitForPlaySync P4-lần2 elapsed=20s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:52:21.057Z] [HB128] waitForPlaySync P4-lần2 elapsed=25s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:52:26.062Z] [HB128] waitForPlaySync P4-lần2 elapsed=30s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:52:31.065Z] [HB128] waitForPlaySync P4-lần2 elapsed=35s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:52:36.065Z] [HB128] waitForPlaySync P4-lần2 elapsed=40s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:52:41.067Z] [HB128] waitForPlaySync P4-lần2 elapsed=45s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:52:46.069Z] [HB128] waitForPlaySync P4-lần2 elapsed=50s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:52:51.072Z] [HB128] waitForPlaySync P4-lần2 elapsed=55s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:52:56.073Z] [HB128] waitForPlaySync P4-lần2 elapsed=60s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:52:58.220Z] WATCHDOG-137: evaluate im lang >60s tai waitForPlaySync-P4-lần2 — chup chan doan (khong doi verdict)
+[2026-12-05T13:52:58.341Z] WATCHDOG-137: diag script xong (xem smoke/stall-*)
+[2026-12-05T13:53:01.074Z] [HB128] waitForPlaySync P4-lần2 elapsed=65s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:53:06.075Z] [HB128] waitForPlaySync P4-lần2 elapsed=70s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:53:11.077Z] [HB128] waitForPlaySync P4-lần2 elapsed=75s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:53:16.079Z] [HB128] waitForPlaySync P4-lần2 elapsed=80s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:53:21.084Z] [HB128] waitForPlaySync P4-lần2 elapsed=85s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:53:26.086Z] [HB128] waitForPlaySync P4-lần2 elapsed=90s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:53:28.230Z] WATCHDOG-137 probe waitForPlaySync-P4-lần2: probe-1+1 TIMEOUT 30s (kenh evaluate ket cung / page JS chet)
+[2026-12-05T13:53:31.088Z] [HB128] waitForPlaySync P4-lần2 elapsed=95s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:53:36.092Z] [HB128] waitForPlaySync P4-lần2 elapsed=100s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:53:41.092Z] [HB128] waitForPlaySync P4-lần2 elapsed=105s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:53:46.097Z] [HB128] waitForPlaySync P4-lần2 elapsed=110s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:53:51.099Z] [HB128] waitForPlaySync P4-lần2 elapsed=115s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:53:56.103Z] [HB128] waitForPlaySync P4-lần2 elapsed=120s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:54:01.108Z] [HB128] waitForPlaySync P4-lần2 elapsed=125s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:54:06.110Z] [HB128] waitForPlaySync P4-lần2 elapsed=130s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:54:11.115Z] [HB128] waitForPlaySync P4-lần2 elapsed=135s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:54:16.120Z] [HB128] waitForPlaySync P4-lần2 elapsed=140s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:54:21.125Z] [HB128] waitForPlaySync P4-lần2 elapsed=145s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:54:26.129Z] [HB128] waitForPlaySync P4-lần2 elapsed=150s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:54:31.135Z] [HB128] waitForPlaySync P4-lần2 elapsed=155s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:54:36.136Z] [HB128] waitForPlaySync P4-lần2 elapsed=160s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:54:41.137Z] [HB128] waitForPlaySync P4-lần2 elapsed=165s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:54:46.142Z] [HB128] waitForPlaySync P4-lần2 elapsed=170s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:54:51.142Z] [HB128] waitForPlaySync P4-lần2 elapsed=175s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:54:56.143Z] [HB128] waitForPlaySync P4-lần2 elapsed=180s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:55:01.148Z] [HB128] waitForPlaySync P4-lần2 elapsed=185s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:55:06.151Z] [HB128] waitForPlaySync P4-lần2 elapsed=190s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:55:11.157Z] [HB128] waitForPlaySync P4-lần2 elapsed=195s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:55:16.160Z] [HB128] waitForPlaySync P4-lần2 elapsed=200s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:55:21.165Z] [HB128] waitForPlaySync P4-lần2 elapsed=205s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:55:26.167Z] [HB128] waitForPlaySync P4-lần2 elapsed=210s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:55:31.171Z] [HB128] waitForPlaySync P4-lần2 elapsed=215s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:55:36.174Z] [HB128] waitForPlaySync P4-lần2 elapsed=220s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:55:41.180Z] [HB128] waitForPlaySync P4-lần2 elapsed=225s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:55:46.184Z] [HB128] waitForPlaySync P4-lần2 elapsed=230s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:55:51.189Z] [HB128] waitForPlaySync P4-lần2 elapsed=235s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:55:56.194Z] [HB128] waitForPlaySync P4-lần2 elapsed=240s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:56:01.199Z] [HB128] waitForPlaySync P4-lần2 elapsed=245s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:56:06.201Z] [HB128] waitForPlaySync P4-lần2 elapsed=250s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:56:11.207Z] [HB128] waitForPlaySync P4-lần2 elapsed=255s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:56:16.212Z] [HB128] waitForPlaySync P4-lần2 elapsed=260s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:56:21.216Z] [HB128] waitForPlaySync P4-lần2 elapsed=265s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:56:26.222Z] [HB128] waitForPlaySync P4-lần2 elapsed=270s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:56:31.227Z] [HB128] waitForPlaySync P4-lần2 elapsed=275s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:56:36.229Z] [HB128] waitForPlaySync P4-lần2 elapsed=280s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:56:41.233Z] [HB128] waitForPlaySync P4-lần2 elapsed=285s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:56:46.235Z] [HB128] waitForPlaySync P4-lần2 elapsed=290s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:56:51.235Z] [HB128] waitForPlaySync P4-lần2 elapsed=295s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:56:56.240Z] [HB128] waitForPlaySync P4-lần2 elapsed=300s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:57:01.243Z] [HB128] waitForPlaySync P4-lần2 elapsed=305s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:57:06.244Z] [HB128] waitForPlaySync P4-lần2 elapsed=310s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:57:11.249Z] [HB128] waitForPlaySync P4-lần2 elapsed=315s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:57:16.254Z] [HB128] waitForPlaySync P4-lần2 elapsed=320s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:57:21.259Z] [HB128] waitForPlaySync P4-lần2 elapsed=325s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:57:26.263Z] [HB128] waitForPlaySync P4-lần2 elapsed=330s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:57:31.267Z] [HB128] waitForPlaySync P4-lần2 elapsed=335s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:57:36.268Z] [HB128] waitForPlaySync P4-lần2 elapsed=340s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:57:41.274Z] [HB128] waitForPlaySync P4-lần2 elapsed=345s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:57:46.276Z] [HB128] waitForPlaySync P4-lần2 elapsed=350s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:57:51.281Z] [HB128] waitForPlaySync P4-lần2 elapsed=355s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:57:56.286Z] [HB128] waitForPlaySync P4-lần2 elapsed=360s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:58:01.287Z] [HB128] waitForPlaySync P4-lần2 elapsed=365s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:58:06.290Z] [HB128] waitForPlaySync P4-lần2 elapsed=370s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:58:11.292Z] [HB128] waitForPlaySync P4-lần2 elapsed=375s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:58:16.296Z] [HB128] waitForPlaySync P4-lần2 elapsed=380s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:58:21.302Z] [HB128] waitForPlaySync P4-lần2 elapsed=385s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:58:26.307Z] [HB128] waitForPlaySync P4-lần2 elapsed=390s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:58:31.311Z] [HB128] waitForPlaySync P4-lần2 elapsed=395s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:58:36.315Z] [HB128] waitForPlaySync P4-lần2 elapsed=400s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:58:41.316Z] [HB128] waitForPlaySync P4-lần2 elapsed=405s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:58:46.321Z] [HB128] waitForPlaySync P4-lần2 elapsed=410s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:58:51.325Z] [HB128] waitForPlaySync P4-lần2 elapsed=415s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:58:56.331Z] [HB128] waitForPlaySync P4-lần2 elapsed=420s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:59:01.336Z] [HB128] waitForPlaySync P4-lần2 elapsed=425s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:59:06.338Z] [HB128] waitForPlaySync P4-lần2 elapsed=430s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:59:11.342Z] [HB128] waitForPlaySync P4-lần2 elapsed=435s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:59:16.346Z] [HB128] waitForPlaySync P4-lần2 elapsed=440s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:59:21.352Z] [HB128] waitForPlaySync P4-lần2 elapsed=445s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:59:26.357Z] [HB128] waitForPlaySync P4-lần2 elapsed=450s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:59:31.359Z] [HB128] waitForPlaySync P4-lần2 elapsed=455s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:59:36.362Z] [HB128] waitForPlaySync P4-lần2 elapsed=460s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:59:41.366Z] [HB128] waitForPlaySync P4-lần2 elapsed=465s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:59:46.372Z] [HB128] waitForPlaySync P4-lần2 elapsed=470s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:59:51.376Z] [HB128] waitForPlaySync P4-lần2 elapsed=475s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T13:59:56.382Z] [HB128] waitForPlaySync P4-lần2 elapsed=480s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:00:01.387Z] [HB128] waitForPlaySync P4-lần2 elapsed=485s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:00:06.389Z] [HB128] waitForPlaySync P4-lần2 elapsed=490s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:00:11.395Z] [HB128] waitForPlaySync P4-lần2 elapsed=495s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:00:16.399Z] [HB128] waitForPlaySync P4-lần2 elapsed=500s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:00:21.404Z] [HB128] waitForPlaySync P4-lần2 elapsed=505s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:00:26.409Z] [HB128] waitForPlaySync P4-lần2 elapsed=510s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:00:31.415Z] [HB128] waitForPlaySync P4-lần2 elapsed=515s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:00:36.418Z] [HB128] waitForPlaySync P4-lần2 elapsed=520s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:00:41.421Z] [HB128] waitForPlaySync P4-lần2 elapsed=525s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:00:46.426Z] [HB128] waitForPlaySync P4-lần2 elapsed=530s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:00:51.431Z] [HB128] waitForPlaySync P4-lần2 elapsed=535s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:00:56.436Z] [HB128] waitForPlaySync P4-lần2 elapsed=540s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:01:01.436Z] [HB128] waitForPlaySync P4-lần2 elapsed=545s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:01:06.440Z] [HB128] waitForPlaySync P4-lần2 elapsed=550s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:01:11.445Z] [HB128] waitForPlaySync P4-lần2 elapsed=555s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:01:16.445Z] [HB128] waitForPlaySync P4-lần2 elapsed=560s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:01:21.450Z] [HB128] waitForPlaySync P4-lần2 elapsed=565s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:01:26.455Z] [HB128] waitForPlaySync P4-lần2 elapsed=570s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:01:31.460Z] [HB128] waitForPlaySync P4-lần2 elapsed=575s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:01:36.464Z] [HB128] waitForPlaySync P4-lần2 elapsed=580s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:01:41.468Z] [HB128] waitForPlaySync P4-lần2 elapsed=585s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:01:46.473Z] [HB128] waitForPlaySync P4-lần2 elapsed=590s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:01:51.478Z] [HB128] waitForPlaySync P4-lần2 elapsed=595s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:01:56.484Z] [HB128] waitForPlaySync P4-lần2 elapsed=600s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:01.489Z] [HB128] waitForPlaySync P4-lần2 elapsed=605s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:06.490Z] [HB128] waitForPlaySync P4-lần2 elapsed=610s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:11.494Z] [HB128] waitForPlaySync P4-lần2 elapsed=615s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:16.499Z] [HB128] waitForPlaySync P4-lần2 elapsed=620s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:21.504Z] [HB128] waitForPlaySync P4-lần2 elapsed=625s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:26.506Z] [HB128] waitForPlaySync P4-lần2 elapsed=630s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:31.510Z] [HB128] waitForPlaySync P4-lần2 elapsed=635s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:36.513Z] [HB128] waitForPlaySync P4-lần2 elapsed=640s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:41.515Z] [HB128] waitForPlaySync P4-lần2 elapsed=645s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:46.516Z] [HB128] waitForPlaySync P4-lần2 elapsed=650s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:51.521Z] [HB128] waitForPlaySync P4-lần2 elapsed=655s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:02:56.526Z] [HB128] waitForPlaySync P4-lần2 elapsed=660s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:01.529Z] [HB128] waitForPlaySync P4-lần2 elapsed=665s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:06.531Z] [HB128] waitForPlaySync P4-lần2 elapsed=670s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:11.535Z] [HB128] waitForPlaySync P4-lần2 elapsed=675s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:16.541Z] [HB128] waitForPlaySync P4-lần2 elapsed=680s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:21.546Z] [HB128] waitForPlaySync P4-lần2 elapsed=685s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:26.547Z] [HB128] waitForPlaySync P4-lần2 elapsed=690s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:31.551Z] [HB128] waitForPlaySync P4-lần2 elapsed=696s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:36.554Z] [HB128] waitForPlaySync P4-lần2 elapsed=701s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:41.559Z] [HB128] waitForPlaySync P4-lần2 elapsed=706s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:46.565Z] [HB128] waitForPlaySync P4-lần2 elapsed=711s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:51.569Z] [HB128] waitForPlaySync P4-lần2 elapsed=716s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:03:56.575Z] [HB128] waitForPlaySync P4-lần2 elapsed=721s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:01.579Z] [HB128] waitForPlaySync P4-lần2 elapsed=726s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:06.583Z] [HB128] waitForPlaySync P4-lần2 elapsed=731s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:11.587Z] [HB128] waitForPlaySync P4-lần2 elapsed=736s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:16.593Z] [HB128] waitForPlaySync P4-lần2 elapsed=741s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:21.598Z] [HB128] waitForPlaySync P4-lần2 elapsed=746s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:26.603Z] [HB128] waitForPlaySync P4-lần2 elapsed=751s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:31.607Z] [HB128] waitForPlaySync P4-lần2 elapsed=756s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:36.610Z] [HB128] waitForPlaySync P4-lần2 elapsed=761s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:41.614Z] [HB128] waitForPlaySync P4-lần2 elapsed=766s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:46.618Z] [HB128] waitForPlaySync P4-lần2 elapsed=771s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:51.621Z] [HB128] waitForPlaySync P4-lần2 elapsed=776s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:04:56.626Z] [HB128] waitForPlaySync P4-lần2 elapsed=781s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:01.628Z] [HB128] waitForPlaySync P4-lần2 elapsed=786s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:06.631Z] [HB128] waitForPlaySync P4-lần2 elapsed=791s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:11.637Z] [HB128] waitForPlaySync P4-lần2 elapsed=796s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:16.642Z] [HB128] waitForPlaySync P4-lần2 elapsed=801s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:21.647Z] [HB128] waitForPlaySync P4-lần2 elapsed=806s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:26.652Z] [HB128] waitForPlaySync P4-lần2 elapsed=811s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:31.657Z] [HB128] waitForPlaySync P4-lần2 elapsed=816s resets=0 playhead=0.267 ct=0.267 paused=false seeking=false playing=true
+[2026-12-05T14:05:32.848Z] [webkit] HARNESS/FAIL: page.evaluate: Target page, context or browser has been closed
+[2026-12-05T14:05:32.850Z] KẾT QUẢ: CÓ FAIL — xem /tmp/t8-237-run/n2-hb128-scratch/n2-webkit-w7-report.json

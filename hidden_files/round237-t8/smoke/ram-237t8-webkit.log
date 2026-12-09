@@ -1,0 +1,35 @@
+# ts avail mem_used balloon_kb load1 load5 load15 (Balloon: cot them dot 137, GIU NGUYEN dot 140; swap_used doi ten mem_used — label cu sai tu dot 128)
+13:08:36Z avail=975MB mem_used=6958MB balloon_kb=5558752 1.93 1.59 1.68
+13:09:06Z avail=1147MB mem_used=6786MB balloon_kb=4837856 2.30 1.71 1.72
+13:09:36Z avail=1069MB mem_used=6864MB balloon_kb=4888008 2.12 1.73 1.73
+13:10:06Z avail=1586MB mem_used=6347MB balloon_kb=4934884 2.12 1.75 1.74
+13:10:36Z avail=1005MB mem_used=6929MB balloon_kb=5047824 2.29 1.83 1.76
+13:11:06Z avail=902MB mem_used=7031MB balloon_kb=5091884 3.60 2.17 1.88
+13:11:37Z avail=843MB mem_used=7090MB balloon_kb=5171764 3.79 2.36 1.95
+13:12:07Z avail=1180MB mem_used=6753MB balloon_kb=4909620 4.01 2.56 2.03
+13:12:37Z avail=1242MB mem_used=6691MB balloon_kb=4960584 3.56 2.59 2.06
+13:13:07Z avail=906MB mem_used=7027MB balloon_kb=5041172 3.83 2.71 2.12
+13:13:37Z avail=935MB mem_used=6998MB balloon_kb=5078220 3.17 2.66 2.12
+13:14:07Z avail=715MB mem_used=7219MB balloon_kb=5159840 3.35 2.73 2.15
+13:14:37Z avail=761MB mem_used=7173MB balloon_kb=5197880 3.51 2.82 2.20
+13:15:07Z avail=795MB mem_used=7138MB balloon_kb=5279876 3.66 2.92 2.25
+13:15:37Z avail=806MB mem_used=7127MB balloon_kb=5320744 2.97 2.82 2.24
+13:16:07Z avail=720MB mem_used=7213MB balloon_kb=5395952 2.27 2.66 2.21
+13:16:37Z avail=697MB mem_used=7237MB balloon_kb=5432320 1.77 2.50 2.17
+=== CHROMIUM PHASE start 13:17:06Z ===
+13:17:07Z avail=1098MB mem_used=6835MB balloon_kb=5516848 1.71 2.41 2.14
+13:17:37Z avail=731MB mem_used=7202MB balloon_kb=5134064 1.98 2.39 2.14
+13:18:07Z avail=1018MB mem_used=6915MB balloon_kb=4871920 2.59 2.49 2.19
+13:18:37Z avail=1689MB mem_used=6245MB balloon_kb=4990172 2.13 2.39 2.16
+13:19:07Z avail=887MB mem_used=7047MB balloon_kb=5037776 2.03 2.34 2.15
+13:19:37Z avail=818MB mem_used=7116MB balloon_kb=5082140 2.07 2.32 2.15
+13:20:07Z avail=717MB mem_used=7217MB balloon_kb=5165892 2.78 2.47 2.21
+13:20:37Z avail=607MB mem_used=7326MB balloon_kb=5206488 2.66 2.47 2.22
+13:21:07Z avail=1377MB mem_used=6556MB balloon_kb=5304652 2.32 2.41 2.20
+13:21:37Z avail=714MB mem_used=7219MB balloon_kb=5285928 3.44 2.67 2.30
+13:22:07Z avail=550MB mem_used=7383MB balloon_kb=5321268 3.44 2.75 2.33
+13:22:37Z avail=503MB mem_used=7430MB balloon_kb=5344672 2.95 2.69 2.33
+13:23:07Z avail=413MB mem_used=7520MB balloon_kb=5411532 2.70 2.66 2.33
+13:23:37Z avail=524MB mem_used=7409MB balloon_kb=5445744 2.16 2.53 2.29
+13:24:07Z avail=477MB mem_used=7456MB balloon_kb=5519356 2.12 2.49 2.29
+13:24:37Z avail=423MB mem_used=7510MB balloon_kb=5555148 1.92 2.41 2.27

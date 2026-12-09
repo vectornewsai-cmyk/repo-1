@@ -1,0 +1,21 @@
+PASS W0 webkit bootcheck block trich dung (co BOOT-MISMATCH + BOOT-CHECK-OK)
+PASS C0 chromium bootcheck block trich dung
+BOOT-MISMATCH: boot hien tai d41699ba-d4d8-48df-bc43-8e76beb67bc0 btime 1796462986 != ky vong 00000000-0000-0000-0000-000000000000 btime 1 — DUNG NGAY, khong chay harness (F-226-T8-10)
+PASS W1 webkit bootcheck sai boot -> exit 1 + BOOT-MISMATCH
+BOOT-CHECK-OK: boot d41699ba-d4d8-48df-bc43-8e76beb67bc0 btime 1796462986 khop ky vong (F-226-T8-10)
+PASS W2 webkit bootcheck dung boot mới -> exit 0 + BOOT-CHECK-OK
+BOOT-MISMATCH: boot hien tai d41699ba-d4d8-48df-bc43-8e76beb67bc0 btime 1796462986 != ky vong d41699ba-d4d8-48df-bc43-8e76beb67bc0 btime 1 — DUNG NGAY, khong chay harness (F-226-T8-10)
+PASS W3 webkit bootcheck sai btime -> exit 1 + BOOT-MISMATCH
+BOOT-MISMATCH: boot hien tai d41699ba-d4d8-48df-bc43-8e76beb67bc0 btime 1796462986 != ky vong 00000000-0000-0000-0000-000000000000 btime 1 — DUNG NGAY, khong chay harness (F-226-T8-10)
+PASS C1 chromium bootcheck sai boot -> exit 1 + BOOT-MISMATCH
+BOOT-CHECK-OK: boot d41699ba-d4d8-48df-bc43-8e76beb67bc0 btime 1796462986 khop ky vong (F-226-T8-10)
+PASS C2 chromium bootcheck dung boot mới -> exit 0 + BOOT-CHECK-OK
+PASS G1 waiter .done ten doi dang (round236-t4) -> GATE-MET exit 0
+PASS G2 waiter .done ten cu (round236-t4/.done) -> GATE-MET exit 0
+PASS G3 waiter .done chi o docs/ -> GATE-MET exit 0
+PASS G4 waiter thieu POSTBOOT -> GATE-NOT-MET exit 1
+PASS G5 waiter W1 hien: KHONG ghi file, buffer ra stdout, exit 0
+PASS H1 gate-check marker vang -> exit 0 PASS 2/2
+PASS M1a marker_gate tra 0 khi extra vang
+PASS M1b marker_gate tra 1 khi extra hien (MARKER-HOLD dung)
+=== TONG: 15 PASS / 0 FAIL / 0 SKIP ===
