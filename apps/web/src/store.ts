@@ -149,8 +149,10 @@ import {
   deleteSpecAdjustmentLayer as deleteSpecAdjustmentLayerPure,
   listNestedClips as listNestedClipsPure,
   moveAdjustmentLayer as moveAdjustmentLayerPure,
+  moveNestedDeepInnerClips as moveNestedDeepInnerClipsPure,
   nestClips as nestClipsPure,
   nestedSplitOffset as nestedSplitOffsetPure,
+  resolveDrillView as resolveDrillViewPure,
   setNestedClipBoundary as setNestedClipBoundaryPure,
   splitNestedClip as splitNestedClipPure,
   splitNestedDeepInnerClip as splitNestedDeepInnerClipPure,
@@ -166,6 +168,7 @@ import {
   type NestedDeepIntermediatePatch,
   type NestedDeepPatch,
   type TwoLevelCheck,
+  type DrillStep,
   type NestedInnerPatch,
   type SpecAdjustmentPatch,
   type SpecAdjustmentScope,
@@ -516,6 +519,20 @@ interface EditorState {
   enhancePreviewEnabled: boolean;
   pxPerSec: number;
   selection: Selection[];
+  /**
+   * Đợt 241 P1 — drill-in timeline: chuỗi nested đang mở (ngoài → trong);
+   * rỗng = timeline tầng ngoài. Đổi project thì reset [] (xem
+   * replaceProject).
+   */
+  drillPath: DrillStep[];
+  /** Mở 1 nested clip (thêm 1 bước drill); bước không hợp lệ thì bỏ qua. */
+  enterDrill: (hostTrackId: string, nestedId: string) => void;
+  /** Đóng 1 cấp drill (về tầng cha). */
+  exitDrill: () => void;
+  /** Về đúng cấp level (0 = tầng ngoài, n = mở tới bước thứ n). */
+  drillToLevel: (level: number) => void;
+  /** Thoát hết drill, về timeline tầng ngoài. */
+  exitDrillAll: () => void;
   ready: boolean;
 
   setPlayhead: (t: number) => void;
@@ -708,7 +725,15 @@ interface EditorState {
    * G2 đã chết; chuỗi error nay chỉ là thông báo hiển thị). Các lỗi
    * khác (không tìm thấy, track khóa, guard nguồn cha) giữ hành vi cũ:
    * ok:false, không reason, không toast — panel báo lỗi chung. */
-  updateNestedDeepInnerClip: (hostTrackId: string, topId: string, chainIds: string[], innerTrackId: string, innerClipId: string, patch: NestedDeepPatch) => { ok: boolean; curveDropped: number; reason?: string; reasonKey?: string; twoLevelCheck?: TwoLevelCheck };
+  updateNestedDeepInnerClip: (hostTrackId: string, topId: string, chainIds: string[], innerTrackId: string, innerClipId: string, patch: NestedDeepPatch, opts?: { mergeKey?: string }) => { ok: boolean; curveDropped: number; reason?: string; reasonKey?: string; twoLevelCheck?: TwoLevelCheck };
+  /** Đợt 242 P1 — kéo NHÓM clip lá khi drill-in (đóng nợ phase 2):
+   * dời nhiều lá cùng một delta (giữ offset tương đối) qua hàm thuần
+   * moveNestedDeepInnerClips. items dùng MoveItem (trackId/clipId là
+   * track/clip CON trong drill view). 1 bước undo (mergeKey nhóm +
+   * beginHistoryGroup của lần kéo). Bị chặn → ok:false, spec không đổi
+   * (nguyên tử — cả nhóm đứng yên); cổng hai tầng thì trả thêm
+   * twoLevelCheck + reason đã dịch + toast như hàm đơn. */
+  moveNestedDeepInnerClipsBy: (hostTrackId: string, topId: string, chainIds: string[], items: MoveItem[], dxSec: number) => { ok: boolean; curveDropped: number; reason?: string; reasonKey?: string; twoLevelCheck?: TwoLevelCheck };
   /** Đợt 25 I3: sửa vị trí (start/duration) của 1 nested TRUNG GIAN ở
    * cấp sâu (parentChainIds = chain tới tầng chứa trực tiếp đích, xem
    * hàm thuần). 1 bước undo. Bị chặn (chain sai, hình học sai, guard
@@ -901,6 +926,7 @@ export const useStore = create<EditorState>()((set, get) => {
   enhancePreviewEnabled: true,
   pxPerSec: 60,
   selection: [],
+  drillPath: [],
   clipboardSize: 0,
   ready: false,
   missingAssets: null,
@@ -955,6 +981,30 @@ export const useStore = create<EditorState>()((set, get) => {
   setZoom: (px) => set({ pxPerSec: clamp(px, 8, 240) }),
 
   select: (sel) => set({ selection: sel ? [sel] : [] }),
+
+  // ---- Drill-in timeline (Đợt 241 P1) ----
+  enterDrill: (hostTrackId, nestedId) => {
+    const st = get();
+    const next = [...st.drillPath, { hostTrackId, nestedId }];
+    // Bước không hợp lệ (nested đã xóa/đổi) thì bỏ qua, giữ nguyên tầng.
+    if (!resolveDrillViewPure(st.spec, next)) return;
+    set({ drillPath: next, selection: [] });
+  },
+  exitDrill: () => {
+    const st = get();
+    if (st.drillPath.length === 0) return;
+    set({ drillPath: st.drillPath.slice(0, -1), selection: [] });
+  },
+  drillToLevel: (level) => {
+    const st = get();
+    const clamped = Math.max(0, Math.min(level, st.drillPath.length));
+    if (clamped === st.drillPath.length) return;
+    set({ drillPath: st.drillPath.slice(0, clamped), selection: [] });
+  },
+  exitDrillAll: () => {
+    if (get().drillPath.length === 0) return;
+    set({ drillPath: [], selection: [] });
+  },
 
   selectMany: (sels) => set({ selection: dedupeSelections(sels) }),
 
@@ -2726,7 +2776,7 @@ export const useStore = create<EditorState>()((set, get) => {
     return { ok: true, curveDropped: res.curveDropped ?? 0 };
   },
 
-  updateNestedDeepInnerClip: (hostTrackId, topId, chainIds, innerTrackId, innerClipId, patch) => {
+  updateNestedDeepInnerClip: (hostTrackId, topId, chainIds, innerTrackId, innerClipId, patch, opts) => {
     const res = updateNestedDeepInnerClipPure(get().spec, hostTrackId, topId, chainIds, innerTrackId, innerClipId, patch);
     if ("error" in res) {
       // Đợt 24 H2 — nhận diện nhánh bị chặn từ check object hàm thuần
@@ -2765,6 +2815,57 @@ export const useStore = create<EditorState>()((set, get) => {
     execCommand(
       {
         label: i18nT("timeline.histEditDeepChild"),
+        // Đợt 241 P1: mergeKey tùy chọn để kéo chuột (vd: kéo chữ trong
+        // nested) gộp thành 1 entry undo như patchTextStyle; không truyền
+        // thì hành vi cũ (mỗi lần gọi 1 entry).
+        ...(opts?.mergeKey ? { mergeKey: opts.mergeKey } : {}),
+        apply: () => res.spec,
+      },
+      get().selection,
+    );
+    return { ok: true, curveDropped: res.curveDropped ?? 0 };
+  },
+
+  // Đợt 242 P1 — kéo NHÓM clip lá khi drill-in (xem interface):
+  // cùng delta cho cả nhóm, nguyên tử (hàm thuần trả error → không
+  // execCommand, spec giữ nguyên). Label undo: nhóm (> 1 clip) dùng
+  // key riêng nested.histMoveGroupDeep, 1 clip dùng lại key của hàm đơn
+  // để lịch sử undo của kéo đơn trong drill không đổi so với đợt 241.
+  moveNestedDeepInnerClipsBy: (hostTrackId, topId, chainIds, items, dxSec) => {
+    const fps = get().spec.meta.fps;
+    const res = moveNestedDeepInnerClipsPure(
+      get().spec, hostTrackId, topId, chainIds,
+      items.map((m) => ({ innerTrackId: m.trackId, innerClipId: m.clipId, origStart: m.origStart })),
+      dxSec,
+      (t) => snapToFrame(t, fps),
+    );
+    if ("error" in res) {
+      if (res.twoLevelCheck) {
+        const translated = translateTwoLevelCheck(i18nT, res.twoLevelCheck);
+        const topClip = get().spec.tracks
+          .find((t) => t.id === hostTrackId)
+          ?.clips.find((c) => c.id === topId);
+        const topName =
+          (topClip as unknown as { name?: string } | undefined)?.name ?? topId;
+        const msg = i18nT("nested.deepLeafTwoLevel", {
+          name: topName,
+          reason: translated,
+        });
+        pushToast(msg, "error");
+        return {
+          ok: false,
+          curveDropped: 0,
+          reason: msg,
+          reasonKey: twoLevelReasonCodeKey(res.twoLevelCheck.reasonCode) ?? undefined,
+          twoLevelCheck: res.twoLevelCheck,
+        };
+      }
+      return { ok: false, curveDropped: 0 };
+    }
+    execCommand(
+      {
+        label: items.length > 1 ? i18nT("nested.histMoveGroupDeep") : i18nT("timeline.histEditDeepChild"),
+        mergeKey: `movesel-nested:${topId}:${items.map((m) => m.clipId).sort().join(",")}`,
         apply: () => res.spec,
       },
       get().selection,
@@ -3068,6 +3169,7 @@ export const useStore = create<EditorState>()((set, get) => {
           playhead: 0,
           playing: false,
           selection: [],
+          drillPath: [],
           ready: true,
           clipboardSize: 0,
         });
@@ -3124,6 +3226,7 @@ export const useStore = create<EditorState>()((set, get) => {
       playhead: 0,
       playing: false,
       selection: [],
+      drillPath: [],
       ready: true,
       clipboardSize: 0,
     });
@@ -3149,6 +3252,7 @@ export const useStore = create<EditorState>()((set, get) => {
       playhead: 0,
       playing: false,
       selection: [],
+      drillPath: [], // Đợt 241 P1: đổi project → drill cũ không còn ý nghĩa
       ready: true,
       missingAssets: null, // reset; caller gọi checkMissingMedia() sau
       clipboardSize: 0,

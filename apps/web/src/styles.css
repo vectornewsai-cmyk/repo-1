@@ -673,6 +673,83 @@ input[type="color"] {
   color: var(--muted);
 }
 
+/* Đợt 212 P2: khối stereo của MixerMeter (2 hàng L/R xếp dọc) */
+.mixer-meter-stereo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.mixer-meter-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mixer-meter-chan {
+  font-size: 10px;
+  color: var(--muted);
+  width: 8px;
+}
+
+/* Đợt 212 P2: MixerPanel per-track trong Inspector */
+.mixer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mixer-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 8px;
+}
+.mixer-row:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+.mixer-row-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mixer-row-label {
+  font-size: 12px;
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mixer-row-meter {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.mixer-row-meter-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #34d399 0%, #fbbf24 70%, #f87171 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.mixer-row-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.mixer-row-ctrl span {
+  min-width: 74px;
+}
+.mixer-row-ctrl input[type="range"] {
+  flex: 1;
+  min-width: 0;
+}
+
 /* Phase 9: marker trên ruler + panel sửa marker */
 .tl-marker {
   position: absolute;
