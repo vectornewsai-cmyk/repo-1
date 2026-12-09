@@ -1,0 +1,12 @@
+T7-215 DONE — 16:36Z 29/11/2026
+Verdict: run 225 SUCCEEDED 14:35:03Z (eid 12296; chuỗi SUCCEEDED đề xuất 1 → 2); CA #45 TÍNH (đề xuất — cf CUỐI 89 s / cf GỐC 10.752 s, cả hai ≥ 60, robust); họ CA cộng dồn 40 → 41 = 25S/11T/5F (cửa sổ 38); mẫu claimed-viết-lại-sát-finished LẦN THỨ BA LIÊN TIẾP — parent xem lại định nghĩa CA (F-215-T7-1)
+Run 226 RUNNING; dispatch +0 s (lần thứ hai liên tiếp đúng giờ tuyệt đối); claimed 1795962951 (snapshot cho T7-216); gen post-#152 cron_boot_bfc7488e
+Boot #152 MỚI (btime 14:30:32Z; #151 chết sau 2h03m07s); (m) #151 FINAL = 0 (đề xuất) — T7 đối chiếu độc lập KHỚP T2-215 TỪNG SỐ (envelope trần kết luận, biên ≥0,963 s); n 71/81 → 71/82 ĐIỀU KIỆN; (m) #56 GIỮ 222; POSTBOOT #151/#152 đều CÓ cờ
+Slot: HB 5/5 (5× −316), DR 2/2, FP 2/2 — đề xuất chuỗi lành 10 → 11; FP-21/FP-22 mỗi cái 1 run (không trùng như FP-18 đợt 214)
+Max gap 1.579,834 s (HB → FP-22, dưới ngưỡng 1.580 s chỉ 0,166 s — bằng hệt đợt 214, lần thứ 6 liên tiếp chạm ngưỡng); 0 lặng thật; 0 OUTAGE mới; tổng lặng 29/11 UTC = 0 s
+W1: CÓ VI PHẠM THẬT — F-215-T2-2 (LIMITS T2-215 v1 ghi trong W1c) + F-215-T4-1 (Chrome P3 trong W1a) + F-215-T4-2 (hole-recheck T2 pha nặng trong W1b) — đề xuất cả ba VI PHẠM NHẸ, chuỗi 0 vi phạm 1 → 0; T7: 0 lần ghi trong cửa (kiểm W1-ACTIVE vắng trước mọi lần ghi; LIMITS/.done/paths viết sau W1c đóng 16:00:39Z)
+Yên #83: 1/1 HỢP LỆ (T4-215, attempt3) — chuỗi 0 lượt hợp lệ ĐỨT
+LIMITS: ~/workspace/repo-1/docs/PHASE9_ROUND215_T7_LIMITS.md (35.620 B, md5 778dc72ed59605e8315fdfba2149353b)
+Appendix: hidden_files/round215-t7/appendix215.py → appendix215.txt (101 assert, 0 FAIL)
+Paths: ~/workspace/repo-1-push/paths-loop/phase9-round215-t7-scheduler.txt (2 entry)
+.done viết SAU KHI LIMITS đóng băng.

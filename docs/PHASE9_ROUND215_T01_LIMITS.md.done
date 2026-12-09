@@ -1,0 +1,10 @@
+# .done — T01 đợt 215 (survey boot #151 + #152 + GAP §142)
+
+- LIMITS: docs/PHASE9_ROUND215_T01_LIMITS.md — 22.074 B, md5 ba4376a5 (đóng băng 15:21Z, đủ §1–§6, kết thúc bằng verdict; kiểm đủ § trước khi ghi .done này — bài học P3-214 cắt cụt file).
+- GAP: PHASE9_GAP_ANALYSIS.md 2.739 dòng / 1.383.671 B / 123c0ffa → 2.748 dòng / 1.401.691 B / 6e70264d (§142 dòng 2740, +9 dòng, +18.020 B; tổng mục ## §: 74 → 75).
+- Verdict: ĐỀ XUẤT XÁC NHẬN boot #151 (24427582, btime 12:27:25Z — POSTBOOT CÓ cờ, log md5 22b7ec00 byte-identical); boot #152 (e8612c45, btime 14:30:32Z) ĐỦ ĐIỀU KIỆN XÁC NHẬN theo tiền lệ #150 (POSTBOOT CÓ cờ, log md5 f1b247fc byte-identical) — parent quyết ở (e)-215. Marker: #151 → 97 → 98; #152 → 98 → 99 nếu xác nhận cả hai.
+- Gap #150 → #151 = 6.848 s (1h54m08s); gap #151 → #152 = 7.387 s (2h03m07s).
+- (m) #151 RAW = 0 (theo (f)-214) — FINAL thuộc T2-215; T01 KHÔNG phân loại.
+- W1: 0 vi phạm (7 lần kiểm gate tươi, lần cuối 15:23:17Z trước khi ghi .done này — W1-ACTIVE vắng, windows.md T4-215 chưa liệt kê cửa nào).
+- Đóng cờ ~15:23Z 29/11/2026, trong hạn cờ (~17:00Z) và hạn cứng (17:35:51Z).
+- KHÔNG sửa aggregate/MEMORY.md/AGENTS.md/nhật ký ngày. KHÔNG PUSH. KHÔNG release/tag.

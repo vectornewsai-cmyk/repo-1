@@ -1,0 +1,12 @@
+T7-214 DONE — 14:13Z 29/11/2026
+Verdict: run 224 SUCCEEDED 11:15:54Z (chuỗi SUCCEEDED 0 → 1); CA #44 đề xuất KHÔNG TÍNH (cf CUỐI 37 s vs cf GỐC 8.650 s — hai cách đọc trái ngược lần thứ hai liên tiếp); họ CA GIỮ 40 = 24S/11T/5F (cửa sổ 38)
+Run 225 RUNNING; dispatch +0 s (lần đầu đúng giờ kể từ run 217); requeue sau #151 +3.148 s, claimed KHÔNG viết lại (1795952151, snapshot cho T7-215)
+Boot #151 MỚI (btime 12:27:25Z; #150 chết sau 1h54m08s); (m) #151 THÔ = 0 (+54,273/+54,431/+54,588); POSTBOOT #150/#151 đều CÓ cờ
+(m) FINAL: #149 = 1 + #150 = 1 (T2-214) — T7 đối chiếu độc lập KHỚP TỪNG SỐ (envelope #149 không đủ kết luận, lần đầu tiên; fresh #149/#150 đều trong); n 69/79 → 71/81 ĐIỀU KIỆN; (m) #56 GIỮ 222
+Slot: HB 6/6 (6× −316), DR 3/3, FP 3/3 — đề xuất chuỗi lành 9 → 10; FP-18 chạy trùng 2 lần (lần đầu tiên)
+Max gap 1.579,834 s (HB → FP-20, dưới ngưỡng 1.580 s chỉ 0,166 s — lần thứ 5 liên tiếp chạm ngưỡng); 0 lặng thật; 0 OUTAGE mới; tổng lặng 29/11 UTC = 0 s
+W1: 0 lần ghi trong cửa (kiểm W1-ACTIVE vắng trước mọi lần ghi; LIMITS/.done/paths viết sau W1c đóng 12:15:59Z)
+LIMITS: ~/workspace/repo-1/docs/PHASE9_ROUND214_T7_LIMITS.md (35.484 B, md5 91ac76740436fb7397ed905098ef9e6a)
+Appendix: hidden_files/round214-t7/appendix214.py → appendix214.txt (94 assert, 0 FAIL)
+Paths: ~/workspace/repo-1-push/paths-loop/phase9-round214-t7-scheduler.txt (2 entry)
+.done viết SAU KHI LIMITS đóng băng.

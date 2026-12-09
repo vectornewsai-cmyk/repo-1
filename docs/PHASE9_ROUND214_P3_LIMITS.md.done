@@ -1,0 +1,7 @@
+P3-214 DONE
+LIMITS: docs/PHASE9_ROUND214_P3_LIMITS.md (26.881 B, md5 74818d1898bd6ba692456e45a539f1cb)
+Cờ: 13:04Z 29/11/2026. Verdict: CHẤP NHẬN CÓ ĐIỀU KIỆN.
+J15 live: 30/30 rebuild pha 1 bao phủ, 0 trượt, 0 leo thang. Offline 0/108, biên 3,391 s.
+RMS=0 (A)=1 mẫu đơn tại rebuild (pass d), (B)=0. PFR 0/79. Drift: 1/5 ĐẠT ngưỡng thử ≤15 (pass a, 13 cụm).
+Reboot giữa đợt 12:27:25Z: boot #150 → #151 (POSTBOOT #151 có cờ, poll0 12:32:55Z, md5 22b7ec00).
+ĐÓNG BĂNG LẠI 13:04Z: bản 12:55Z (18.272 B, md5 aea4a065d3e4cec7ba0b63fda6a85764) bị cắt mất ~3.881 ký tự cuối khi ghi (§10 thiếu đuôi + thiếu §11–§14) — đã sửa đầy đủ + bổ sung xác minh reboot theo nhiệm vụ điều phối. Bản này mới là bản đầy đủ (§1–§14, 184 dòng).

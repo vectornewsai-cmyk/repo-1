@@ -1,0 +1,6 @@
+T4-218 CLOSED 2026-11-30T03:49Z (flag ~05:00Z, hard 05:35:51Z)
+Yen #86: 0/1 HOP LE (het ngan sach 3/3). att1 #157 20/20 exit 0 median 84,0 ms LOP B VI PHAM (B1+B2); att2 #157 16/20 exit 2 (wedged sau pass 16) median 57,5 ms LOP B VI PHAM (B1+B2); att3 #158 20/20 exit 0 median 83,0 ms LOP B VI PHAM (B1+B2).
+Chuoi 0 luot hop le LAP LAI lan thu 3 (#84->#85->#86). P3' GIU 60 luot. Chuoi median GIU n=55, mean 47,8818. Labellag (b) 0 occ GIU 0 (de xuat); lag5 0 event ca 3 attempt. Seq [252] att2 COVERED 1/1 nhung KHONG cong vao so (fail-closed — so att3-215 van la co so cho 219).
+W1: de xuat 6 VI PHAM NHE (F-218-T4-3 T01 LIMITS+.done/W1a; F-218-T4-4 x2 P1 W1a+W1b; F-218-T4-5 T2 drift/phi/eperm/W1a; F-218-T4-6 x2 T5 LIMITS/W1b + T7 LIMITS/W1b). KHONG TINH: F-218-T4-15 (vite-lock cua chinh T4 + lists-158 cua T5 trong W1c), F-218-T4-17 (P3/P4 node test luc W1a mo). T9/P3/P4/T8-218 chua dong luc T4 dong (B2 #29 + live-check #37 xem LIMITS T9-218).
+F-218-T4-1 runtime restart giet poller+watcher (~03:07Z, respawn, khong mat attempt). F-218-T4-2 reboot #157->#158 giua att2 va att3 (btime #158 03:06:40Z); att3 chay tren #158 sau replay #158 + POSTBOOT #158.
+LIMITS: docs/PHASE9_ROUND218_T4_LIMITS.md 38984 B / md5 dffae4aa539fd77e22a4882dbc6d66eb (dong bang truoc .done). Paths: repo-1-push/paths-loop/phase9-round218-t4-quiet.txt.

@@ -1,0 +1,13 @@
+PHASE9_ROUND218_LIMITS.md.done — T10-218b (làm lại sau timeout của T10-218)
+Aggregate: docs/PHASE9_ROUND218_LIMITS.md — 59777 B / md5 15df5f816deee4e7629c9ade9a5006ac (đóng băng 06:30:10Z)
+Đóng: 2026-11-30 06:33Z — MUỘN ~57 phút so với hạn cứng 05:35:51Z (tiền lệ đợt 207/211/212: đóng muộn vẫn đóng, ghi rõ trong .done).
+T10-218 timeout 05:36:23Z (32 s sau hạn cứng, chưa viết aggregate). T10-218b do parent spawn trực tiếp lượt handoff 12:35 +07 (run 231) làm lại.
+Bản aggregate trùng lặp (93.892 B / c8470752, viết dở tới §13, không có §14) do closer trùng lặp (lượt cron 12:35 +07, run 3c2d601b, agent d2773732) đã bị thay thế hoàn toàn bằng bản này (viết mới từ 12 LIMITS); parent dừng lượt cron đó ~05:55Z, closer trùng lặp bị interrupted 05:55:23Z.
+Số đếm (3 phương pháp khớp từng số; kiểm lại bằng t10b-218-count.py sau khi viết file closing): đợt 218 = 13/36/36/35; lũy kế 111–218 = 1.134/2.438/2.050/1.847; chờ push 204–218 = 197/510/466/440; tổng 1–218 = 1.782/8.308/4.830/4.830.
+(Trước khi cộng file closing: đợt 218 = 12/30/30/29; lũy kế 111–218 = 1.133/2.432/2.044/1.841; chờ push 204–218 = 196/504/460/434; tổng 1–218 = 1.781/8.302/4.824/4.824. File closing cộng +1 batch / +6 entry / +6 path / +6 new.)
+12/12 cờ đóng (P1 03:13:33Z, P2 03:14:16Z, P3 04:29:11Z, P4 04:34:27Z, T01 02:54:08Z, T2 03:33:32Z, T4 03:48:39Z, T5 03:21:14Z, T56 04:22:57Z, T7 03:08:45Z, T8 04:36:00Z, T9 05:22:26Z).
+GAP 2.790 dòng / 1.443.190 B / acbdfe60 — khớp từng số với .done của T01-218 (§144 dòng 2769 theo aggregate-216 bản parent; §145 dòng 2782 theo aggregate-217 bản parent).
+Aggregate-217 bản parent tái kiểm: 91.085 B / 5110d282 — KHÔNG ĐỔI.
+§14.1 = 26 bullet (đếm bằng grep, 0 gộp dòng). §14.2 ĐỂ TRỐNG hoàn toàn cho parent (dòng cuối aggregate, tiêu đề đúng, đúng 1 §14.2).
+Boot #159 MỚI (btime 05:06:48Z, boot_id 80187a4a) — T10-218b tự kiểm độc lập trên đĩa hai lần (05:55:35Z, 06:00:38Z); không luồng nào ghi nhận; F-218-T9-11: T9-218 ghi "#158 vẫn sống lúc đóng" là SAI.
+KHÔNG PUSH. KHÔNG viết §14.2. KHÔNG sửa aggregate-217, MEMORY.md, AGENTS.md.

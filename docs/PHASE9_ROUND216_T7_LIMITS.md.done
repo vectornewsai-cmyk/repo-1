@@ -1,0 +1,8 @@
+# T7 đợt 216 — ĐÓNG CỜ 19:54Z 29/11/2026 (trong hạn cờ ~20:00Z)
+LIMITS: docs/PHASE9_ROUND216_T7_LIMITS.md — 15569 B / md5 602944bd5dae01d5438aeee7d692238e
+Appendix: hidden_files/round216-t7/appendix216.py (18528 B / 4efe9260) + appendix216.txt (6290 B / b7e44262) — 0 FAIL, ALL PASS
+Verdict: run 226 TIMEOUT; CA #46 TÍNH (cf_gốc 11.034 s, cf_cuối 234 s); họ CA 41 → 42 = 25S/12T/5F
+(m) FINAL #152 = 1 (đề xuất) — đối chiếu T7 KHỚP TỪNG SỐ với T2-216; n 71/82 → 72/83 ĐIỀU KIỆN
+Slot lành 6/6 + 3/3 + 4/4 (đề xuất chuỗi lành 11 → 12); max gap 1.579,753 s < 1.580 s — KHÔNG lặng, KHÔNG OUTAGE
+W1: T7 0 ghi trong cửa; F-216-T4-1..8 chờ parent phán; chuỗi 0 vi phạm GIỮ 0; yên #84 0/1 lượt hợp lệ
+Boot #154 hiện tại (btime 1795977193); run 227 đang chạy (claimed 1795973986, snapshot cho T7-217)

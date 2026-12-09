@@ -1,0 +1,10 @@
+P3-216 DONE
+LIMITS: docs/PHASE9_ROUND216_P3_LIMITS.md (37.175 B, md5 df8d08d1396408bf1142642af14f7265)
+Cờ: 19:19Z 29/11/2026 (đính chính sau lần đóng 19:11Z). Verdict: CHẤP NHẬN CÓ ĐIỀU KIỆN.
+J15 live: 13/13 rebuild pha 1 bao phủ, 0 trượt, 0 leo thang (chỉ long+a theo (j3)-215 — không phải 30/30). Offline 0/150, biên 3,391 s. Vọt max 6,61× (vạch >7,5× chưa chạm).
+RMS=0 (A)=0, (B)=0 (cả 2 pass + smoke). PFR 0/86. Drift thử 3/3: thuộc P4-216 (P3 không tính cụm).
+N11b: 0 điểm mới (a loadPreClick 1,21 vượt cổng 0,01) — phân phối giữ n=9, ĐẠT 7/9, median 2,592 s, mean 3,763 s.
+Sampler v2: steal/D-state/đĩa bão hòa LOẠI; iowait ứng viên mới (r=+0,467, n=21); chromeCpu âm r=-0,331.
+REBOOT #154 giữa đợt (btime 18:33:13Z, boot_id b076c771) — long lần 1 trên #153 bị giết, không JSON, không trộn boot; toàn bộ dữ liệu đo trên #154. Cơ chế bước nhảy đồng hồ ~29 s ĐƯỢC XÁC NHẬN qua quan sát độc lập của T4 (poll #14 18:33:14Z vẫn đọc boot cũ).
+NGUỒN QUYẾT THAY THẾ GIỮA ĐỢT: brief giao f8928869 (81.656 B, BỊ ĐIỀN SẴN lần 24) — parent thay bằng b6424fc1 (83.105 B, quyết thật) lúc 18:15:12Z; các quyết P3 khớp nhau ở cả hai bản theo (q) của parent nên việc đo đứng yên. Đính chính: điền sẵn 24, sạch GIỮ 16, đợt 215 KHÔNG sạch, parent-215 = 219.
+W1: F-216-P3-1 (ĐỀ XUẤT VI PHẠM NHẸ, tự báo): 5 file setup của P3 rơi vào cửa W1a (probe .mjs 18:22:41Z + 4 script 18:21:35–18:22:26Z) — kiểm marker 18:16Z sạch nhưng W1a mở 18:19:56Z, không kiểm lại sát lúc ghi; T4 quét mtime khớp từng file. W1b/W1c: P3 sạch (0 ghi). Pass a lần 1 bị W1c giết (abortedW1, 545 records) — đã chạy lại đầy đủ, exit=0; JSON hủy ghi SAU khi W1c đóng (wroteDuringW1=false).

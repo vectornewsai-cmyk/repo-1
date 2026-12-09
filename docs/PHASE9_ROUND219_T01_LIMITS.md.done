@@ -1,0 +1,12 @@
+T01-219 ĐÓNG CỜ ~08:53Z (trong hạn cờ ~11:00Z, hạn cứng 11:35:51Z 30/11/2026)
+LIMITS: docs/PHASE9_ROUND219_T01_LIMITS.md — 19.123 B / md5 92211f1eb9e3a09ce65fc62c648a6de4 (đủ §1–§6 + verdict)
+GAP: 2.790 dòng / 1.443.190 B / acbdfe60 → 2.800 dòng / 1.453.863 B / 70faf9f14e717c502fe82333747ab71d (§146 dòng 2792; 78 → 79 mục)
+Verdict: ĐỀ XUẤT XÁC NHẬN boot #160 (59b34880-d89a-4611-9c20-ac5851a73295, btime 08:27:11Z, sống tới lúc survey) — POSTBOOT #160 thuộc T56-219; #159 FINAL (chết 08:27:11Z, sống 12.023 s); #155/#156/#157 ĐÃ XÁC NHẬN ở (e)-218 (marker 101 → 104)
+Nguồn quyết: aggregate-218 BẢN PARENT 74.792 B / 0828a1a3 (đợt 218 KHÔNG phải điền sẵn VÀ CŨNG KHÔNG PHẢI đợt sạch; tổng điền sẵn GIỮ 25; đợt sạch GIỮ 17; parent-218 = 231) — kiểm lại sau khi viết: vẫn 0828a1a3
+Boot #160: 59b34880-d89a-4611-9c20-ac5851a73295, btime 08:27:11Z (epoch 1796027231; /proc/stat btime + uptime -s + who -b + journal idx 0 duy nhất first entry 08:27:24Z + /proc/1 mtime btime+12,77 s + uptime ×3 φ ≈ +0,17 s — 12 nguồn độc lập khớp); dpkg.log 1.510 dòng md5 8911c51c (dòng đầu 08:35:41Z = boot+8m30s); GST 269 .so; lists 37; ENOSPC #160 = 7 dòng journal lúc ~08:47Z (T9-219 xác định FINAL)
+Boot #159 FINAL: chết 08:27:11Z, sống 12.023 s = 3h20m23s; POSTBOOT #159 CHƯA BIẾT (không có cờ POSTBOOT_PASS-80187a4a trên đĩa — thuộc T56-219); ENOSPC #159 cuối biết 101 @05:02:36Z
+Boot #155/#156/#157: ĐÃ XÁC NHẬN ở (e)-218 (marker 101 → 104) — chỉ đối chiếu, không đếm lại marker; btime #156 đúng 1795991731 = 22:35:31Z, sống 14.218 s
+F-219-T01-1: (r)-218 ghi "trên boot #159" — viết TRƯỚC reboot 08:27:11Z; đợt 219 thực tế mở run 232 trên boot #160 MỚI
+Paths: phase9-round219-t01.txt (3 entry: LIMITS + .done + GAP)
+W1: 0 vi phạm (kiểm gate tươi trước mọi lần ghi: 08:46:02Z, 08:48:21Z, 08:49:02Z, 08:51:43Z, 08:53:28Z — cả ba đường marker đều ABSENT cả 5 lần)
+KHÔNG sửa aggregate-218, KHÔNG sửa MEMORY.md, KHÔNG viết §14.2-219. KHÔNG push.

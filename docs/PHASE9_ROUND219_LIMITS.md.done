@@ -1,0 +1,12 @@
+T10-219 đóng đợt 219.
+Aggregate: docs/PHASE9_ROUND219_LIMITS.md
+Đóng trong hạn cứng 11:35:51Z 30/11/2026 (xem mtime file này).
+Nguồn quyết duy nhất: aggregate-218 BẢN PARENT 74.792 B / md5 0828a1a3 (kiểm trước khi dùng: KHỚP; kiểm lại sau khi viết aggregate-219: vẫn 0828a1a3) + 12 LIMITS trên đĩa (size/md5 khớp từng số với brief điều phối; mọi .done mtime SAU mtime LIMITS).
+Đếm độc lập 2 phương pháp khớp từng số (script mới hidden_files/round219-t10/count219.py + xcheck219.sh):
+- trước closing: đợt 219 = 12/30/30/29; lũy kế 111-219 = 1146/2468/2079/1876; chờ push 204-219 = 209/540/495/469; tổng 1-219 = 1794/8338/4859/4859.
+- recheck 111-218 = 1134/2438/2050/1847 (khớp aggregate-218 bản parent từng số).
+- sau closing (6 đường đều mới): đợt 219 = 13/36/36/35; lũy kế 111-219 = 1147/2474/2085/1882; chờ push 204-219 = 210/546/501/475; tổng 1-219 = 1795/8344/4865/4865.
+Đường duy nhất đợt 219 không mới: PHASE9_GAP_ANALYSIS.md. 0 thiếu trên đĩa.
+GAP đối chiếu: 2.800 dòng / 1.453.863 B / md5 70faf9f1 — khớp từng số với .done T01-219.
+§14.2 ĐỂ TRỐNG HOÀN TOÀN cho parent — T10-219 KHÔNG VIẾT GÌ vào §14.2. KHÔNG PUSH. KHÔNG sửa aggregate-218, GAP, MEMORY.md, AGENTS.md.
+Chuỗi đếm: T10-219 trước 230 → sau 231; điều phối-219 = 232; parent-219 trước 232 → sau 233; đếm này là lần thứ 232 liên tiếp (parent-218 = 231 làm mốc).

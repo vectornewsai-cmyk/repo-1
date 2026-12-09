@@ -1,0 +1,7 @@
+T01-214 DONE 11:40:51Z — survey boot #150 + GAP §141.
+LIMITS: docs/PHASE9_ROUND214_T01_LIMITS.md — 16.534 B, md5 947015fa6266d0d2367a5c6e09592eda.
+GAP: 2.729 dòng / 1.364.787 B / 48c11931 → 2.739 dòng / 1.383.671 B / 123c0ffa (§141 dòng 2731).
+Boot #150 (73d18d5a, btime 10:33:17Z): ĐỀ XUẤT XÁC NHẬN (12 nguồn tươi độc lập; boot_est = btime +0,11 s ×3; POSTBOOT CHƯA CÓ cờ).
+W1: 0 vi phạm — 5 lần kiểm gate tươi (11:39:32Z, 11:39:42Z, 11:40:13Z, 11:40:17Z, 11:40:51Z), không cửa nào mở lúc ghi.
+Paths: repo-1-push/paths-loop/phase9-round214-t01-boot.txt — 3 entry / 3 đường dẫn / 2 file mới.
+.done viết SAU KHI LIMITS đóng băng.

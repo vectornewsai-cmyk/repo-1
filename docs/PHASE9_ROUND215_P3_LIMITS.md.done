@@ -1,0 +1,8 @@
+P3-215 DONE
+LIMITS: docs/PHASE9_ROUND215_P3_LIMITS.md (28.099 B, md5 e7d819b89cf64f1808df38bbb822d8e3)
+Cờ: 16:29Z 29/11/2026. Verdict: CHẤP NHẬN CÓ ĐIỀU KIỆN.
+J15 live: 29/29 rebuild pha 1 bao phủ, 0 trượt, 0 leo thang. Offline 0/137, biên 3,391 s. Vọt max 6,61× (vạch >7,5× chưa chạm).
+RMS=0 (A)=0, (B)=0 (cả 5 pass + smoke). PFR 0/84. Drift thử 2/3: 4/5 ĐẠT ngưỡng ≤15 (a 13, b 7, c 9, d 15; long 30 rớt; tổng 76 cụm).
+N11b: 0 điểm mới (cả 5 pass loadPreClick ≥1,2) — phân phối giữ n=9, ĐẠT 7/9, median 2,592 s, mean 3,763 s.
+Không reboot đợt 215 (boot #152 suốt đợt) — cơ chế bước nhảy đồng hồ không tái diễn.
+Pass a lần 1 bị W1a giết (abortedW1, 4 records) — đã chạy lại đầy đủ, exit=0. W1: SẠCH, 0 vi phạm.

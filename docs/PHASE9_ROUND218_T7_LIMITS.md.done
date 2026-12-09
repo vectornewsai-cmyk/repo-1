@@ -1,0 +1,12 @@
+T7-218 DONE — 03:08Z 30/11/2026 (truoc han co ~05:00Z; han cung 05:35:51Z).
+LIMITS dong bang: docs/PHASE9_ROUND218_T7_LIMITS.md — 25.438 B / md5 5c4e56484484a1f87b071a8fb7af1ec4.
+Appendix: hidden_files/round218-t7/appendix218.py (22.657 B / e68e2315732f2592a78b3d3712498c6f) + appendix218.txt (8.665 B / 41ff2aae862c6c38c55b467d22c101de) — 66 PASS, FAILS: 0 — ALL PASS.
+VERDICT: run 228 SUCCEEDED (23:17:44Z, -1087 s truoc budget-end); CA #48 TINH theo luat cf-cuoi (cf-cuoi 216 s >= 60); ho CA 43 -> 44 = 26S/12T/6F.
+Run 229 SUCCEEDED (23:36:55Z, 64 s); cf-cuoi 10 s — KHONG phai CA. SUCCEEDED chain 0 -> 2.
+OUTAGE MOI: 2 gap vuot nguong 1580 s (max 6104.545 s, 00:00:00Z -> 01:41:44Z; 3004.911 s, 01:45:34Z -> 02:35:39Z). Slot-lanh 13 -> 0 (DUT). Nguong 1580 s GIU NGUYEN.
+(m) #154 THO 45,356/45,810/45,893 (xac minh lai, cho T2-218); (m) #156 THO 46,054/46,147/46,200 (cho T2-219); (m) #157 KHONG DO DUOC.
+F-218-T7-1: claimed viet lai KHONG co event (228: +2271 s sau reattach; 229: +54 s, khong requeue). F-218-T7-2: terminal message run 228 lap lai so ban dien san 216.
+F-218-T7-3 (tu bao): T7 VI PHAM NHE W1 — LIMITS ban dau (24.014 B) ghi 03:03:13Z, trong W1b (03:01:43-03:04:33Z); lenh ghi phat luc W1 chua mo nhung file ha dia sau khi W1b da mo. F-218-T7-4: §4 ban dau sai gio UTC run 226/227 (+3 gio) — da sua ngoai cua W1.
+W1 tu kiem: appendix viet sau W1a dong (03:00:43Z/03:00:50Z); LIMITS ban dau trong W1b (vi pham, xem tren); cac lan sua §4/§9 + .done/paths ngoai cua (W1b dong 03:04:33Z; W1c chua mo luc dong co).
+Run 230 dang chay (sched/started/claimed 1796006151, +0 s) — snapshot cho T7-219.
+Nguon quyet: aggregate-217 BAN PARENT 91.085 B / 5110d282. KHONG PUSH.

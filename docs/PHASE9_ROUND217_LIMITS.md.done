@@ -1,0 +1,20 @@
+T10-217 CLOSED — Đợt 217 (Phase 9 VCut build loop, round 217)
+Aggregate: docs/PHASE9_ROUND217_LIMITS.md — 70.152 B / md5 b0f27547c4400a2b0ae49498b9bba5a7
+Counts (independent, 2 methods — python dedup + shell crosscheck, fresh scripts
+hidden_files/round217-t10/, logs count-py.log + count-sh.log — BOTH MATCH):
+  đợt 217        = 13/36/36/35
+  lũy kế 111–217 = 1.121/2.402/2.015/1.812
+  chờ push 204–217 = 184/474/431/405
+  tổng 1–217     = 1.769/8.272/4.795/4.795
+  recheck 111–216 = 1.108/2.366/1.980/1.777 (khớp aggregate-216 bản parent)
+  0 thiếu; 13 paths files (12 luồng + closing)
+Flags 12/12: T5 21:12Z, T01 ~21:17Z, P1 21:16:57Z, P2 21:17Z, T2 21:46–21:48Z,
+T7 21:53:43Z, T4 ~22:08Z, P3 22:30Z, P4 22:38:17Z, T8 22:54:27Z, T56 23:00Z,
+T9 23:10:11Z. GAP 2.783 dòng / 1.433.539 B / 1891ed49.
+Verdict đề xuất: CHẤP NHẬN CÓ ĐIỀU KIỆN (xem §14.1).
+Nguồn quyết: aggregate-216 BẢN PARENT 93.286 B / 0f2bec64 (tự kiểm md5 trên đĩa
+trước khi dùng — KHỚP). Bản 79.635 B / 0f37a21d là BẢN ĐIỀN SẴN (lần thứ 25).
+§14.2 để TRỐNG cho parent. KHÔNG PUSH.
+Đóng sổ: 23:49Z 29/11/2026 — MUỘN ~13 phút so với hạn cứng 23:35:51Z
+(tiền lệ đợt 211/212 — đóng muộn vẫn đóng). T10-217 do parent spawn trực tiếp
+lượt handoff 03:35 +07 (run 228); lượt cron sau KHÔNG spawn thêm T10-217.

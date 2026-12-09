@@ -1,0 +1,10 @@
+T01-217 ĐÓNG CỜ ~21:16Z (trong hạn cờ ~23:00Z, hạn cứng 23:35:51Z 29/11/2026)
+LIMITS: docs/PHASE9_ROUND217_T01_LIMITS.md — 31.563 B / md5 f83656adff879ed229f40d4b91c6eae0 (đủ §1–§6 + verdict)
+GAP: 2.765 dòng / 1.415.279 B / 9815c40d → 2.781 dòng / 1.433.262 B / e70da941 (§143 đã sửa theo aggregate-215 bản parent + §144 dòng 2769; 76 → 77 mục)
+Verdict: ĐỀ XUẤT XÁC NHẬN boot #154 (b076c771, btime 18:33:13Z, sống 7.134 s) — marker 100 → 101 (parent quyết ở §14.2-217)
+Nguồn quyết: aggregate-216 BẢN PARENT THẬT 93.286 B / 0f2bec64 (bản brief 79.635 B / 0f37a21d là ĐIỀN SẴN lần thứ 25 — xem LIMITS §5, F-217-T01-1)
+Boot #155: f35dcf48-a506-4dcf-a2fe-cfc245ad08bd, btime 20:32:07Z (uptime ×3 → boot_est = btime +0,12 s); POSTBOOT #155 CÓ cờ (poll0 md5 3064e379 byte-identical)
+Boot #154: chết 20:32:07Z, sống 7.134 s = 1h58m54s; POSTBOOT #154 CÓ cờ (poll0 md5 643e0eaa byte-identical, từ hồ sơ)
+Paths: phase9-round217-t01-boot.txt (3 entry: LIMITS + .done + GAP)
+W1: 0 vi phạm (16 lần kiểm gate tươi, tất cả W1-ABSENT)
+KHÔNG sửa aggregate-215/216, KHÔNG sửa MEMORY.md, KHÔNG viết §14.2-217. KHÔNG push.

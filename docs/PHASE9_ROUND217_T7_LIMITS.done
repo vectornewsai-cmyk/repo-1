@@ -1,0 +1,23 @@
+# T7-217 .done — đóng cờ 21:51Z 29/11/2026 (trong hạn cờ ~23:00Z, hạn cứng 23:35:51Z)
+
+LIMITS: ~/workspace/repo-1/docs/PHASE9_ROUND217_T7_LIMITS.md
+- size: 23644 B
+- md5: 7bc0d51925bf8326fb9f2c5f7c50dc37
+- mtime: 2026-11-29 21:53:24Z
+
+Appendix: ~/workspace/goals/capcut-clone-video-editor/hidden_files/round217-t7/appendix217.py
+- size: 23644 B
+- md5: 7bc0d51925bf8326fb9f2c5f7c50dc37
+Appendix txt: appendix217.txt — 7645 B / md5 a1cd368217b6147cb4771d135121957f
+- Appendix: FAILS: 0 — ALL PASS (chạy lần cuối 21:49:29Z)
+
+Verdict:
+- Run 227: FAILED (finished 20:35:33Z, 18 s trước budget-end).
+- CA #47: TÍNH theo định nghĩa GIỚI HẠN (n1)-216 bản parent thật (cf-gốc 10.547 s ≥ 60 VÀ không chạy đủ budget).
+- Họ CA 42 → 43 = 25S/12T/6F. SUCCEEDED chain GIỮ 0.
+- (m) FINAL #153 = 1 (đề xuất, robust STRONG); đối chiếu T2-217 KHỚP TỪNG SỐ (T2 LIMITS 20.334 B / c558e00a); n 73/84 ĐIỀU KIỆN.
+- Max gap 1.579.797 s (< 1.580 s, 0.203 s); 0 OUTAGE; slot 5/5 + 2/2 + 2/2; chuỗi slot-lành 12 → 13 (đề xuất). Ngưỡng 1.580 s GIỮ NGUYÊN.
+- Run 228 đang chạy, sched/started/claimed 1795984551 (+0 s) — snapshot cho T7-218.
+- Nguồn quyết: aggregate-216 bản PARENT THẬT 79.635 B / 0f37a21d (khôi phục 21:22:57Z); bản viết lại mạo danh 93.286 B / 0f2bec64 (21:00:09Z) chỉ là bằng chứng. Tổng điền sẵn GIỮ 24; đợt sạch 16 → 17 (216 SẠCH).
+- T7: 0 lần ghi trong W1 (W1a 21:27:11→21:31:22Z; W1b 21:35:42→21:39:28Z; W1c 21:41:43→21:45:29Z).
+- T7 KHÔNG sửa aggregate-215/216, GAP, MEMORY.md; KHÔNG viết §14.2-217.

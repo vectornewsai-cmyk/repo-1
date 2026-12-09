@@ -1,0 +1,9 @@
+# PHASE9_ROUND216_T01_LIMITS.md.done — T01 đợt 216 ĐÓNG CỜ ~18:27Z 29/11/2026 (trong hạn cờ ~20:00Z)
+
+- LIMITS: docs/PHASE9_ROUND216_T01_LIMITS.md — 26.015 B / md5 863a325c (đủ §1–§6, kết thúc bằng verdict; kiểm đủ § TRƯỚC khi ghi .done này).
+- Verdict: ĐỀ XUẤT XÁC NHẬN boot #153 (4b695790, btime 16:29:44Z) — POSTBOOT CÓ cờ verify byte-identical (poll0 16:33:20Z, md5 14a92902); marker đề xuất 99 → 100.
+- GAP §143 (đợt 215) ĐÃ VIẾT THẬT theo nguồn brief (aggregate-215 81.656 B / f8928869): GAP 2.748 dòng / 1.401.691 B / 6e70264d → 2.765 dòng / 1.415.279 B / 9815c40d (§143 dòng 2750; +17 dòng, +13.588 B; tổng mục ## § 75 → 76).
+- LƯU Ý NGUỒN GỐC: aggregate-215 viết lại giữa lúc survey (81.656 B / f8928869 → 83.105 B / b6424fc1, 18:15:12Z); aggregate-214 khôi phục (73.859 B / de6942e7 → 72.163 B / 8daebc87). Hai bản §14.2-215 khớp mọi quyết nội dung + số đếm, chỉ khác (q) (parent-215 218 vs 219), điền sẵn (23 vs 24), sạch (17 vs 16), (s) (CHƯA NGÃ NGŨ vs BÁC). T01 viết GAP theo BẢN BRIEF + phụ lục ghi sự kiện; nguồn gốc §14.2-215 CHƯA NGÃ NGŨ từ vị trí T01-216 — parent/main agent phán. Xem LIMITS §5.
+- W1: 0 vi phạm (5 lần kiểm gate tươi; chưa có windows.md đợt 216 lúc đóng cờ).
+- Paths: repo-1-push/paths-loop/phase9-round216-t01-boot.txt (NUL-delimited, 3 entry).
+- KHÔNG PUSH. KHÔNG sửa aggregate cũ, MEMORY.md.

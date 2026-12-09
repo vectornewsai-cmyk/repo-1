@@ -1,0 +1,15 @@
+P4-219 DONE 2026-11-30T10:52Z (han co ~11:00Z, han cung 11:35:51Z)
+LIMITS: docs/PHASE9_ROUND219_P4_LIMITS.md 38481 B md5 f9e493a39648e28bdd117253a0a2c11c (dong bang truoc .done; kiem on dinh: md5 khong doi 10:51:38Z -> +5 s; ban dau 076dca9c, sua 1 ky tu gio dong co 10:53 -> 10:51 roi dong bang lai)
+Verdict: CHAP NHAN CO DIEU KIEN
+Harness 55/56 x3 (chi N2a lan 23, bit-identical; GHI NHAN 11; ca 3 lan tren #160, xong truoc reboot #161); N2a GIU CHUA (worstErr 0,39800236722239146 st / worstAM 0,533859756390392 / worstSB 0,16009137668798298); wide 20/20; tsc sach (dau #160 + cuoi #161 10:48:30Z EXIT 0); vite PASS bundle index-B1Jbdgz2.js md5 15532c1a (y het 214-218); suite 40/40; suite P3-219 139/139 (log cuoi; lan 1 co 1 FAIL flake 213P3 partial phaseMs, chay lai PASS)
+Drift CHAN DOAN, KHONG verdict ((j3)-217): cum long 25 / a 11 / b 21 / c 23 / d 17 = 97 (218: 119); max MOVING +0,937 s (d); tham chieu lich su: nguong <=15 -> 1/5 (chi a), luat cu >=1 cum -> 0/5; khong quan he don dieu giua tai may va so cum (b tai cuoi cao nhat 7,76 ma cum 21; d tai cuoi thap nhat 0,69 ma max MOVING lon nhat)
+J live 32/32, 0 truot (long #160, a/b/c/d #161); J15 offline 0/255 bien 3,391 s khong doi; J15 > 15 s: 137 rebuild, 4 phan biet that (209-long); A-R2-goc 13/255 (1 moi: d-219 #5); vot max 6,61x, >2x 18 cap (1 moi: d #5, 2,50x)
+N11b: 0 diem moi, n GIU 11, median 2,610 s mean 3,916 s DAT 9/11 (kiem lai doc lap khop P3 tung so; click a 2,56 / b 1,24 / c 4,49 / d 2,31 — deu >= 1,2; b truot nguong 0,04)
+playFalse = 0 ca 5 pass (long-218 co 1, KHONG tai hien); RMS=0 (A) c = 1 (idx 203) + d = 1 (idx 692, mau 0 don le); (B) 0 moi pass; PFR 0 (cong don 0/101 lan load)
+FULL PASS KHONG CO (chan P4 55/56 x + chan yen #87 0/1 x; chuoi GIU 0)
+W1: P4 0 lan ghi/chay nang trong cua (W1a 09:35:57-09:39:42Z, W1b 09:42:32-09:46:13Z, W1c 09:52:49-09:56:35Z — deu #161; moi lan chay P4 deu kiem gate tuoi trong cung lenh, chi chay khi SACH; KHONG co F-219-P4-1). T4-219 da dong 10:20Z, khong liet ke P4 trong vi pham W1.
+Reboot giua dot: #160 chet ~09:13:45Z (song 2.794 s); #161 moi (btime 1796030025, boot_id c40214ca-b37a-4ff1-a82c-7b526b843ea4 — P4 kiem doc lap 09:15Z + 09:23Z, KHOP xac minh cua parent 09:22Z); P3 driver chet giua pass a, resume tren #161; khong mat file P4 (3 report harness md5 khong doi); harness/tsc/vite/suite/wide xong tren #160, chi tsc-cuoi tren #161.
+Doi chieu P3: 5 log analyze BYTE-IDENTICAL voi P3 (long+a noi nhau = analyze219-long-a.log); r2p BYTE-IDENTICAL (66.112 B, md5 08b0f932); clusters so cum khop tung so (chi khac truong file). P3-219 da dong 10:14Z; T8/T9 chua dong luc P4 dong; T56 .done chua co luc P4 kiem 10:52Z — T10 doi chieu khi dong dot.
+Nguon quyet: aggregate-218 74792 B md5 0828a1a3 (ban parent; kiem 08:45Z: KHOP). Boot do: harness/tsc/vite/suite/wide tren #160; phan tich P3 + tsc-cuoi tren #161.
+Paths: phase9-round219-p4.txt (4 entry)
+Dong co: 10:52 UTC

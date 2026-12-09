@@ -1,0 +1,4 @@
+P4-215 done
+LIMITS md5 13ec423dc28178fc3f8823f38786e952 size 23296
+verdict: CHAP NHAN CO DIEU KIEN
+harness 55/56 x3 (chi N2a, lan 19); drift thu 2/3: 4/5 DAT; N11b GIU n=9; J15 0/137; FULL PASS KHONG CO

@@ -1,0 +1,11 @@
+T01-218 ĐÓNG CỜ ~02:54Z (trong hạn cờ ~05:00Z, hạn cứng 05:35:51Z 30/11/2026)
+LIMITS: docs/PHASE9_ROUND218_T01_LIMITS.md — 28.667 B / md5 32bbec2cedfaa92dcd2cb769f3f9d5b4 (đủ §1–§6 + verdict)
+GAP: 2.783 dòng / 1.433.539 B / 1891ed49 → 2.790 dòng / 1.443.190 B / acbdfe60 (§144 đã sửa theo aggregate-216 bản parent + §145 dòng 2782; 77 → 78 mục)
+Verdict: ĐỀ XUẤT XÁC NHẬN boot #157 (416632e8, btime 02:32:29Z, sống tới lúc survey) — POSTBOOT CÓ cờ (poll0 02:46:39Z md5 8e71196e byte-identical); marker 101 → 102 (parent quyết ở §14.2-218)
+Nguồn quyết: aggregate-217 BẢN PARENT 91.085 B / 5110d282 (đợt 217 SẠCH thứ 17; tổng điền sẵn GIỮ 25; parent-217 = 227)
+Boot #157: 416632e8-6103-4a26-bf27-526dc32bf33e, btime 02:32:29Z (uptime ×3 → boot_est = btime +0,10/+0,11 s; uptime -s bằng btime chính xác; who -b; journal idx 0 duy nhất; /proc/1 mtime btime +12 s, start_ticks 1239; dpkg.log 1.510 dòng md5 1596826d; GST 269; lists 39; ENOSPC #157 8 @02:47Z → 12 @02:51Z); POSTBOOT #157 CÓ cờ (poll0 md5 8e71196e byte-identical)
+Boot #156 FINAL: chết 02:32:29Z, sống 14.218 s = 3h56m58s; POSTBOOT #156 CÓ cờ (poll0 md5 ef587375 byte-identical, từ hồ sơ)
+Boot #155: survey xong — XÁC NHẬN CHỜ verdict replay #156 của T5-218 (T5-218 chưa đóng cờ lúc T01 đóng; T01 KHÔNG tự xác nhận)
+Paths: phase9-round218-t01-boot-gap.txt (3 entry: LIMITS + .done + GAP)
+W1: 0 vi phạm (6 lần kiểm gate tươi, tất cả W1-ABSENT; đối chiếu quét mtime sau khi xong — KHỚP, không mâu thuẫn như F-217-T4-3)
+KHÔNG sửa aggregate-216/217, KHÔNG sửa MEMORY.md, KHÔNG viết §14.2-218. KHÔNG push.

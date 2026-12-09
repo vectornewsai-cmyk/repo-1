@@ -1,0 +1,20 @@
+T4-217 DONE 2026-11-29T22:08:24Z (boot f35dcf48, #155 — boot hien tai; khong reboot giua dot)
+Yen #85: 0/1 LUOT HOP LE (het ngan sach 3/3, khong co luot hop le).
+Attempt1-f35dcf48 20/20 exit 0 median 94,0 ms + LOP B VI PHAM (B1+B2).
+Attempt2-f35dcf48 20/20 exit 0 median 81,0 ms + LOP B VI PHAM (chi B2, load1 max 5,42 — tai cua chinh probe).
+Attempt3-f35dcf48 20/20 exit 0 median 79,0 ms + LOP B DAT 5/5 — NHUNG median >60 nen khong hop le (cong F-146-T4-1).
+Ngan sach dung 3/3. Boot #155 duy nhat; #154 chet ~20:32:07Z truoc khi T4 mo dot (song 7.134 s).
+Chuoi 0 luot hop le LAP LAI lan 2 (#84 0/1 -> #85 0/1). P3' GIU 60 luot (P1 259/264,
+P2 254/255, P3-A1 224/264, P3' 222/236 occ = 157/160 distinct, P7 158/158).
+Chuoi median xac minh n=55 GIU, mean 47,8818; gap 5 luot lich su KHONG DOI.
+Labellag (b) 0 occ — chuoi 0 occ GIU 0 (de xuat). Lag5 1 event (att1, khoi doi chung).
+Cua W1: W1a 21:27:11-21:31:22Z (T01 ghi GAP — F-217-T4-3; P3 Chrome + concurrency — F-217-T4-1;
+T2 hole-recheck — F-217-T4-2, T2 tu bao F-217-T2-5; P3 abort-JSON tai bien go — F-217-T4-8, khuyen nghi
+khong tinh); W1b 21:35:42-21:39:28Z (SACH theo quet mtime + ps; B2 att2 do tai cua chinh probe —
+F-217-T4-5); W1c 21:41:43-21:45:29Z (2 file vite-lock cua chinh T4 — F-217-T4-16, khuyen nghi khong tinh).
+Aggregate-216 ban parent that 79.635 B / 0f37a21d (mtime 21:22:57Z, khoi phuc) — ban viet lai 93.286 B /
+0f2bec64 luc 21:00:09Z la gia (F-217-T4-10; T10-217 dung ban 0f37a21d; tong dien san GIU 24; dot sach 16 -> 17).
+B2 #28 + live-check #36: T9-217 chua dong luc T4 dong — xem T9 LIMITS.
+F-214-T4-3: he qua (i) KHONG ap dung dot nay (ca 3 attempt exit 0).
+LIMITS: docs/PHASE9_ROUND217_T4_LIMITS.md (33044 B, md5 0af917d43f476600a9ce1c11a597be94).
+Paths: paths-loop/phase9-round217-t4-quiet.txt (10 entry, NUL-delimited).

@@ -1,0 +1,22 @@
+T4-216 DONE 2026-11-29T19:08:00Z (boot b076c771, #154 — boot hien tai; attempt1 tren #153)
+Yen #84: 0/1 LUOT HOP LE (het ngan sach 3/3, khong co luot hop le).
+Attempt1-4b695790 20/20 exit 0 median 105,0 ms + LOP B VI PHAM (B1+B2).
+Attempt2-b076c771 16/20 exit 3 PAGE-WEDGED partial + LOP B DAT 5/5 (fail-closed, khong tinh).
+Attempt3-b076c771 20/20 exit 0 median 52,5 ms + LOP B VI PHAM (chi B2, load1 max 4,09 sat bien).
+Ngan sach dung 3/3. Reboot #154 18:33:13Z giua dot (att1 #153; att2/3 #154).
+Chuoi 0 luot hop le LAP LAI lan 1 (#83 1/1 -> #84 0/1). P3' GIU 60 luot (P1 259/264,
+P2 254/255, P3-A1 224/264, P3' 222/236 occ = 157/160 distinct, P7 158/158).
+Chuoi median xac minh n=55 GIU, mean 47,8818; gap 5 luot lich su KHONG DOI.
+Labellag (b) 0 occ — chuoi 0 occ GIU 0 (de xuat). Lag5 0 event (ca 3 attempt).
+Cua W1: W1a 18:19:56-18:24:22Z (100 file ghi trong cua: P4 tsc + P2 Chrome + P1
+ffmpeg/render + T2 script + P3/T01 ghi file — F-216-T4-1..5); W1b 18:43:30-18:48:21Z
+(1 file evidence T5 fold-idem — F-216-T4-8, khuyen nghi khong tinh); W1c
+18:49:06-18:52:36Z (T5 LIMITS 18:50:01Z — F-216-T4-6; b2-spikes.log log daemon,
+mien (p2); P3 Chrome xuyen cua — F-216-T4-7; P3 abort-JSON ghi 18:52:37Z SAU khi
+W1 go — F-216-T4-14, khuyen nghi khong tinh).
+Aggregate-215 thay the §14.2 luc 18:15:12Z (ban dien san f8928869 -> ban parent
+that b6424fc1 — F-216-T4-10; T10-216 dung ban b6424fc1; tong dien san 23 -> 24).
+B2 #27 + live-check #35: T9-216 chua dong luc T4 dong — xem T9 LIMITS.
+F-214-T4-3: he qua (i) da ap dung cho attempt2 (exit 3) — fail-closed dung, khong cap nhat chuoi.
+LIMITS: docs/PHASE9_ROUND216_T4_LIMITS.md (33322 B, md5 9cbb398c).
+Paths: paths-loop/phase9-round216-t4-quiet.txt (10 entry, NUL-delimited).

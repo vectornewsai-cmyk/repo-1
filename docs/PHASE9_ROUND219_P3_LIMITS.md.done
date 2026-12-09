@@ -1,0 +1,6 @@
+P3-219 DONE (luot 2 = P3-219b, tiep noi luot 1 ket thuc som 09:24Z)
+LIMITS: docs/PHASE9_ROUND219_P3_LIMITS.md — 24.112 B / md5 6cea35b5a9fce07951ea8d727c2a9f57 / mtime 10:14:27Z
+Verdict: CHAP NHAN CO DIEU KIEN — J15 live 32/32, offline 0/255 (bien 3,391 s khong doi); N11b 0 diem moi, n GIU 11 (median 2,610 s, mean 3,916 s, DAT 9/11); sampler v2: dstate CHET (r=-0,153) + busy CHET (+0,035) — khong con ung vien; drift chan doan 97 cum; playFalse=0 ca 5 pass.
+Boot: long/tsc/suite/smoke tren #160; a/b/c/d tren #161 (reboot 09:13:45Z, khong mat phep do). Bundle md5 15532c1a khong doi tu 214.
+Nguon quyet: aggregate-218 ban PARENT 74.792 B / md5 0828a1a3 (da kiem md5 09:26Z).
+Paths: ~/workspace/repo-1-push/paths-loop/phase9-round219-p3.txt

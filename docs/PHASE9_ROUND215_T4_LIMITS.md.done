@@ -1,0 +1,18 @@
+T4-215 DONE 2026-11-29T16:31:40Z (boot e8612c45, #152 — boot hien tai theo brief)
+Yen #83: 1/1 LUOT HOP LE (attempt3-e8612c45 median 53,0 ms, 20/20, exit 0, LOP B DAT 5/5).
+Attempt1-e8612c45 20/20 exit 0 nhung median 82,0 ms + LOP B VI PHAM (B1+B2, load1 max 6,38);
+attempt2-e8612c45 20/20 exit 0 nhung median 65,5 ms + LOP B VI PHAM (B1+B2, load1 max 4,91).
+Ngan sach dung 3/3.
+Chuoi 0 luot hop le DUT (#81 0/1 -> #82 0/1 -> #83 1/1). P3' 59 -> 60 luot (P1 259/264,
+P2 254/255, P3-A1 224/264, P3' 222/236 occ = 157/160 distinct, P7 158/158).
+Chuoi median xac minh n=54 -> 55, mean 47,8818 (~47,9); gap 5 luot lich su KHONG DOI.
+Labellag (b) 0 occ — chuoi 0 occ GIU 0 (de xuat). Lag5 0 event (ca 3 attempt).
+Cua W1: W1a 15:39:22-15:43:12Z (P3 abort-JSON 15:43:11Z — ghi SAU khi W1 go 15:43:10Z,
+F-215-T4-5, T4 khuyen nghi khong tinh); W1b 15:45:53-15:49:28Z (SACH theo quet mtime,
+nhung T2 hole-recheck pha nang trong cua F-215-T4-2 + round215-t2 dir doi F-215-T4-4);
+W1c 15:57:14-16:00:39Z (T2 ghi LIMITS 16:00:26Z — F-215-T4-3, parent phan; lock files
+cua chinh T4 — F-215-T4-6). Log daemon T9 trong cac cua (mien theo (p2)).
+B2 #26 + live-check #34: T9-215 chua dong luc T4 dong — xem T9 LIMITS.
+F-214-T4-3: he qua (i) da ap dung — fail-closed dung, khong cap nhat chuoi.
+LIMITS: docs/PHASE9_ROUND215_T4_LIMITS.md (24860 B, md5 4e492bdd).
+Paths: paths-loop/phase9-round215-t4-quiet.txt (10 entry, NUL-delimited).
