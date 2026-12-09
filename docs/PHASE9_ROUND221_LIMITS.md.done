@@ -1,0 +1,6 @@
+T10-221 DONE 17:29Z 30/11/2026 — Đợt 221 ĐÓNG HẲN trong hạn cứng (17:35:51Z). 12/12 cờ.
+Aggregate: docs/PHASE9_ROUND221_LIMITS.md — 41.620 B / md5 e23c16519ad645686d9a1039350e72d4. §14.2 để trống hoàn toàn cho parent (34 byte: tiêu đề + dòng trống).
+Verdict đề xuất: CHẤP NHẬN CÓ ĐIỀU KIỆN. FULL PASS KHÔNG (yên #89 ✗; P4 55/56 ✗; live-check #40 ✗; harness 6/6 ✓; O8 3/3 ✓; J15 ✓; N11b ✓).
+Số đếm (python v3 + shell khớp từng số đợt 221): đợt 221 = 12/29/29/28; lũy kế 111–221 = 1.171/2.538/2.146/1.943; chờ push 204–221 = 234/610/562/536; tổng 1–221 = 1.819/8.408/4.926/4.926. Recheck 111–220 = 1.159/2.509/2.118/1.915 (khớp aggregate-220 bản parent từng số).
+Nguồn quyết: aggregate-220 BẢN PARENT 40.370 B / 82e10b4b (kiểm khớp trước khi dùng + kiểm lại sau khi viết, không đổi). Không dùng bản viết lại 42.230 B / 708fef18.
+Điểm nóng: (m) FINAL #161 = 0 CONDITIONAL (n 77/89→77/90); ENOSPC 67→68 (đề xuất); W1 1 vi phạm nhẹ F-221-P1-1 (chuỗi 0 vi phạm GIỮ 0); F-221-P2-3 vi phạm luật cờ DECODE; (q) T7/P1/T56 đúng (240→241/242/242→243); N11b median 2,610 s; sampler v2 chờ quyết parent; #164 chờ verdict T5-222; T8 đóng muộn trong hạn cứng (chấp nhận).

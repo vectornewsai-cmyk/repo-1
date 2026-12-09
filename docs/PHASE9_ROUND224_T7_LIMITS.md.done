@@ -1,0 +1,18 @@
+T7-224 DONE — verdict run 236 + CA + OUTAGE đánh giá kép + (m) #168 THÔ
+LIMITS: docs/PHASE9_ROUND224_T7_LIMITS.md — 37.880 B / md5 75ecba40f9dc5cbe6c9d48ee3bbd9bb4 (đóng băng 00:50Z)
+Appendix: hidden_files/round224-t7/appendix224.py (32.401 B / ec4ffd66a12e1c1eb5e059c9c520abca) + appendix224.txt (15.020 B / e6640d44f4f0da8421a24693b0062c73) — 69 PASS / 0 FAIL — ALL PASS
+Run 236: FAILED 23:38:15Z (+144 s sau budget-end); cf-cuối 173 s ≥ 60 → CA #54 TÍNH (FAILED); họ CA 47 → 48 = 26S/14T/8F; SUCCEEDED chain GIỮ 0
+OUTAGE (đánh giá kép, quyết (e)-223 BẢN PARENT): max gap 1.579,369 s — dưới 1.580 s là 0,631 s; dưới 1.600 s là 20,631 s; 0 gap vượt cả hai ngưỡng → KHÔNG outage mới, KHÔNG outage giả; gap không rơi vào vùng tranh chấp 1.580–1.600 s
+Slot-lành: HB 6/6, DR 3/3, FP 3/3 → đề xuất chuỗi 4 → 5
+(m) #168 THÔ (cho T2-225): 44,255 / 44,373 / 44,473; #167 mang theo: 34,717 / 34,895 / 35,007
+(q): T10-224 trước 252 → sau 253; điều phối-224 = 254; parent-224 trước 254 → sau 255
+F-218-T7-1: trường hợp thứ 8 viết-lại-không-event (run 236, +997 s sau reattach cuối) — verdict CA #54 KHÔNG NHẠY (không có viết-lại, cf vẫn 1.170 s ≥ 60)
+F-219-T7-1: 6ee0f154 ĐÃ BỊ PRUNE (dự báo T7-223 đã xảy ra, lần thứ 2 liên tiếp); các bảng khác net 0/−3
+Boot #168 MỚI 23:18:01Z (btime 1796080681); #167 chết ~23:18:01Z (sống 7.215 s); run 236 trải qua 2 reboot — lần đầu ghi nhận
+Bản ghi terminal-signal run 235: GIẢ về message theo parent (f)-223 BẢN PARENT — KHÔNG dùng làm nguồn, KHÔNG trích message; parent close đợt 223 ĐÃ XONG (đợt sạch thứ 18), đợt 224 ĐÃ MỞ (run 237, boot #168)
+SỰ CỐ NGUỒN: tiến trình lạ viết lại 5 nguồn 00:11:12Z–00:23:21Z (223 → bản giả 57.990 B); parent khôi phục 00:30:36Z–00:31:56Z; T7 dừng viết đúng luật, tiếp tục sau đính chính khẩn + kiểm md5 khớp brief 3 lần; T7 đã đọc bản giả và BỎ toàn bộ kết luận từ đó
+ENOSPC CHƯA NGÃ NGŨ: §14.2-223 (d) BẢN PARENT ghi 69 → 71; đính chính khẩn của parent nói 69 → 70 — T7 ghi cả hai, không phán
+W1: 0 lần ghi trong W1 (gate-check tươi trước mỗi lần ghi; 3 cửa W1a/b/c đã đóng trước lần ghi đầu tiên)
+Paths: phase9-round224-t7.txt (2 entry: LIMITS + .done)
+KHÔNG PUSH. Chờ push 204–223 = 260/666/616/590.
+T7 đóng cờ.

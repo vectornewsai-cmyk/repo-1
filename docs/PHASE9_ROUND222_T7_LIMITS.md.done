@@ -1,0 +1,8 @@
+T7-222 DONE 18:54:11Z — LIMITS docs/PHASE9_ROUND222_T7_LIMITS.md 42296 B / md5 0cc665725c2bd5f564bf9cfb0744d1ca (dong bang sau khi them §0.3 + §0.4 + dinh chinh F-222-T7-1).
+Appendix hidden_files/round222-t7/appendix222.py 36.550 B / 8217e89f85a1b74c130c44c907aa998f + appendix222.txt 18.001 B / 7c762df8f62c86712e320e6ba4398571 — 82 PASS / 0 FAIL.
+Run 234 FAILED 17:37:35Z; CA #52 TINH (cf-cuoi 280 s >= 60); ho CA 45 -> 46 = 26S/13T/7F; SUCCEEDED GIU 0.
+Khong outage moi, khong outage gia; max gap 1.579,911 s (duoi 1.580 s chi 0,089 s); slot-lanh de xuat 2 -> 3 (HB 6/6, DR 3/3, FP 3/3).
+(m) #165 THO 45,575/45,748/45,830 cho T2-222. F-218-T7-1 truong hop thu 6 (run 234, +942 s sau reattach #165).
+(q) neo: T10-222 truoc 244 -> sau 245; dieu phoi-222 = 246; parent-222 truoc 246 -> sau 247 (brief sai -1, da dinh chinh).
+VIET LAI aggregate trong luc lam viec: 220 lan 4 (18:08:36Z) + 221 lan 1 (18:11:15Z), ca hai trong cua W1a; khoi phuc ve ban A luc 18:21:12Z; GAP doi 2 lan (18:14, 18:25:19Z -> 1.479.798 B / 481ef462) + §149 moi do T01-222b viet 18:32:03Z (GAP hien 2.849 dong / 1.494.938 B / 3ea14bb0). T7 theo brief + ban A; tranh chap narrative A/B DA NGA NGU theo phan quyet truc tiep cua parent (handoff 01:45:33 +07 01/12) — xem §0.4 LIMITS.
+W1: T7 TU BAO 1 lan ghi trong W1b — F-222-T7-1 (stage paths 73 B luc ~18:32:55Z, ~9 s sau khi W1b mo 18:32:46Z; gate-check chay nhung lenh ghi khong phu thuoc dieu kien vao gate — loi quy trinh; xem §9 LIMITS + S9c appendix). Cac lan ghi khac deu ngoai cua W1. Chuoi 0 vi pham GIU 0 (da dut tu F-221-P1-1 dot 221); T10/parent phan co tinh vi pham nhe hay khong.

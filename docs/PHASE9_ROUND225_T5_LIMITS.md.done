@@ -1,0 +1,11 @@
+T5-225 ĐÓNG CỜ 04:10Z 01/12/2026 (trước hạn cờ ~05:00Z, hạn cứng 05:35:51Z).
+Verdict: REPLAY #168 REPAIR (106 install + 3 upgrade, tập trùng hệt repair #166, poll1 PASS 00:22:58Z).
+Quan sát #169 KHÔNG XÁC ĐỊNH ĐƯỢC (fail-closed — POSTBOOT không tới, không watcher, không bằng chứng đóng băng).
+Quan sát #170 REPAIR (106 install + 3 upgrade, tập trùng hệt #168/#166, poll1 PASS 03:51:51Z; verdict chính thức thuộc T5-226).
+Fold #13: ts → 1796097110, tập GIỮ 173; chuỗi repair toàn cục 8 → 9 (thêm #170).
+libevent-2.1-7 KHÔNG candidate lần thứ 15. W1 0 vi phạm; DECODE 0 vi phạm (không ghi trong cửa).
+LIMITS: docs/PHASE9_ROUND225_T5_LIMITS.md — 10135 B / md5 939a47b0db86b6a7160dbd4aaa562f87.
+Verify: verify-t5-225.py 51/51 PASS, 0 FAIL (chạy 03:57:59Z).
+Nguồn kiểm lúc 03:25Z + 03:37Z + 03:52Z + 03:55Z: 220 = 82e10b4b, 221 = 4e2d74e6, 222 = 1f78e6ba, 223 = 33caa827, 224 = b9a1833b, GAP prefix = 31b740e3 (khớp bản parent; §152 append thêm 03:45Z).
+Ghi nhận: MEMORY.md bị cắt mất 5 mục Đợt 219–223 lúc ~03:54Z (33.945 B → 15.579 B) — parent khôi phục.
+KHÔNG PUSH.

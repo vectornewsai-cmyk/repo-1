@@ -1,0 +1,14 @@
+P3-224 DONE (redo) — 01:51Z 01/12/2026
+Verdict: CHẤP NHẬN CÓ ĐIỀU KIỆN
+J live 34/34 (0 trượt); J15 offline 0/408, biên 3,391 s KHÔNG ĐỔI
+N11b: +1 điểm b-224 (1,516 ms) — n 18→19, median 2,601→2,592 s, mean 3,400→3,300 s, ĐẠT 17/19
+Sampler v2: CHẠY cho b/c/d (early-rate 76,2%) — lần đầu kể từ 221
+D-sàn12: mất sạch lần đầu (1/408; do 224-a #1 12,484 ms)
+RMS=0 pha 1: (A)=3 mẫu đơn lẻ (long 1, a 2); (B) chuỗi ≥3 = 0
+playFalse: 0/6 pass — đề xuất đóng mục theo dõi
+Re-decode [270,300]: 3/5 nhanh hơn; cộng dồn 27/40
+Boot: #168 (smoke/long/a) → reboot 01:18:39Z → #169 (b/c/d); driver resume OK att1
+LIMITS viết trên boot #169; không có probe nào đang chạy lúc reboot (chỉ driver chờ trip pass b bị giết)
+W1: P3 0 vi phạm (mọi pass sau khi W1c đóng-out 00:37:38Z)
+Bundle index-B1Jbdgz2.js md5 15532c1a — KHÔNG ĐỔI
+Nguồn xác minh 01:50:47Z: 220 82e10b4b, 221 4e2d74e6, 222 1f78e6ba, 223 33caa827, GAP 31b740e3

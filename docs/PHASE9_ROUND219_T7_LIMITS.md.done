@@ -1,0 +1,12 @@
+T7-219 DONE — 09:19Z 30/11/2026 (truoc han co ~11:00Z; han cung 11:35:51Z).
+LIMITS dong bang: docs/PHASE9_ROUND219_T7_LIMITS.md — 24.626 B / md5 cae91b944723ed7b978ae34fc721df26.
+Appendix: hidden_files/round219-t7/appendix219.py (25.931 B / cbda9d89d2928518e0ec6ece50c4e4a1) + appendix219.txt (10.470 B / 1c8ed44f7178b8b5843851ae04bba695) — 67 PASS, FAILS: 0 — ALL PASS.
+VERDICT: run 230 TIMEOUT (05:36:29Z, +38 s sau budget-end); CA #49 KHONG TINH theo luat cf-cuoi (cf-cuoi 6 s < 60); ho CA cong don GIU 44 = 26S/12T/6F. SUCCEEDED chain 2 -> 0 (DUT).
+Run 231 CANCELLED (05:55:22Z, parent dung bang cron.stop); cf-cuoi 1132 s la artefact cua lenh dung — de xuat KHONG tinh CA (cho parent phan).
+OUTAGE MOI (ung vien #12): 1 khoang lang 6606.398 s (06:45:34Z -> 08:35:40Z), bat dau 1h41m37s truoc reboot #160; 0 file sua doi tren dia trong lang (VM dong bang toan bo); nguyen nhan CHUA XAC DINH, nghieng host-side. Slot-lanh GIU 0 (HB 9/12, DR 5/7, FP 5/6). Nguong 1580 s GIU NGUYEN (3 gap nhip HB->FP sat nguong chi 0,138-0,416 s).
+(m) #158 THO 51,641/51,777/51,902; (m) #159 THO 45,283/45,361/45,425 (cho T2-219); (m) #160 KHONG DO DUOC.
+F-219-T7-1 (moi): DB chi giu ~7 ngay lich su — run 174/175 + signal run 228/229 da bi prune; appendix la archive duy nhat; ho CA mang theo bang so hoc.
+F-218-T7-1 (dieu tra them): run 230 la truong hop thu 3 viet-lai-khong-event; claimed-cuoi = dung thoi diem T10-218 timeout (05:36:23Z); gia thuyet: duong ket-thuc/timeout phia worker viet lai claimed (run 231 cancelled KHONG bi viet lai ung ho).
+W1 tu kiem: 0 vi pham — gate-check tuoi 3 duong marker truoc moi lan ghi (09:01:34Z, 09:05:22Z, 09:07:58Z, 09:14:55Z, 09:15:10Z, 09:17:18Z, 09:19:34Z); windows.md T4-219 chua ghi cua W1 nao toi 09:19Z; LIMITS ghi 09:18:53Z + sua nho 09:19:25Z, kiem sau ghi van khong co cua W1.
+Run 232 dang chay (sched/started/claimed 1796027751, +0 s) — snapshot cho T7-220.
+Nguon quyet: aggregate-218 BAN PARENT 74.792 B / 0828a1a3 (boot #160: btime 1796027231, boot_id 59b34880-d89a-4611-9c20-ac5851a73295). KHONG PUSH.

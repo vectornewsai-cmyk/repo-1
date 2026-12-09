@@ -1,0 +1,10 @@
+PHASE9_ROUND220_LIMITS.md
+size: 31479 B
+md5: 67d3d431976217c7f84e1d8ec2ff65f2
+flags closed: 10/12 (T01, T2, T4, T5, T7, P1, P2, P3, P4, T9)
+T56 NOT CLOSED (LIMITS 55607 B, no .done as of 14:28Z cutoff)
+T8 MISSING (no LIMITS/.done)
+verdict proposed: CHAP NHAN CO DIEU KIEN (FULL PASS: NO)
+T10-220 closed ~14:28Z 30/11/2026 (within hard deadline 14:35:51Z)
+aggregate-219 parent verified unchanged: 71967 B / adb1513b
+section 14.2 left EMPTY for parent (34 bytes: header + blank line)

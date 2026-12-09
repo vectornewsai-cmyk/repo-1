@@ -1,0 +1,10 @@
+T7-221 DONE — 15:31Z 30/11/2026
+LIMITS: docs/PHASE9_ROUND221_T7_LIMITS.md — 25.095 B / md5 ffa24f97b695b23d4fba972f48267662 (mtime 15:31:11Z)
+Appendix: hidden_files/round221-t7/appendix221.py (24.913 B / 2927d926b6fc07f299dfe40dc499658b) + appendix221.txt (10.970 B / df12f7b832c4a3909f0a40cd75ff6f39) — FAILS: 0 — ALL PASS (61 PASS)
+Verdict: run 233 TIMEOUT (14:39:36Z, 225 s sau budget-end); CA #51 TÍNH (cf-cuối 224 >= 60); họ CA 44 -> 45 = 26S/13T/6F; SUCCEEDED chain 1 -> 0.
+OUTAGE: KHÔNG CÓ outage mới, KHÔNG CÓ outage giả; max gap 1.579.897 s (dưới ngưỡng 1.580 s chỉ 0.103 s — sát thứ hai từng ghi); slot-lành đề xuất 1 -> 2 (HB 6/6, DR 3/3, FP 3/3).
+(m): #163 THÔ 43,304/43,479/43,797 (cho T2-222).
+F-218-T7-1: trường hợp thứ 5 viết-lại-không-event (run 233, 14:35:52Z) — verdict CA #51 KHÔNG NHẠY với cơ chế này (không có viết-lại, cf vẫn 5.245 s >= 60).
+F-219-T7-1: prune tiến thêm 2 run (1949f57a + 17c51ba6 mất khỏi DB; dự báo 17c51ba6 sống sót SAI); mô hình "cửa sổ đúng biên retention" BỊ BÁC (span 594.000 s).
+Boot #164 MỚI 15:11:30Z (btime 1796051490, T4-221 kiểm độc lập; ước lượng ban đầu của T7 lệch +7 s, đã đính chính trong appendix).
+W1: T7 0 vi phạm. Run 234 đang chạy, dispatch trễ +225 s (14:39:36Z) — snapshot cho T7-222.

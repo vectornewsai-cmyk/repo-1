@@ -1,0 +1,15 @@
+P4-221 DONE 2026-11-30T16:56Z (han co ~17:00Z, han cung 17:35:51Z)
+LIMITS: docs/PHASE9_ROUND221_P4_LIMITS.md 39723 B md5 90ff0af5dabe5a79f500f004ed9370ac (dong bang truoc .done)
+Verdict: CHAP NHAN CO DIEU KIEN
+Harness 55/56 x3 (chi N2a lan 25, bit-identical; GHI NHAN 11; run1+run2 tren #163, run3 tren #164 sau reboot); N2a GIU CHUA (worstErr 0,39800236722239146 st / worstAM 0,533859756390392 / worstSB 0,16009137668798298); wide 20/20 (nguon P1-206); tsc sach (dau + cuoi #164); vite PASS bundle index-B1Jbdgz2.js md5 15532c1a (y het 214-220); suite 40/40; suite P3-221 139/139 (log cuoi; 213P3 PASS ngay lan dau, dot thu hai lien tiep sach)
+Drift CHAN DOAN, KHONG verdict ((j3)-217): cum long 44 / a 30 / b 18 / c 24 / d 27 = 143 (220: 89); max MOVING +1,167 s (long); max THO 1,015 s (d) la mau THAT (peakHz=2455), khong phai artefact peakHz=0 nhu c-220; tham chieu lich su: nguong <=15 -> 0/5, luat cu >=1 cum -> 0/5; khong quan he don dieu giua tai may va so cum
+J live 35/35, 0 truot (ca 5 pass tren #164; a att2, con lai att1); J15 offline 0/318 bien 3,391 s khong doi; J15 > 15 s: 166 rebuild (+29 tu 221), 4 phan biet that (209-long); J12 > 12 s: 202 (+33); A-R2-goc 15/318 (+2 moi: c #4, long #9); vot max 6,61x, >2x 21 cap (+2: c #4 2,41x, long #9 4,49x)
+N11b: 1 DIEM MOI (b-221: loadPreClick 1,08, decode 4,561 s), n=13, median 2,610 s mean 3,811 s DAT 11/13 (kiem lai doc lap; click long 5,41 / a 1,97 / c 2,78 / d 2,13 — deu >= 1,2). DINH CHINH P3-221: median n=13 dung la 2,610 s, khong phai 2,601 s (do la median n=12)
+RMS=0 (A) 1 o long/a/d (moi 1 mau don) — CHAM nguong dieu tra recorder P3 §12 (b)-219 (>=3 pass); 2/3 mau tai rebuild (long #2, a #4), mau d idx 601 KHONG tai rebuild; (B) 0 moi pass; playFalse 0 ca hai pha, ca 5 pass (lan dau sach hoan toan); PFR 0 (cong don 0/111 lan load)
+FULL PASS KHONG CO (chan P4 55/56 x + chan yen #89 0/1 x; chuoi GIU 0)
+W1: P4 0 lan ghi/chay nang trong cua (W1a 15:37:05-15:41:06Z, W1b 15:52:18-15:56:03Z, W1c 15:56:33-16:00:19Z — deu #164; moi lan chay P4 deu qua gate-run221.sh: gate 2 lan kiem + nhanh DUNG + poll-kill 10 s; 0 lan bi chan, 0 abort). F-220-P4-1 DA KHAC PHUC VA CHUNG MINH o 221. Ghi nhan: F-221-P1-1 (P1 tu bao chay tsc+vite TRONG W1b — cung loi cau truc).
+Reboot giua dot: CO (#163 chet ~15:11:30Z-15:11:46Z, song ~7.202-7.218 s — chenh 16 s la lech dong ho qua reboot; #164 btime 1796051490); harness run1+run2 tren #163, moi viec sau 15:13Z tren #164; driver P3 tron tren #164.
+Doi chieu P3: 5 log analyze CHUA NGUYEN VAN trong analyze221-all.log cua P3 (194.813 B); so cum dive khop P3 tung pass (44/30/18/24/27=143). P3-221 LIMITS da publish luc P4 dong; T8/T9/T56 chua dong — T10 doi chieu khi dong dot.
+Nguon quyet: aggregate-220 40370 B md5 82e10b4b (ban parent; kiem 14:57Z: KHOP).
+Paths: phase9-round221-p4.txt (4 entry)
+Dong co: 16:56 UTC

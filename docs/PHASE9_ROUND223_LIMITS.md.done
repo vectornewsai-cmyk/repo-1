@@ -1,0 +1,10 @@
+T10-223 ĐÓNG SỔ — 23:30:52Z 30/11/2026 (TRONG hạn cứng 23:35:51Z)
+Aggregate: docs/PHASE9_ROUND223_LIMITS.md — 44.335 B / md5 266e9dbf22187c7896503febb5918f77
+Verdict đề xuất: CHẤP NHẬN CÓ ĐIỀU KIỆN. FULL PASS: KHÔNG (chân P4 ✗ + KHÔNG CÓ chân yên — đợt 223 không có T4).
+Cờ: 12/12 (11 luồng + T10).
+Số đếm (2 phương pháp, khớp từng số): đợt 223 = 12 batch / 20 entry / 20 đường dẫn / 19 file mới.
+Lũy kế 111–223 = 1.197/2.594/2.200/1.997. Chờ push 204–223 = 260/666/616/590. Tổng 1–223 = 1.845/8.464/4.980/4.980.
+Recheck 111–222 = 1.185/2.574/2.181/1.978 — KHỚP từng số với aggregate-222 bản parent.
+Chuỗi (q): T10-223 trước 248 → sau 249; điều phối-223 = 250; parent-223 trước 250 → sau 251.
+§14.2 ĐỂ TRỐNG HOÀN TOÀN — T10 KHÔNG VIẾT GÌ VÀO ĐÓ (parent viết quyết sau).
+Paths: ~/workspace/repo-1-push/paths-loop/phase9-round223-closing.txt (2 entry, NUL-delimited).

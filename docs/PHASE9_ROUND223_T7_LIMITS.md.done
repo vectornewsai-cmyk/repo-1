@@ -1,0 +1,17 @@
+T7-223 DONE — verdict run 235 + CA + OUTAGE đánh giá kép + (m) #167 THÔ
+LIMITS: docs/PHASE9_ROUND223_T7_LIMITS.md — 30.896 B / md5 c4ae7b49662f757d9ab2f62fb210981e (đóng băng 21:33:09Z)
+Appendix: hidden_files/round223-t7/appendix223.py (29.478 B / 148f9510135f214a538827052ac7f717) + appendix223.txt (13.456 B / eadf8a18c65fb805518e0e3d434d2d49) — 67 PASS / 0 FAIL — ALL PASS
+Run 235: TIMEOUT 20:41:20Z (+329 s sau budget-end); cf-cuối 225 s ≥ 60 → CA #53 TÍNH (TIMEOUT); họ CA 46 → 47 = 26S/14T/7F; SUCCEEDED chain GIỮ 0
+OUTAGE (đánh giá kép, quyết (h)-222): max gap 1.579,321 s — dưới 1.580 s là 0,679 s; dưới 1.600 s là 20,679 s; 0 gap vượt cả hai ngưỡng → KHÔNG outage mới, KHÔNG outage giả; gap không rơi vào vùng tranh chấp 1.580–1.600 s
+Slot-lành: HB 6/6, DR 3/3, FP 3/3 → đề xuất chuỗi 3 → 4
+(m) #167 THÔ (cho T2-224): 34,717 / 34,895 / 35,007 — nhanh nhất từng ghi; #166 mang theo: 41,726 / 41,955 / 42,157
+(q): T10-223 trước 248 → sau 249; điều phối-223 = 250; parent-223 trước 250 → sau 251
+F-218-T7-1: trường hợp thứ 7 viết-lại-không-event (run 235, +4.892 s sau reattach cuối) — verdict CA #53 KHÔNG NHẠY (không có viết-lại, cf vẫn 5.118 s ≥ 60)
+F-219-T7-1: f253dced ĐÃ BỊ PRUNE (dự báo T7-222 đã xảy ra); các bảng khác net 0
+Boot #167 MỚI 21:17:46Z (btime 1796073466); #166 chết ~21:17:46Z (sống 7.345 s)
+Bản ghi terminal-signal run 235: GIẢ theo đính chính khẩn #2 của parent — KHÔNG dùng làm nguồn, KHÔNG trích message; parent close đợt 222 ĐÃ XONG (21:17:32Z), đợt 223 ĐÃ MỞ
+GAP đổi trong lúc làm việc do T01-223 viết §150 (hợp lệ, đã xác minh) — ba aggregate quyết KHÔNG ĐỔI
+W1: 0 lần ghi trong W1 (gate-check tươi trước mỗi lần ghi)
+Paths: phase9-round223-t7.txt (2 entry: LIMITS + .done)
+KHÔNG PUSH. Chờ push 204–222 = 248/646/597/571.
+T7 đóng cờ.

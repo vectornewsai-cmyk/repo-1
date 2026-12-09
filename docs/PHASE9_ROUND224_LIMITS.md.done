@@ -1,0 +1,19 @@
+T10-224 ĐÓNG SỔ 02:35Z 01/12/2026 (TRONG hạn cứng 02:35:51Z 01/12/2026; hạn cờ ~02:00Z)
+Aggregate: docs/PHASE9_ROUND224_LIMITS.md — 41744 B / md5 08537045e4e42ebc9f387c2990390f80
+(§§0–§14; §14.2 ĐỂ TRỐNG HOÀN TOÀN cho parent run 238 — T10 không viết quyết nào vào đó)
+12/12 cờ + T10 (cờ thứ 13): T7 37880 B / 75ecba40; T5 7053 B / 15e244bd; T56 13508 B / 9266ce17;
+T01 7622 B / cc1f96dc; P1 20416 B / 452224c0; P2 47527 B / 69df102d; P3 20172 B / b152202c;
+P4 18963 B / 2661a909; T4 38753 B / 7d89c2a7 (bản đính chính sau đóng 01:42:09Z);
+T2 18786 B / 29d46408; T9 36169 B / 3a1890ab; T8 15141 B / e1c649a6.
+Đếm độc lập 2 phương pháp (script viết mới): python /tmp/count-224-t10b.py + shell /tmp/xcheck-224-t10.sh.
+Đợt 224: 13 batch / 28 entry / 28 đường dẫn / 27 file mới (chỉ GAP là không-mới).
+Lũy kế 111–224: 1210/2622/2227/2024. Chờ push 204–224: 273/694/643/617. Tổng 1–224: 1858/8492/5007/5007.
+Recheck 111–223: 1197/2594/2200/1997 — KHỚP TỪNG SỐ với aggregate-223 bản parent (shell lệch đúng -1/-1 artefact NUL cuối).
+Chuỗi (q): T10-224 trước 251 → sau 252; điều phối-224 = 253; parent-224 (run 238) trước 253 → sau 254.
+Verdict đề xuất: CHẤP NHẬN CÓ ĐIỀU KIỆN. FULL PASS: KHÔNG (yên #91 0/1; P4 harness 55/56; T8 harness 0/6 không chạy).
+Chờ parent-238 phán ở §14.2: chuỗi 0 vi phạm W1 (F-224-T56-3: T10 đề xuất KHÔNG TÍNH → 0 → 1);
+chuỗi DECODE (F-224-T2-1: T10 đề xuất VI PHẠM → 2 → 3; F-224-P1-2 KHÔNG phải vi phạm);
+chuỗi ENOSPC (T10 đề xuất 71 → 72 theo định nghĩa đứng (d)-223; T2 phán GIỮ 71);
+(m) FINAL #167 UNDETERMINED, n GIỮ 81/95; CA #54 TÍNH; slot-lành 4 → 5; OUTAGE ngưỡng CHƯA NGÃ NGŨ.
+Closing paths: phase9-round224-closing.txt — 67 B / md5 31a9fa6e262f6dc85105855716f36001 (2 entry: LIMITS + .done).
+KHÔNG sửa aggregate-220/221/222/223, KHÔNG sửa GAP, KHÔNG sửa MEMORY.md, KHÔNG viết §14.2-224. KHÔNG push.

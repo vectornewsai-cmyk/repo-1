@@ -1,0 +1,9 @@
+T7-220 DONE — 11:44Z 30/11/2026
+LIMITS: docs/PHASE9_ROUND220_T7_LIMITS.md — 22.736 B / md5 40399a782236eb04d1b2237643cd0da2 (mtime 11:43:57Z)
+Appendix: hidden_files/round220-t7/appendix220.py (23.531 B / 285cc7ed3133acbc6b7f74e1bee230de) + appendix220.txt (9.786 B / 87ca5d08b31ad6bc85c8248932eb421e) — FAILS: 0 — ALL PASS (67 PASS)
+Verdict: run 232 SUCCEEDED (11:22:59Z); CA #50 KHÔNG TÍNH (cf-cuối 56 < 60, sát ngưỡng 4 s); họ CA GIỮ 44 = 26S/12T/6F; SUCCEEDED chain 0 → 1.
+OUTAGE: KHÔNG CÓ outage mới; max gap 1.579.976 s (dưới ngưỡng 1.580 s chỉ 0.024 s — sát nhất từng ghi); slot-lành đề xuất 0 → 1 (HB 5/5, DR 2/2, FP 2/2).
+(m): #161 THÔ 51,607/52,045/52,145; #162 THÔ 42,116/42,316/42,549.
+F-218-T7-1: trường hợp thứ 4 viết-lại-không-event (run 232, 11:22:03Z) — quyết định CA #50.
+F-219-T7-1: prune tiến thêm 1 run (2e0ce3f4 mất khỏi DB); run 1949f57a sẽ bị prune trước T7-221.
+W1: T7 0 vi phạm. Run 233 đang chạy (snapshot cho T7-221).

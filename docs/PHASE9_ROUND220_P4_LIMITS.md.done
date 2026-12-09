@@ -1,0 +1,15 @@
+P4-220 DONE 2026-11-30T12:48Z (han co ~14:00Z, han cung 14:35:51Z)
+LIMITS: docs/PHASE9_ROUND220_P4_LIMITS.md 39493 B md5 ff8c3e42eec2c0936a6a3ab23ac7541b (dong bang truoc .done)
+Verdict: CHAP NHAN CO DIEU KIEN
+Harness 55/56 x3 (chi N2a lan 24, bit-identical; GHI NHAN 11; ca 3 lan tren #162); N2a GIU CHUA (worstErr 0,39800236722239146 st / worstAM 0,533859756390392 / worstSB 0,16009137668798298); wide 20/20 (nguon P1-206); tsc sach (dau + cuoi #162); vite PASS bundle index-B1Jbdgz2.js md5 15532c1a (y het 214-219); suite 40/40; suite P3-220 139/139 (log cuoi; 213P3 PASS ngay lan dau, khong lap flake 219)
+Drift CHAN DOAN, KHONG verdict ((j3)-217): cum long 28 / a 11 / b 11 / c 17 / d 22 = 89 (219: 97); max MOVING -0,663 s (a + c); max THO 1,611 s (c) la artefact mau peakHz=0 truoc tieng dau — max S2 thuc 0,685 s; tham chieu lich su: nguong <=15 -> 2/5 (a, b), luat cu >=1 cum -> 0/5; khong quan he don dieu giua tai may va so cum
+J live 28/28, 0 truot (ca 5 pass tren #162, att1); J15 offline 0/283 bien 3,391 s khong doi; J15 > 15 s: 137 rebuild, 4 phan biet that (209-long); J12 > 12 s: 169 (was 167 theo log r2p219 — dinh chinh 146 trong LIMITS P4-219); A-R2-goc 13/283 (0 moi); vot max 6,61x, >2x 19 cap (1 moi: c #4, 2,55x)
+N11b: 1 DIEM MOI (b-220: loadPreClick 0,91, decode 1,907 s), n=12, median 2,601 s mean 3,749 s DAT 10/12 (kiem lai doc lap; click long 6,98 / a 3,74 / c 1,72 / d 2,14 — deu >= 1,2)
+playFalse pha1 = 1 (chi d, flip sau rebuild #2 idx 1626 — lan dau ke tu long-218); playFalse pha2: a/c/d moi pass 1; RMS=0 (A) 0 moi pass; (B) 0 moi pass; PFR 0 (cong don 0/106 lan load)
+FULL PASS KHONG CO (chan P4 55/56 x + chan yen #88 0/1 x; chuoi GIU 0)
+W1: P4 0 lan ghi/chay nang trong cua (W1a 12:00:24-12:03:55Z, W1b 12:05:05-12:08:45Z, W1c 12:17:56-12:22:01Z — deu #162; moi lan chay P4 deu kiem gate tuoi trong cung lenh, chi chay khi SACH). F-220-P4-1 TU BAO: P4 chay tsc+vite TRONG LUC co DECODE-MEASURING dat (11:44:00-11:46:22Z) — gate chi liet ke co, khong co nhanh dung; smoke P3 chay trong luc tsc (load1 11,63-12,32); parent/T10 phan cuoi muc vi pham. T4-220 de xuat dot 220: 1 VI PHAM NHE (F-220-T2-6).
+Reboot giua dot: KHONG CO (boot #162 song suot dot; moi lan do/phan tich cua P4 tren #162; driver P3 11:46:43-12:38:01Z, 5/5 att1, khong retry).
+Doi chieu P3: 5 log analyze BYTE-IDENTICAL voi analyze220-all.log cua P3 (chi chenh 3 byte newline cuoi moi log). P3-220 LIMITS chua publish luc P4 dong; T8/T9 chua dong; T56 .done chua co luc P4 kiem 12:41Z — T10 doi chieu khi dong dot.
+Nguon quyet: aggregate-219 71967 B md5 adb1513b (ban parent; kiem 11:38Z: KHOP). Boot do: tat ca tren #162.
+Paths: phase9-round220-p4.txt (4 entry)
+Dong co: 12:48 UTC

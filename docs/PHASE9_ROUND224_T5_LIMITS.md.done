@@ -1,0 +1,10 @@
+T5-224 ĐÓNG CỜ 01:06Z 01/12/2026 (trước hạn cờ ~02:00Z, hạn cứng 02:35:51Z).
+Verdict: REPLAY #167 CHẠY THẬT (172 install + 2 upgrade, tập trùng hệt #165, đủ 5 chân).
+Quan sát #168 REPAIR (106 install + 3 upgrade, poll1 PASS 00:22:58Z; verdict chính thức thuộc T5-225).
+Fold #12: ts → 1796084578, tập GIỮ 173; chuỗi repair toàn cục 7 → 8.
+libevent-2.1-7 KHÔNG candidate lần thứ 14. W1 0 vi phạm.
+LIMITS: docs/PHASE9_ROUND224_T5_LIMITS.md — 7.053 B / md5 15e244bd81d2c9294d25874e3d290d5e.
+Verify: verify-t5-224.py 44/44 PASS, 0 FAIL (chạy lại ~01:06Z).
+Nguồn kiểm lúc 01:05:02Z + 01:06:03Z: 220 = 82e10b4b, 221 = 4e2d74e6, 222 = 1f78e6ba, 223 = 33caa827, GAP = b8d8a95c (khớp bản parent).
+(q): T10-224 trước 251 → sau 252; điều phối-224 = 253; parent-224 trước 253 → sau 254.
+KHÔNG PUSH.
