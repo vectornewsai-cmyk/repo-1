@@ -1,0 +1,362 @@
+/**
+ * phase1-timeline.css — Giai đoạn 1: toolbar trên timeline + chuẩn hóa
+ * timeline theo mockup v4 (đã duyệt 09/12/2026).
+ *
+ * File này OVERRIDE styles.css (import sau styles.css trong main.tsx,
+ * theo thứ tự kế hoạch §5.1). Chỉ chứa style cho vùng timeline.
+ *
+ * Token: accent dùng var(--accent) — tokens worker đổi --accent tím
+ * (#8b7cf6) sang cyan #48B7D0; fallback #48B7D0 giữ đúng màu khi token
+ * chưa đổi. Màu dải track theo loại: video cyan, audio xanh lá,
+ * text hổ phách, sticker hồng, image teal (không dùng tím — tím chỉ cho AI).
+ */
+
+/* ============ 1. Hàng toolbar chỉnh sửa 40px (trên ruler) ============ */
+.tl-edit-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  flex: none;
+  padding: 0 8px;
+  background: var(--bg1);
+  border-bottom: 1px solid var(--border-soft);
+  position: relative;
+  z-index: 20;
+}
+
+.tl-tb-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tl-tb-sep {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+  margin: 0 6px;
+  flex: none;
+}
+
+.tl-tb-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text);
+  cursor: pointer;
+  flex: none;
+}
+
+.tl-tb-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: transparent;
+}
+
+.tl-tb-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Nút bật (Magnet/Snap/Ripple đang bật, Marker không có trạng thái). */
+.tl-tb-btn.is-pressed {
+  color: var(--accent, #48b7d0);
+  background: var(--accent-dim);
+  border-color: var(--accent, #48b7d0);
+}
+
+/* Nút "sắp có": mờ 50% + chấm vàng, không bấm được (disabled). */
+.tl-tb-btn.is-coming {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tl-tb-btn.is-coming:hover {
+  background: transparent;
+}
+
+.tl-tb-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f2b544;
+  pointer-events: none;
+}
+
+/* Tooltip 400ms: chỉ hiện sau 400ms hover/focus, có phím tắt dạng kbd. */
+.tl-tb-tip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(2px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 60;
+  transition: opacity 120ms ease 0s, visibility 0s linear 120ms, transform 120ms ease 0s;
+}
+
+.tl-tb-btn:hover .tl-tb-tip,
+.tl-tb-btn:focus-visible .tl-tb-tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+  transition-delay: 400ms, 400ms, 400ms;
+}
+
+.tl-tb-tip kbd {
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 10px;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+
+.tl-tb-coming {
+  color: #f2b544;
+  font-weight: 600;
+}
+
+/* Menu "…" (Thêm): nút mở + danh sách, mục nào cũng "sắp có". */
+.tl-tb-more-wrap {
+  position: relative;
+}
+
+.tl-tb-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  z-index: 65;
+  cursor: default;
+}
+
+.tl-tb-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 188px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px;
+  z-index: 70;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.tl-tb-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 8px;
+  font-size: 12px;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tl-tb-menu-item svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--muted);
+}
+
+.tl-tb-menu-item .tl-tb-item-label {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.tl-tb-menu-item.is-coming {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tl-tb-dot-inline {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f2b544;
+  flex: none;
+}
+
+.tl-tb-menu-item .tl-tb-coming {
+  font-size: 11px;
+}
+
+/* ============ 2. Track header 200px + dải màu 3px trái ============ */
+.tl-gutter {
+  width: 200px;
+}
+
+.tl-gutter-head {
+  height: 28px;
+}
+
+.tl-track-head {
+  position: relative;
+  padding-left: 15px; /* 3px dải màu + 12px đệm như cũ */
+  gap: 5px; /* Giai đoạn 1 polish đợt 269: 7px → 5px để label "Video 1" đủ chỗ */
+}
+
+/* Giai đoạn 1 polish đợt 269: cờ track 24px → 20px + icon 13px — video có
+   3 cờ (72px) nên label chỉ còn ~40px ở gutter 200px và "Video 1" bị cắt
+   thành "Vid…". Thu cờ + gap 5px cho label ~60px, vừa "Video 1"/"Video 10". */
+.tl-track-flag {
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+}
+
+.tl-track-flag svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Nút thêm track: icon Lucide thay emoji (đợt 269) — căn icon với dấu ＋. */
+.tl-add-track button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tl-add-track button svg {
+  width: 13px;
+  height: 13px;
+}
+
+.tl-track-head::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+}
+
+.tl-head-video::before {
+  background: #48b7d0;
+}
+
+.tl-head-audio::before {
+  background: #3fa66a;
+}
+
+.tl-head-text::before {
+  background: #d9a441;
+}
+
+.tl-head-sticker::before {
+  background: #d96ba0;
+}
+
+.tl-head-image::before {
+  background: #3fa6a0;
+}
+
+.tl-track-icon {
+  display: flex;
+  align-items: center;
+  flex: none;
+  color: var(--muted);
+}
+
+.tl-track-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ============ 3. Ruler 28px + render bar 4px ============ */
+.tl-ruler {
+  height: 28px;
+}
+
+.tl-tick span {
+  padding-top: 5px;
+}
+
+/* Thanh trạng thái render: trung tính vì store chưa có dữ liệu
+   render/cache — KHÔNG bịa % đã render (xanh lá/vàng/đỏ chỉ khi có
+   dữ liệu thật ở Giai đoạn 2). */
+.tl-renderbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  pointer-events: none;
+}
+
+.tl-renderbar.is-neutral {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 0 8px,
+    rgba(255, 255, 255, 0.04) 8px 16px
+  );
+}
+
+/* ============ 4. Playhead 1px cyan + tay cầm tam giác 12px ============ */
+.tl-playhead-line {
+  top: -28px;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--accent, #48b7d0);
+  box-shadow: none;
+}
+
+.tl-playhead-handle {
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background: var(--accent, #48b7d0);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* ============ 5. Lane: màu nền theo loại (bổ sung sticker/image) ============ */
+.tl-lane.lane-sticker {
+  background-color: rgba(217, 107, 160, 0.04);
+}
+
+.tl-lane.lane-image {
+  background-color: rgba(63, 166, 160, 0.04);
+}
+
+/* ============ 6. Clip bo 4px + highlight 1px trắng mờ mép trên ============ */
+.tl-clip {
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.tl-clip.selected {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 2px var(--accent), 0 2px 12px rgba(0, 0, 0, 0.5);
+}

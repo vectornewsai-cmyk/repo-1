@@ -5,13 +5,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { TextClip, VideoClip, VideoSpec } from "@repo-1/video-spec";
 import { isSpeedable, maskGeometryAtTrack, stickerUrl } from "@repo-1/video-spec";
+import { effectivePan, effectiveTrackMuted } from "@repo-1/video-spec";
 import type { ImageClip, StickerClip } from "@repo-1/video-spec";
 import { useStore } from "./store";
 import type { MediaItem } from "./media";
 import { MediaPool } from "./media";
 import { clamp } from "./lib";
 import { seekAll, SEEK_TIMEOUT_EXTENSIONS, Seeker, type SeekTarget } from "./lib/seek";
-import { AudioEngine, computeClipGain, toPreviewFx } from "./lib/audioEngine";
+import { AudioEngine, computeClipGain, setSharedAudioEngine, toPreviewFx } from "./lib/audioEngine";
 import type { ActiveAudioSource } from "./lib/audioEngine";
 import {
   MOTION_BLUR_PREVIEW_ENABLED,
@@ -221,18 +222,79 @@ import {
   enhancePreviewDebug,
   enhancePreviewPlan,
   gatedNoiseSigmaFromBandSigmas,
-  meanAbsLumaNeighborDiff,
+  heldNoiseSigmaForCut,
+  meanAbsLumaNeighborDiffHV,
   motionBandLumaFromBandData,
   motionEstimateFromBandLuma,
   noiseSigmaFromMeanAbsDiff,
+  stabilizeSmoothingOf,
   type EnhancePreviewDebug,
 } from "./lib/enhancePreview";
+// Đợt 245 P1: stabilize preview THẬT (ước lượng chuyển động +
+// làm mượt quỹ đạo + dịch ngược), thay zoom-only — xem lib/stabilizePreview.ts.
+import {
+  STABILIZE_BLUR_HALF_RES,
+  STABILIZE_CENTER_SMOOTHING,
+  STABILIZE_GAUSSIAN_SMOOTHING,
+  STABILIZE_WINDOW_H,
+  STABILIZE_WINDOW_H_SMOOTHING,
+  STABILIZE_NO_DELAY_I,
+  STABILIZE_MART_Q,
+  STABILIZE_MARTGAUSS_R,
+  STABILIZE_MARTDELAY_S,
+  STABILIZE_MARTZOOM_T,
+  STABILIZE_MARTSHRINK_U,
+  stabilizeShrinkSmoothed,
+  STABILIZE_MARTSPAN_V,
+  stabilizeMartSpanWindow,
+  STABILIZE_DEADBAND_AE,
+  stabilizeDeadbandSmoothed,
+  STABILIZE_ANCHOR_Y,
+  STABILIZE_ANCHOR_Y_FRAMES,
+  STABILIZE_ANCHOR_Y_BLEND,
+  STABILIZE_MULTIBASE_Z,
+  stabilizeMultibaseDelta,
+  STABILIZE_STRIDE1_J,
+  stabilizeEstimateSize,
+  stabilizeEstimateMaxShift,
+  stabilizeEstimateBlock,
+  STABILIZE_ESTIMATE_STRIDE,
+  STABILIZE_ESTIMATE_MIN_INTERVAL_MS,
+  STABILIZE_ESTIMATE_MAX_SKIP_GAP_FRAMES,
+  STABILIZE_DELAY_RING_MAX,
+  STABILIZE_ESTIMATE_MODE,
+  STABILIZE_FOLD_BLUR_OFFSCREEN,
+  STABILIZE_RESEED_MAX_BACKSTEP_FRAMES,
+  stabilizeShouldReseed,
+  stabilizeShouldSkipEstimateByMode,
+  STABILIZE_LABEL_FORCE,
+  STABILIZE_PREVIEW_DELAY_SECONDS,
+  StabilizeProfile,
+  StabilizeTrajectory,
+  estimateTranslation,
+  luma709FromRgbaU8,
+  selectDelayedEntry,
+  stabilizeAppliedZoom,
+  stabilizeBlurHalfGeometry,
+  stabilizePickDrawLabel,
+  stabilizeFoldDrawEligible,
+  stabilizeFoldDrawGeometry,
+  stabilizeRingSlotSize,
+  stabilizeShiftZoomFor,
+  stabilizeZoomAmplify,
+  stabilizeWindowSeconds,
+  type StabilizeFoldDrawGeometry,
+  type StabilizeLabelSource,
+} from "./lib/stabilizePreview";
 // N5 (Phase 9): preview dùng spec đã làm phẳng nested + gộp adjustment
 // (xem apps/web/src/lib/NESTED_PREVIEW_LIMITS.md). Chỉ luồng này sửa preview.tsx.
 import {
   buildPreviewSpecFailsoft,
+  flattenForPreview,
+  resolveFlatClipOrigin,
   skippedEffectReason,
   visibleSkippedReasons,
+  type FlatClipOrigin,
   type SkippedReasonAttribution,
 } from "./lib/nestedPreview";
 // Đợt 62 R6 — key instance cho clip + phục hồi decoder error (đóng nợ
@@ -274,6 +336,29 @@ interface Viewport {
   offX: number;
   offY: number;
 }
+
+// ---- Đợt 271 P1 — RECT-FIX (a): backing store CỐ ĐỊNH của canvas preview ----
+// Trước đây backing store = wrap.clientWidth/Height × dpr nên rect đo đổi
+// theo cửa sổ (1406×791 @2560×1440 vs 766×431 @1920×1080) → MAE tuyệt đối
+// không so được cross-rect; chuẩn hoá trong probe (b) đã THẤT BẠI ở 270
+// (static |Δ| 2,62 mới vs 1,33 cũ — resample blur phụ thuộc cỡ rect).
+// Bản đầu (a) chỉ khóa chiều RỘNG (1280) mà để chiều cao theo tỉ lệ wrap:
+// THẤT BẠI — wrap đợt 271 là 1947×791 (tỉ lệ 2,46:1, không phải 16:9 như
+// 270) nên backing ra 1280×520, rect 924×520, và S=0,72 làm cổng tap
+// deint tắt → seek fail (xem LIMITS 271 §4). Nay khóa CẢ HAI chiều:
+// backing = 1280×720 (× dpr, giữ như cũ để HiDPI không mềm) ở MỌI cửa
+// sổ, mọi tỉ lệ wrap; rect đo = toàn canvas 1280×720, MAE khôi phục so
+// sánh thật; OLD và NEW method hội tụ (cùng lưới 640×360).
+// Tác dụng phụ đã biết (xem LIMITS 271 §4): khi tỉ lệ wrap ≠ 16:9,
+// CSS (width/height 100%) kéo bitmap 16:9 dãn theo khung wrap (trạng
+// thái inspector-đóng: dãn ngang ~1,38×, nhìn thấy được) và toProject
+// (hit-test/kéo-thả chữ, dùng rect CSS × dpr) lệch theo cùng hệ số.
+// ĐÃ SỬA đợt 272: object-fit:contain cho canvas + toProject dùng
+// content-rect đã letterbox — cần verify O8. HiDPI:
+// backing vẫn nhân dpr nên rect tuyệt đối đổi theo dpr — so sánh
+// cross-dpr vẫn chưa khôi phục (giới hạn đã ghi; đo đợt này dpr=1).
+const PREVIEW_FIXED_BACKING_W = 1280;
+const PREVIEW_FIXED_BACKING_H = 720;
 
 function computeViewport(cw: number, ch: number, spec: VideoSpec): Viewport {
   const scale = Math.min(cw / spec.meta.width, ch / spec.meta.height);
@@ -521,6 +606,9 @@ function previewViewportScale(W: number, H: number): number {
 // → trả null, giữ drawSrc cũ.
 // Xem lib/enhancePreview.ts (ánh xạ thuần) + LIMITS đợt 60 Q1.
 let enhanceCanvas: HTMLCanvasElement | null = null;
+// Đợt 253 P1 — canvas nửa độ phân giải cho lớp blur (nhiệm vụ (6)):
+// tái dùng như enhanceCanvas; chỉ resize khi khổ đổi.
+let blurHalfCanvas: HTMLCanvasElement | null = null;
 
 function enhancePreviewSource(
   src: CanvasImageSource,
@@ -529,9 +617,19 @@ function enhancePreviewSource(
   blurPx: number,
   blendAlpha: number,
   zoom: number,
+  // Đợt 245 P1 — dịch khung stabilize thật (px letterbox, correction =
+  // smoothed − raw): vẽ lệch theo shift rồi zoom che viền. shift 0/0 =
+  // hành vi cũ (chỉ zoom gợi ý).
+  shift?: { x: number; y: number },
+  // Đợt 249 P1 — force: ép đi qua offscreen dù zoom==1/shift 0/alpha 0
+  // (chỉ dùng cho delay preview: khung hiển thị TRỄ phải qua canvas
+  // offscreen để thay khung hiện tại bằng khung trong ring — nếu trả
+  // null thì drawSrc giữ nguyên khung hiện tại, delay mất tác dụng).
+  force?: boolean,
 ): HTMLCanvasElement | null {
   if (typeof document === "undefined") return null;
-  if (blendAlpha <= 0 && zoom === 1) return null;
+  const hasShift = !!shift && (shift.x !== 0 || shift.y !== 0);
+  if (!force && blendAlpha <= 0 && zoom === 1 && !hasShift) return null;
   if (!enhanceCanvas) enhanceCanvas = document.createElement("canvas");
   const cw = Math.max(2, Math.round(w));
   const ch = Math.max(2, Math.round(h));
@@ -544,21 +642,71 @@ function enhancePreviewSource(
   // Zoom crop quanh tâm: vẽ phóng to zoom lần rồi để canvas cắt viền.
   const zx = (cw * (zoom - 1)) / 2;
   const zy = (ch * (zoom - 1)) / 2;
+  // Đợt 245 P1: cộng shift stabilize thật vào vị trí vẽ (dịch khung theo
+  // correction; zoom đã tính để che viền của chính shift này).
+  const dx = -zx + (shift?.x ?? 0);
+  const dy = -zy + (shift?.y ?? 0);
   cctx.clearRect(0, 0, cw, ch);
   // 1. Khung gốc (có zoom crop). 2. Bản mờ pha theo alpha, CÙNG hình học
   // zoom — source-over với globalAlpha=a cho đúng (1-a)·gốc + a·blur:
   // vẽ đè bản blur với alpha a lên nền gốc (không cần canvas phụ).
   // a=1 → đúng bằng đường blur thuần cũ (khung toàn mờ); a=0 → chỉ
   // bước 1 chạy (blendAlpha<=0 đã return null khi zoom==1).
-  cctx.drawImage(src, -zx, -zy, cw * zoom, ch * zoom);
+  cctx.drawImage(src, dx, dy, cw * zoom, ch * zoom);
   if (blendAlpha > 0 && blurPx > 0) {
     cctx.save();
     cctx.globalAlpha = Math.min(1, Math.max(0, blendAlpha));
     setCtxFilter(cctx, `blur(${blurPx.toFixed(2)}px)`);
-    cctx.drawImage(src, -zx, -zy, cw * zoom, ch * zoom);
+    cctx.drawImage(src, dx, dy, cw * zoom, ch * zoom);
     cctx.restore();
     setCtxFilter(cctx, "");
   }
+  return enhanceCanvas;
+}
+
+/**
+ * Chỉ vẽ BẢN BLUR denoise lên enhanceCanvas (đợt 252 P1 — THÍ NGHIỆM
+ * BLUR-OVERLAY, nhiệm vụ (m)-251): cùng hình học zoom/shift + cùng
+ * filter blur + alpha như bước blur trong enhancePreviewSource, nhưng
+ * KHÔNG vẽ base — canvas trả về chỉ chứa lớp overlay mờ (trong suốt
+ * ngoài vùng blur) để bước vẽ cuối drawImage nó lên ctx chính. Dùng khi
+ * STABILIZE_FOLD_BLUR_OFFSCREEN = true: base vẫn gộp trực tiếp, blur
+ * giữ trên offscreen (như đường cũ 250) để xem bal/off có hồi về
+ * ~0,55× không. Canvas dùng chung enhanceCanvas với enhancePreviewSource
+ * (đường gộp không gọi enhancePreviewSource trong cùng tick nên không
+ * đụng). Trả null khi không có việc blur (blendAlpha/blurPx ≤ 0).
+ */
+function enhanceBlurOverlaySource(
+  src: CanvasImageSource,
+  w: number,
+  h: number,
+  blurPx: number,
+  blendAlpha: number,
+  zoom: number,
+  shift?: { x: number; y: number },
+): HTMLCanvasElement | null {
+  if (typeof document === "undefined") return null;
+  if (blendAlpha <= 0 || blurPx <= 0) return null;
+  if (!enhanceCanvas) enhanceCanvas = document.createElement("canvas");
+  const cw = Math.max(2, Math.round(w));
+  const ch = Math.max(2, Math.round(h));
+  if (enhanceCanvas.width !== cw || enhanceCanvas.height !== ch) {
+    enhanceCanvas.width = cw;
+    enhanceCanvas.height = ch;
+  }
+  const cctx = enhanceCanvas.getContext("2d", { willReadFrequently: true });
+  if (!cctx) return null;
+  const zx = (cw * (zoom - 1)) / 2;
+  const zy = (ch * (zoom - 1)) / 2;
+  const dx = -zx + (shift?.x ?? 0);
+  const dy = -zy + (shift?.y ?? 0);
+  cctx.clearRect(0, 0, cw, ch);
+  cctx.save();
+  cctx.globalAlpha = Math.min(1, Math.max(0, blendAlpha));
+  setCtxFilter(cctx, `blur(${blurPx.toFixed(2)}px)`);
+  cctx.drawImage(src, dx, dy, cw * zoom, ch * zoom);
+  cctx.restore();
+  setCtxFilter(cctx, "");
   return enhanceCanvas;
 }
 
@@ -746,21 +894,46 @@ function deintBobNearestSource(
 // theo src từ đợt 63 R6, riêng cache này thì chưa). Mọi thất bại
 // (không có document/context, video chưa load, getImageData lỗi) →
 // null = giữ hành vi cũ (k=1), không crash, không đoán bừa.
-let enhanceNoiseSigmaCache: { key: string; sigma: number | null } | null = null;
+// Đợt 206 P2: cache giữ cả H/V (σ̂_H trung bình 3 dải + V−H) để vẽ lại
+// cùng frame trả lại cùng số cho quy tắc răng cưa (xem
+// denoiseSigmaForAdaptiveKCombing) — tính từ cùng 3 lần getImageData,
+// không thêm lần đọc pixel nào.
+let enhanceNoiseSigmaCache: {
+  key: string;
+  sigma: number | null;
+  hMean: number | null;
+  vMinusH: number | null;
+} | null = null;
 let enhanceNoiseScratchCanvas: HTMLCanvasElement | null = null;
+
+// Đợt 205 P2 — σ̂ có gate THÔ của khung trước theo (clipId, src), để hold
+// qua cắt cảnh (xem heldNoiseSigmaForCut trong lib/enhancePreview.ts): lưu
+// σ̂ THÔ (chưa hold) của khung k−1 — đúng như probe-204-p2b đo (prevGate
+// cập nhật bằng gate mỗi khung, bất kể khung đó có bị hold hay không).
+// Đổi clip/src → key lệch → không hold (σ̂ shot khác không mượn được).
+// frameIdx < 0 (không xác định) thì không cập nhật — tránh đầu độc bằng
+// khung không rõ danh tính. Chỉ luồng này sửa preview.tsx.
+let enhanceNoiseSigmaPrev: { key: string; sigma: number | null } | null = null;
 
 function estimateEnhanceNoiseSigma(
   drawSrc: CanvasImageSource,
   srcEl: CanvasImageSource,
   clip: VideoClip,
   frameIdx: number,
-): number | null {
-  if (typeof document === "undefined") return null;
+  motion: number | null = null,
+): { sigma: number | null; hMean: number | null; vMinusH: number | null } {
+  if (typeof document === "undefined") return { sigma: null, hMean: null, vMinusH: null };
   const key = `${clip.id}:${clip.src ?? ""}:${frameIdx}`;
   if (frameIdx >= 0 && enhanceNoiseSigmaCache && enhanceNoiseSigmaCache.key === key) {
-    return enhanceNoiseSigmaCache.sigma;
+    return {
+      sigma: enhanceNoiseSigmaCache.sigma,
+      hMean: enhanceNoiseSigmaCache.hMean,
+      vMinusH: enhanceNoiseSigmaCache.vMinusH,
+    };
   }
   let sigma: number | null = null;
+  let hMean: number | null = null;
+  let vMinusH: number | null = null;
   try {
     let srcCanvas: HTMLCanvasElement | null = null;
     if (typeof HTMLCanvasElement !== "undefined" && drawSrc instanceof HTMLCanvasElement) {
@@ -799,24 +972,54 @@ function estimateEnhanceNoiseSigma(
         // đổi cách gộp — mean 3 dải, trừ khi dải ít chi tiết nhất tách xa
         // mean (nội dung làm nhiễm σ̂, ca w4s f11) thì dùng dải đó.
         const bandSigmas: number[] = [];
+        // Đợt 206 P2 — σ̂_H / σ̂_V từng dải (cùng 3 lần getImageData trên,
+        // không thêm lần đọc): tách H/V để quy tắc răng cưa quyết σ̂ đưa
+        // vào k (xem denoiseSigmaForAdaptiveKCombing trong lib).
+        const bandSigmasH: number[] = [];
+        const bandSigmasV: number[] = [];
         for (const frac of [0.2, 0.5, 0.8]) {
           const y = Math.min(
             srcCanvas.height - 12,
             Math.max(0, Math.floor(srcCanvas.height * frac)),
           );
           const img = cctx.getImageData(0, y, srcCanvas.width, 12);
-          bandSigmas.push(
-            noiseSigmaFromMeanAbsDiff(meanAbsLumaNeighborDiff(img.data, srcCanvas.width, 12)),
-          );
+          const hv = meanAbsLumaNeighborDiffHV(img.data, srcCanvas.width, 12);
+          bandSigmas.push(noiseSigmaFromMeanAbsDiff(hv.combined));
+          bandSigmasH.push(noiseSigmaFromMeanAbsDiff(hv.h));
+          bandSigmasV.push(noiseSigmaFromMeanAbsDiff(hv.v));
         }
         if (bandSigmas.length > 0) sigma = gatedNoiseSigmaFromBandSigmas(bandSigmas);
+        if (bandSigmasH.length > 0) {
+          hMean = bandSigmasH.reduce((a, b) => a + b, 0) / bandSigmasH.length;
+          const vMean = bandSigmasV.reduce((a, b) => a + b, 0) / bandSigmasV.length;
+          vMinusH = vMean - hMean;
+        }
       }
     }
   } catch {
     sigma = null;
+    hMean = null;
+    vMinusH = null;
   }
-  if (frameIdx >= 0) enhanceNoiseSigmaCache = { key, sigma };
-  return sigma;
+  // Đợt 205 P2 — HOLD CÓ GUARD qua cắt cảnh (quyết (r)-204 (1)): motion đã
+  // tính TRƯỚC σ̂ ở điểm gọi (xem drawVideoClip) nên M(k) có sẵn ở đây.
+  // σ̂ trả về là σ̂ đã hold (nếu đủ điều kiện); cache 1 entry giữ đúng giá
+  // trị đã hold để vẽ lại cùng frame (pause) trả lại cùng số; cache σ̂
+  // trước giữ σ̂ THÔ (chưa hold) của khung này cho khung sau mượn.
+  // Vẽ lại cùng frame (cache hit ở đầu hàm) không chạm cache trước — khung
+  // đó đã ghi σ̂ thô của nó từ lần tính đầu.
+  let heldSigma = sigma;
+  if (frameIdx >= 0) {
+    const prevKey = `${clip.id}:${clip.src ?? ""}`;
+    if (enhanceNoiseSigmaPrev && enhanceNoiseSigmaPrev.key === prevKey) {
+      heldSigma = heldNoiseSigmaForCut(sigma, enhanceNoiseSigmaPrev.sigma, motion);
+    }
+    enhanceNoiseSigmaPrev = { key: prevKey, sigma };
+  }
+  // Đợt 206 P2 — cache giữ cả H/V của khung hiện tại (không hold H/V:
+  // quy tắc răng cưa dùng H/V khung hiện tại + σ̂ đã hold, đúng probe E6).
+  if (frameIdx >= 0) enhanceNoiseSigmaCache = { key, sigma: heldSigma, hMean, vMinusH };
+  return { sigma: heldSigma, hMean, vMinusH };
 }
 
 // Đợt 198 P2 — ƯỚC LƯỢNG CHUYỂN ĐỘNG C5b_box CHO α THÍCH NGHI (N10/N5b):
@@ -919,6 +1122,692 @@ function estimateEnhanceMotionEstimate(
   return motion;
 }
 
+// Đợt 245 P1 — STABILIZE THẬT TRÊN PREVIEW (thay zoom-only):
+// ước lượng dịch chuyển camera từng frame (block-matching SAD trên luma
+// 160×90) rồi làm mượt quỹ đạo bằng trung bình trượt nhân quả
+// (StabilizeTrajectory — xem lib/stabilizePreview.ts), trả shift (px
+// letterbox) + zoom che viền để drawVideoClip dịch khung khi vẽ qua
+// enhancePreviewSource. Chỉ chạy khi stabilize bật (không bị chặn bởi
+// speedKeyframes — plan đã chặn). Cache 1 entry (clip, frameIdx) như
+// estimateEnhanceMotionEstimate: vẽ lại cùng frame (pause) trả lại kết
+// quả đã tính, không so khung với chính nó; frame đầu / sau seek / đổi
+// clip → seed lại quỹ đạo, shift 0 (không đoán bừa). Confidence < 0.5
+// (khung phẳng / không khớp được) → coi như không dịch ở frame đó
+// (push 0,0 để quỹ đạo liên tục, không nhảy bừa). Mọi thất bại
+// (không có document/context, getImageData lỗi) → null = giữ zoom gợi
+// ý cũ, không crash, không đoán bừa.
+export interface StabilizeCorrection {
+  shiftX: number;
+  shiftY: number;
+  zoom: number;
+  zoomClamped: boolean;
+  rawDx: number | null;
+  rawDy: number | null;
+  confidence: number | null;
+  framesTracked: number;
+  /** Cửa sổ làm mượt theo thời gian đã dùng (giây — đợt 247 P1); null = chưa có lịch sử. */
+  windowSeconds: number | null;
+  /** Max |correction| tới nay, px khổ ước lượng (đợt 247 P1 fix-zoom). */
+  maxCorrX: number;
+  maxCorrY: number;
+  /** Correction (smoothed − raw) của khung HIỆN TẠI, px khổ ước lượng
+   * (đợt 249 P1 — để log quỹ đạo + tính shift cho khung hiển thị trễ). */
+  corrX: number;
+  corrY: number;
+  /** Vị trí đã làm mượt nhân quả tại khung hiện tại, px khổ ước lượng
+   * (đợt 249 P1 — smoothed = raw + corr; shift khung trễ =
+   * smoothed − raw(khung trễ)). */
+  smoothX: number;
+  smoothY: number;
+  /**
+   * Đợt 250 P1 — NHÃN FRAME THẬT SỰ ĐƯỢC VẼ (sửa gốc rễ đợt 249 §6a):
+   * frameIdx của khung mà estimator thật sự lấy mẫu (theo rVFC /
+   * currentTime sát trước drawImage — xem stabilizePickDrawLabel),
+   * KHÁC frameIdx tick (đọc đầu tick) khi video tiến thêm 1 frame
+   * trong lúc tick làm việc. Caller PHẢI dùng labeledFrameIdx (không
+   * phải frameIdx tick) cho delay ring + hook displayedFrameIdx.
+   * labelTick/labelRvfc/labelCtFresh = 3 ứng viên (null khi chưa có) để
+   * exp-traj250 đối chiếu offline nhãn nào đúng.
+   */
+  labeledFrameIdx: number;
+  labelSource: StabilizeLabelSource;
+  labelTick: number;
+  labelRvfc: number | null;
+  labelCtFresh: number | null;
+  /**
+   * Dot 254 P1 — tick bo qua uoc luong (stride): result la ban sao cua
+   * correction frame truoc, chi khac labeledFrameIdx (khung hien tai).
+   * Caller BO push ring o tick nay; khong co entry log quy dao moi.
+   */
+  estimateSkipped?: boolean;
+}
+const stabilizeTrajectory = new StabilizeTrajectory();
+let stabilizePrevLuma: Uint8Array | null = null;
+let stabilizePrevKey = "";
+let stabilizePrevFrameIdx = -1;
+// Đợt 284 P1 — ARM Y anchor re-anchoring: luma/frame/raw tại anchor
+// (chỉ dùng khi STABILIZE_ANCHOR_Y bật; tắt = không đụng tới).
+let stabilizeAnchorLuma: Uint8Array | null = null;
+let stabilizeAnchorFrameIdx = -1;
+let stabilizeAnchorRaw = { x: 0, y: 0 };
+// Đợt 285 P1 — ARM Z đa-baseline: luma/frame của frame trước-nữa
+// (chỉ dùng khi STABILIZE_MULTIBASE_Z bật; tắt = không đụng tới).
+let stabilizePrevPrevLuma: Uint8Array | null = null;
+let stabilizePrevPrevFrameIdx = -1;
+let stabilizeScratchCanvas: HTMLCanvasElement | null = null;
+let stabilizeCache: { key: string; frameIdx: number; result: StabilizeCorrection | null; estimatedAtMs: number } | null = null;
+// Đợt 248 P1 — profile tách chi phí tracking (nợ (d)-247): cộng thời
+// gian thật của estimateStabilizeCorrection (drawImage 160×90 +
+// getImageData + luma + estimateTranslation + correctionTime) vào bộ đếm
+// thuần này; phơi qua window.__vcutStabilizeProfile để harness đối
+// chiếu với __vcutRenderFrameMs (tổng renderFrame/tick) — phần dư sau
+// khi trừ tracking ≈ chi phí transform/canvas thêm của stabilize.
+// Chỉ đo đường tính thật (cache-hit / lỗi sớm không cộng — xem hàm).
+const stabilizeProfile = new StabilizeProfile();
+let stabilizeProfileExposed = false;
+function exposeStabilizeProfile(): void {
+  if (stabilizeProfileExposed || typeof window === "undefined") return;
+  stabilizeProfileExposed = true;
+  (window as unknown as { __vcutStabilizeProfile?: StabilizeProfile }).__vcutStabilizeProfile = stabilizeProfile;
+}
+
+// Đợt 250 P1 — PUMP NHÃN rVFC CHO STABILIZE (sửa gốc rễ đợt 249 §6a):
+// nhãn frameIdx tick (floor(currentTime) đọc đầu tick) lệch ngẫu nhiên
+// ±1 frame so với khung drawImage thật sự lấy mẫu, vì video element vẫn
+// phát trong lúc tick làm việc (chroma/LUT/effects/denoise-σ/motion/bob
+// chạy đồng bộ 5–50 ms giữa lúc đọc nhãn và lúc estimator drawImage).
+// Pump này CHỈ ghi nhãn — không capture snapshot, không ring, không
+// blend (khác pump motion-blur đợt 91 S1): mỗi callback rVFC ghi lại
+// frameIdx của frame vừa trình chiếu (metadata.mediaTime →
+// videoFrameIndex) rồi đăng ký lại ngay. Chi phí: 1 callback / frame
+// trình chiếu, không drawImage. estimateStabilizeCorrection đọc nhãn
+// này (ưu tiên cao nhất — xem stabilizePickDrawLabel); khi rVFC không
+// bắn (WebKitGTK không bao giờ bắn — xem comment đợt 91 ở dưới; hoặc
+// chưa có callback nào) thì nhãn = null và estimator fallback đọc
+// currentTime sát trước drawImage.
+// - 1 slot duy nhất, theo clip stabilize được vẽ GẦN NHẤT trong tick:
+//   2 clip stabilize phát đồng thời sẽ làm pump đổi qua lại giữa 2 clip
+//   (hiếm — probe chỉ 1 clip; ghi rõ, không giấu).
+// - Pump KHÔNG tự dừng khi stabilize tắt / đổi clip: callback trên
+//   element cũ hết bắn khi element pause/bị gỡ (handle trở nên inert);
+//   lần stabilize sau gọi ensure() với key mới sẽ đổi pump. Phơi qua
+//   window.__vcutStabilizeRvfcLabel để probe đọc callbacks + frameIdx.
+interface StabilizeRvfcLabelState {
+  key: string;
+  el: HTMLVideoElement;
+  fps: number;
+  frameIdx: number;
+  mediaTime: number;
+  callbacks: number;
+  handle: number | null;
+  active: boolean;
+}
+let stabilizeRvfcLabel: StabilizeRvfcLabelState | null = null;
+let stabilizeRvfcLabelExposed = false;
+function exposeStabilizeRvfcLabel(): void {
+  if (stabilizeRvfcLabelExposed || typeof window === "undefined") return;
+  stabilizeRvfcLabelExposed = true;
+  (window as unknown as { __vcutStabilizeRvfcLabel?: StabilizeRvfcLabelState | null }).__vcutStabilizeRvfcLabel = stabilizeRvfcLabel;
+}
+function stabilizeRvfcLabelStop(): void {
+  if (stabilizeRvfcLabel) {
+    stabilizeRvfcLabel.active = false;
+    if (
+      stabilizeRvfcLabel.handle !== null &&
+      typeof stabilizeRvfcLabel.el.cancelVideoFrameCallback === "function"
+    ) {
+      try {
+        stabilizeRvfcLabel.el.cancelVideoFrameCallback(stabilizeRvfcLabel.handle);
+      } catch {
+        // Element đã gỡ — handle inert, bỏ qua.
+      }
+    }
+    stabilizeRvfcLabel.handle = null;
+  }
+  stabilizeRvfcLabel = null;
+  if (typeof window !== "undefined") {
+    (window as unknown as { __vcutStabilizeRvfcLabel?: StabilizeRvfcLabelState | null }).__vcutStabilizeRvfcLabel = null;
+  }
+}
+function stabilizeRvfcLabelEnsure(
+  el: HTMLVideoElement,
+  key: string,
+  fps: number,
+): StabilizeRvfcLabelState | null {
+  if (typeof document === "undefined") return stabilizeRvfcLabel;
+  if (stabilizeRvfcLabel && stabilizeRvfcLabel.key === key && stabilizeRvfcLabel.el === el) {
+    return stabilizeRvfcLabel;
+  }
+  stabilizeRvfcLabelStop();
+  if (typeof el.requestVideoFrameCallback !== "function") return null;
+  const f = typeof fps === "number" && Number.isFinite(fps) && fps > 0 ? fps : 30;
+  const state: StabilizeRvfcLabelState = {
+    key, el, fps: f, frameIdx: -1, mediaTime: -1, callbacks: 0, handle: null, active: true,
+  };
+  stabilizeRvfcLabel = state;
+  exposeStabilizeRvfcLabel();
+  if (typeof window !== "undefined") {
+    (window as unknown as { __vcutStabilizeRvfcLabel?: StabilizeRvfcLabelState | null }).__vcutStabilizeRvfcLabel = state;
+  }
+  const cb = (
+    _now: number,
+    metadata: { mediaTime?: unknown; presentedFrames?: unknown },
+  ): void => {
+    if (!state.active) return;
+    const mt = typeof metadata?.mediaTime === "number" ? metadata.mediaTime : NaN;
+    if (Number.isFinite(mt) && mt >= 0) {
+      state.frameIdx = videoFrameIndex(mt, state.fps);
+      state.mediaTime = mt;
+    }
+    state.callbacks++;
+    if (state.active && typeof el.requestVideoFrameCallback === "function") {
+      try {
+        state.handle = el.requestVideoFrameCallback(cb);
+      } catch {
+        state.handle = null;
+      }
+    } else {
+      state.handle = null;
+    }
+  };
+  try {
+    state.handle = el.requestVideoFrameCallback(cb);
+  } catch {
+    state.handle = null;
+    return null;
+  }
+  return state;
+}
+/** Nhãn rVFC hiện tại cho clip key — null khi pump chưa bắn / khác key. */
+function stabilizeRvfcLabelFor(key: string): number | null {
+  if (!stabilizeRvfcLabel || stabilizeRvfcLabel.key !== key) return null;
+  return stabilizeRvfcLabel.frameIdx >= 0 ? stabilizeRvfcLabel.frameIdx : null;
+}
+
+// Đợt 249 P1 — LOG QUỸ ĐẠO THẬT (chẩn đoán cấp trajectory, nợ (m)-248):
+// mỗi lần estimateStabilizeCorrection tính thật (không cache-hit) ghi 1
+// entry: frameIdx, delta thô, vị trí thô tích lũy, correction, shift,
+// zoom, khung hiển thị + shift đã áp. Harness đọc qua
+// window.__vcutStabilizeTrajectoryLog rồi đối chiếu từng frame với .trf
+// của vidstab (xem exp-traj249.py) — tìm vì sao correction preview chưa
+// khớp vidstab (ước lượng sai? nội suy thưa? hình dạng kernel? zoom?).
+// Ring tối đa 600 entry (~150 s tick VM) — cũ nhất bị đẩy ra, không
+// phình bộ nhớ. playId tăng mỗi lần seed lại quỹ đạo (seek/phát lại từ
+// 0) để harness tách từng lượt phát.
+export interface StabilizeTrajectoryLogEntry {
+  playId: number;
+  frameIdx: number;
+  timeSec: number;
+  rawDx: number | null;
+  rawDy: number | null;
+  rawX: number;
+  rawY: number;
+  corrX: number;
+  corrY: number;
+  shiftX: number;
+  shiftY: number;
+  zoom: number;
+  confidence: number | null;
+  framesTracked: number;
+  windowSeconds: number | null;
+  displayedFrameIdx: number;
+  appliedShiftX: number;
+  appliedShiftY: number;
+  delayMs: number;
+  /**
+   * Đợt 250 P1 — 3 nhãn ứng viên + nguồn đã dùng (frameIdx = nhãn ĐÃ
+   * DÙNG cho quỹ đạo): labelTick = nhãn tick cũ (đầu tick), labelRvfc =
+   * frame trình chiếu gần nhất (rVFC mediaTime, null khi chưa bắn),
+   * labelCtFresh = currentTime sát trước drawImage estimator (null khi
+   * drawSrc không phải video element). exp-traj250 đối chiếu cả 3 trên
+   * cùng delta đo được để xác minh nhãn nào đúng.
+   */
+  labelTick: number;
+  labelRvfc: number | null;
+  labelCtFresh: number | null;
+  labelSource: StabilizeLabelSource;
+}
+const STABILIZE_TRAJECTORY_LOG_MAX = 600;
+const stabilizeTrajectoryLog: StabilizeTrajectoryLogEntry[] = [];
+let stabilizeTrajectoryPlayId = 0;
+let stabilizeTrajectoryLogExposed = false;
+function exposeStabilizeTrajectoryLog(): void {
+  if (stabilizeTrajectoryLogExposed || typeof window === "undefined") return;
+  stabilizeTrajectoryLogExposed = true;
+  (window as unknown as { __vcutStabilizeTrajectoryLog?: StabilizeTrajectoryLogEntry[] }).__vcutStabilizeTrajectoryLog = stabilizeTrajectoryLog;
+}
+function stabilizeTrajectoryLogPush(entry: StabilizeTrajectoryLogEntry): void {
+  stabilizeTrajectoryLog.push(entry);
+  while (stabilizeTrajectoryLog.length > STABILIZE_TRAJECTORY_LOG_MAX) stabilizeTrajectoryLog.shift();
+  exposeStabilizeTrajectoryLog();
+}
+
+// Đợt 249 P1 — RING BUFFER DELAY PREVIEW (parent CHẤP NHẬN ở (k)-248):
+// giữ các khung letterbox vừa vẽ (tối đa STABILIZE_DELAY_RING_MAX khung,
+// ~47 MB ở 1449×815) để hiển thị khung TRỄ ~7 frame (233 ms) so với
+// playhead: correction nhân quả tính tới nay ≈ correction có tâm của
+// vidstab cho đúng khung đang hiển thị (lệch pha đo đợt 248: 6–8 frame).
+// Ring tròn theo slot (ghi đè slot cũ nhất); seek lùi / đổi clip →
+// xóa ring (khung cũ không còn đúng thời gian). Entry lưu cùng frameIdx
+// + timeSec để chọn theo thời gian video (không theo số tick — tick VM
+// thưa ~0,25 s, tick máy nhanh ~16 ms). Chi phí: 1 drawImage full-res
+// mỗi tick khi stabilize bật (đo trong profile FPS — xem LIMITS §7).
+interface StabilizeDelayRingSlot {
+  canvas: HTMLCanvasElement;
+  frameIdx: number;
+  timeSec: number;
+}
+let stabilizeDelayRing: StabilizeDelayRingSlot[] = [];
+let stabilizeDelayRingCursor = 0;
+let stabilizeDelayLastKey = "";
+let stabilizeDelayLastFrameIdx = -1;
+function stabilizeDelayPush(
+  src: CanvasImageSource,
+  frameIdx: number,
+  fps: number,
+  dw: number,
+  dh: number,
+  key: string,
+): void {
+  if (typeof document === "undefined" || dw <= 0 || dh <= 0) return;
+  if (key !== stabilizeDelayLastKey || frameIdx < stabilizeDelayLastFrameIdx) {
+    stabilizeDelayRing = [];
+    stabilizeDelayRingCursor = 0;
+  }
+  // Vẽ lại cùng frame (pause / vẽ lại tick) → khung đã có trong ring,
+  // không push trùng (push trùng sẽ làm lệch chọn lựa theo thời gian).
+  if (frameIdx === stabilizeDelayLastFrameIdx && key === stabilizeDelayLastKey) return;
+  stabilizeDelayLastKey = key;
+  stabilizeDelayLastFrameIdx = frameIdx;
+  // Đợt 250 P1 — FPS: slot theo kích thước THẬT của nguồn (xem
+  // stabilizeRingSlotSize): video 1280×720 → copy 1:1 native thay vì
+  // upscale lên letterbox dw×dh (offscreen enhance đã scale về dw×dh
+  // khi vẽ — ring không cần upscale trước). Canvas đã xử lý (dw×dh)
+  // giữ nguyên khổ như cũ.
+  let srcW: number | null = null;
+  let srcH: number | null = null;
+  if (typeof HTMLVideoElement !== "undefined" && src instanceof HTMLVideoElement) {
+    srcW = src.videoWidth;
+    srcH = src.videoHeight;
+  } else if (typeof HTMLCanvasElement !== "undefined" && src instanceof HTMLCanvasElement) {
+    srcW = src.width;
+    srcH = src.height;
+  } else if (typeof VideoFrame !== "undefined" && src instanceof VideoFrame) {
+    srcW = src.displayWidth || src.codedWidth;
+    srcH = src.displayHeight || src.codedHeight;
+  } else if (typeof ImageBitmap !== "undefined" && src instanceof ImageBitmap) {
+    srcW = src.width;
+    srcH = src.height;
+  } else if (typeof HTMLImageElement !== "undefined" && src instanceof HTMLImageElement) {
+    srcW = src.naturalWidth;
+    srcH = src.naturalHeight;
+  }
+  const slotSize = stabilizeRingSlotSize(srcW, srcH, dw, dh);
+  const cw = slotSize.w;
+  const ch = slotSize.h;
+  let slot = stabilizeDelayRing[stabilizeDelayRingCursor % STABILIZE_DELAY_RING_MAX];
+  if (!slot) {
+    slot = { canvas: document.createElement("canvas"), frameIdx, timeSec: 0 };
+    stabilizeDelayRing.push(slot);
+  }
+  stabilizeDelayRingCursor++;
+  if (slot.canvas.width !== cw || slot.canvas.height !== ch) {
+    slot.canvas.width = cw;
+    slot.canvas.height = ch;
+  }
+  const sctx = slot.canvas.getContext("2d", { willReadFrequently: true });
+  if (!sctx) return;
+  sctx.drawImage(src, 0, 0, cw, ch);
+  slot.frameIdx = frameIdx;
+  slot.timeSec = fps > 0 ? frameIdx / fps : 0;
+}
+function stabilizeDelayPick(
+  nowTimeSec: number,
+  delaySec: number,
+): StabilizeDelayRingSlot | null {
+  if (stabilizeDelayRing.length === 0) return null;
+  // Ring tròn: slot ghi đè theo cursor nên mảng KHÔNG còn sắp theo thời
+  // gian sau khi đầy — sắp lại bản sao theo timeSec trước khi chọn.
+  const sorted = [...stabilizeDelayRing].sort((a, b) => a.timeSec - b.timeSec);
+  const picked = selectDelayedEntry(sorted, nowTimeSec, delaySec);
+  if (!picked) return null;
+  return stabilizeDelayRing.find((s) => s.frameIdx === picked.frameIdx && s.timeSec === picked.timeSec) ?? null;
+}
+function stabilizeDelayClear(): void {
+  stabilizeDelayRing = [];
+  stabilizeDelayRingCursor = 0;
+  stabilizeDelayLastKey = "";
+  stabilizeDelayLastFrameIdx = -1;
+}
+
+function estimateStabilizeCorrection(
+  drawSrc: CanvasImageSource,
+  srcEl: CanvasImageSource,
+  clip: VideoClip,
+  frameIdx: number,
+  smoothing: number,
+  dw: number,
+  dh: number,
+  fps: number = 30,
+  // Đợt 250 P1 — nhãn rVFC của clip (frame trình chiếu gần nhất theo
+  // metadata.mediaTime — xem stabilizeRvfcLabelFor; null khi pump chưa
+  // bắn / không hỗ trợ). Caller truyền vào; hàm tự đọc thêm currentTime
+  // sát trước drawImage khi drawSrc chính là video element.
+  rvfcFrameIdx?: number | null,
+): StabilizeCorrection | null {
+  if (typeof document === "undefined" || frameIdx < 0 || dw <= 0 || dh <= 0) return null;
+  const key = `${clip.id}:${clip.src ?? ""}`;
+  // Đợt 250 P1 — NHÃN THEO KHUNG THẬT SỰ ĐƯỢC VẼ (sửa gốc rễ đợt 249
+  // §6a): nhãn tick (frameIdx, đọc đầu tick) lệch ngẫu nhiên ±1 frame
+  // so với khung drawImage thật sự lấy mẫu. ctFresh đọc SÁT TRƯỚC
+  // drawImage của estimator — chỉ khi drawSrc CHÍNH LÀ video element
+  // (drawImage lấy mẫu live theo currentTime); drawSrc là canvas thì
+  // pixels đã cố định từ lúc canvas được vẽ nên ctFresh = null.
+  // Thứ tự ưu tiên (xem stabilizePickDrawLabel): rVFC > ct-fresh > tick.
+  // Đọc ctFresh Ở ĐÂY (ngay trước drawImage trong cùng task đồng bộ —
+  // cửa sổ race còn ~µs thay vì 5–50 ms) và dùng nhãn hiệu dụng cho
+  // MỌI thứ dưới: cache key, seed/push quỹ đạo, log, ring (caller).
+  let ctFresh: number | null = null;
+  if (
+    drawSrc === srcEl &&
+    typeof HTMLVideoElement !== "undefined" &&
+    srcEl instanceof HTMLVideoElement
+  ) {
+    ctFresh = videoFrameIndex(srcEl.currentTime, fps);
+  }
+  const label = stabilizePickDrawLabel(frameIdx, rvfcFrameIdx ?? null, ctFresh, STABILIZE_LABEL_FORCE);
+  const effFrameIdx = label.frameIdx;
+  // Đợt 256 P1 — A/B CHẾ ĐỘ ƯỚC LƯỢNG (quyết (b)-255 của parent):
+  // STABILIZE_ESTIMATE_MODE = "time" | "frame" | "off" (xem lib):
+  // "time" = cửa 33 ms + trần gap 2 frame (255); "frame" = gap-frame stride-2
+  // (254); "off" = không bỏ qua, ước lượng thật mọi frame (đối chứng).
+  // Trả bản sao correction cũ với labeledFrameIdx cập nhật — shift/zoom cũ
+  // chỉ lệch ~1 frame so với smoothed 0,70 s; caller bỏ push ring.
+  // estimatedAtMs = performance.now() lúc ước lượng thật hoàn tất (ghi ở
+  // cuối hàm, chỗ gán stabilizeCache).
+  const nowMs = performance.now();
+  if (
+    stabilizeCache && stabilizeCache.key === key && stabilizeCache.result &&
+    stabilizeShouldSkipEstimateByMode(STABILIZE_ESTIMATE_MODE, stabilizeCache.estimatedAtMs, nowMs, stabilizeCache.result.framesTracked, stabilizeCache.frameIdx, effFrameIdx, STABILIZE_ESTIMATE_MIN_INTERVAL_MS, STABILIZE_ESTIMATE_MAX_SKIP_GAP_FRAMES, STABILIZE_STRIDE1_J ? 1 : STABILIZE_ESTIMATE_STRIDE)
+  ) {
+    stabilizeProfile.addEstimateSkipped();
+    exposeStabilizeProfile();
+    return { ...stabilizeCache.result, labeledFrameIdx: effFrameIdx, estimateSkipped: true };
+  }
+  if (stabilizeCache && stabilizeCache.key === key && stabilizeCache.frameIdx === effFrameIdx) {
+    return stabilizeCache.result;
+  }
+  // Đợt 248 P1 — bắt đầu đo tracking (chỉ đường tính thật; cache-hit
+  // đã trả ở trên, lỗi sớm trong try/catch trả null không cộng).
+  const trackT0 = performance.now();
+  if (key !== stabilizePrevKey) {
+    stabilizeTrajectory.reset();
+    stabilizePrevLuma = null;
+    stabilizePrevFrameIdx = -1;
+    stabilizeAnchorLuma = null;
+    stabilizeAnchorFrameIdx = -1;
+    stabilizeAnchorRaw = { x: 0, y: 0 };
+    stabilizePrevPrevLuma = null;
+    stabilizePrevPrevFrameIdx = -1;
+    stabilizePrevKey = key;
+  }
+  let luma: Uint8Array | null = null;
+  // Đợt 250 P1 — tách thời gian capture (drawImage + getImageData +
+  // luma) khỏi search (block-matching) để biết ms nằm ở đâu (nợ FPS
+  // (3)-249). captureT0 đặt ngay trước drawImage — cùng lúc đọc ctFresh
+  // ở trên nên nhãn và pixels cùng 1 cửa sổ ~µs.
+  // Đợt 269 P1 — ARM K: khổ ước lượng hiệu dụng (K: dw×dh full-res;
+  // tắt: 128×72). Mọi bước dưới (scratch/drawImage/luma/search/
+  // shift-zoom) dùng cùng estW/estH để quỹ đạo + tỉ lệ đổi nhất quán.
+  const { w: estW, h: estH } = stabilizeEstimateSize(dw, dh);
+  const captureT0 = performance.now();
+  try {
+    if (!stabilizeScratchCanvas) stabilizeScratchCanvas = document.createElement("canvas");
+    // Đợt 250 P1 — chỉ resize khi khổ đổi: gán width/height (kể cả cùng
+    // giá trị) cũng clear canvas + reset trạng thái context mỗi tick.
+    if (
+      stabilizeScratchCanvas.width !== estW ||
+      stabilizeScratchCanvas.height !== estH
+    ) {
+      stabilizeScratchCanvas.width = estW;
+      stabilizeScratchCanvas.height = estH;
+    }
+    const sctx = stabilizeScratchCanvas.getContext("2d", { willReadFrequently: true });
+    if (!sctx) return null;
+    // KHÔNG tắt imageSmoothing ở đây: thí nghiệm offline đợt 250 BÁC
+    // downscale nearest (mean|err| 3,1–4,1px vs 0,34–0,37px bilinear —
+    // texture lưới tuần hoàn alias nặng khi lấy mẫu nearest 10×) —
+    // xem LIMITS §3. Giữ bilinear (smoothing BẬT, mặc định).
+    sctx.drawImage(drawSrc, 0, 0, estW, estH);
+    const img = sctx.getImageData(0, 0, estW, estH);
+    // Đợt 253 P1 (7) — tách capture: readback (drawImage+getImageData)
+    // vs luma (luma709FromRgbaU8) để biết chi phí từng phần.
+    stabilizeProfile.addCaptureReadback(performance.now() - captureT0);
+    const lumaT0 = performance.now();
+    luma = luma709FromRgbaU8(img.data, estW, estH);
+    stabilizeProfile.addCaptureLuma(performance.now() - lumaT0);
+  } catch {
+    return null;
+  }
+  stabilizeProfile.addCapture(performance.now() - captureT0);
+  if (!luma) return null;
+  // Đợt 247 P1 — cửa sổ làm mượt theo THỜI GIAN: W = smoothing/fps
+  // (smoothing 10 @30fps → 0,333s); correctionTime nội suy quỹ đạo về
+  // lưới thời gian liên tục rồi trung bình trên [t−W, t] (xem
+  // lib/stabilizePreview.ts) — thay correction() theo số mẫu (đợt 245/246:
+  // W=10 mẫu ĐÃ VẼ trải ~2,3s trên VM tick thưa, trễ pha so với vidstab).
+  const winSec = stabilizeWindowSeconds(smoothing, fps);
+  let result: StabilizeCorrection;
+  // Đợt 259 P1 — DUNG SAI BƯỚC LÙI NHÃN FRAME (sửa gốc tracked=1):
+  // nhãn frame giật lùi 0..2 frame sau pause (jitter currentTime/rVFC)
+  // KHÔNG reseed: giữ quỹ đạo, dùng lại correction cũ như tick bỏ qua
+  // (estimateSkipped=true), không push, không đổi watermark
+  // (prevLuma/prevFrameIdx giữ nguyên), không log thêm entry quỹ đạo.
+  // Tick này trả sớm ở đây — code dưới (cập nhật prev + log) không chạy.
+  if (
+    stabilizePrevLuma !== null &&
+    stabilizePrevFrameIdx - effFrameIdx >= 0 &&
+    stabilizePrevFrameIdx - effFrameIdx <= STABILIZE_RESEED_MAX_BACKSTEP_FRAMES &&
+    stabilizeCache && stabilizeCache.key === key && stabilizeCache.result
+  ) {
+    stabilizeProfile.addEstimateSkipped();
+    exposeStabilizeProfile();
+    return { ...stabilizeCache.result, labeledFrameIdx: effFrameIdx, estimateSkipped: true };
+  }
+  // Đính chính trong đợt: vòng preview trên VM chậm nhảy nhiều frame/tick
+  // nên frameIdx KHÔNG kề nhau là bình thường — chỉ seed lại khi chưa có
+  // luma trước, lùi sâu hơn dung sai 259 (seek lùi thật), hoặc nhảy > 60
+  // frame (~2s @30fps — coi như seek, dịch giữa 2 frame xa nhau vô nghĩa).
+  // Đợt 250 P1: mọi so sánh/push dùng NHÃN HIỆU DỤNG (effFrameIdx —
+  // khung thật sự được vẽ), không phải nhãn tick. Đợt 259 P1: quyết định
+  // reseed qua stabilizeShouldReseed (lib) — bước lùi 0..2 frame KHÔNG
+  // reseed (đã trả sớm ở trên).
+  // Đợt 259 P1: `stabilizePrevLuma === null` giữ ở điều kiện (không chỉ
+  // trong helper) để TypeScript thu hẹp kiểu cho nhánh else bên dưới —
+  // gọi helper với hasPrevLuma=true tương đương (helper trả true khi
+  // hasPrevLuma=false), nhưng gọi hàm làm mất narrowing.
+  const stabilizeSeeded285 = stabilizePrevLuma === null || stabilizeShouldReseed(true, stabilizePrevFrameIdx, effFrameIdx);
+  if (stabilizeSeeded285) {
+    // Frame đầu / sau seek: seed quỹ đạo, chưa có correction.
+    // Đợt 249 P1: seed = lượt phát mới → playId tăng (log quỹ đạo tách
+    // từng lượt phát để đối chiếu với .trf).
+    stabilizeTrajectory.reset();
+    stabilizeTrajectory.seed(effFrameIdx);
+    // Đợt 284 P1 — ARM Y: seed = anchor đầu tiên.
+    stabilizeAnchorLuma = luma;
+    stabilizeAnchorFrameIdx = effFrameIdx;
+    stabilizeAnchorRaw = { x: 0, y: 0 };
+    // Đợt 285 P1 — ARM Z: seed chưa có prevPrev.
+    stabilizePrevPrevLuma = null;
+    stabilizePrevPrevFrameIdx = -1;
+    stabilizeTrajectoryPlayId++;
+    result = {
+      shiftX: 0, shiftY: 0, zoom: 1, zoomClamped: false,
+      rawDx: null, rawDy: null, confidence: null, framesTracked: 1,
+      windowSeconds: winSec, maxCorrX: 0, maxCorrY: 0,
+      corrX: 0, corrY: 0, smoothX: 0, smoothY: 0,
+      labeledFrameIdx: effFrameIdx, labelSource: label.source,
+      labelTick: frameIdx, labelRvfc: rvfcFrameIdx ?? null, labelCtFresh: ctFresh,
+    };
+  } else {
+    // Đợt 250 P1 — tách thời gian search (block-matching) khỏi capture.
+    const searchT0 = performance.now();
+    // Đợt 269 P1 — ARM K: search ở khổ ước lượng hiệu dụng (K: full-res
+    // dw×dh, block + maxShift tỉ lệ theo khổ; tắt: 128×72 như B/J).
+    const estBlock = stabilizeEstimateBlock(estW, estH);
+    const est = estimateTranslation(stabilizePrevLuma as Uint8Array, luma, estW, estH, stabilizeEstimateMaxShift(estW), estBlock.w, estBlock.h);
+    stabilizeProfile.addSearch(performance.now() - searchT0);
+    let rawDx: number | null = null;
+    let rawDy: number | null = null;
+    let confidence: number | null = null;
+    if (est && est.confidence >= 0.5) {
+      // Đợt 285 P1 — ARM Z: trộn delta baseline dài prevPrev→curr
+      // (w=0,25, hệ số gap g1/(g0+g1) trong helper lib) khi cờ bật
+      // và est2 tin được; thiếu/không tin → delta Q nguyên vẹn.
+      let pushDx = est.dx;
+      let pushDy = est.dy;
+      const prevPrevLuma285 = stabilizePrevPrevLuma;
+      if (
+        STABILIZE_MULTIBASE_Z &&
+        prevPrevLuma285 !== null &&
+        stabilizePrevPrevFrameIdx >= 0 &&
+        stabilizePrevPrevFrameIdx < stabilizePrevFrameIdx
+      ) {
+        const est2 = estimateTranslation(prevPrevLuma285, luma, estW, estH, stabilizeEstimateMaxShift(estW), estBlock.w, estBlock.h);
+        if (est2 && est2.confidence >= 0.5) {
+          const mixed = stabilizeMultibaseDelta(
+            est,
+            est2,
+            stabilizePrevFrameIdx - stabilizePrevPrevFrameIdx,
+            effFrameIdx - stabilizePrevFrameIdx,
+          );
+          pushDx = mixed.dx;
+          pushDy = mixed.dy;
+        }
+      }
+      rawDx = pushDx;
+      rawDy = pushDy;
+      confidence = est.confidence;
+      stabilizeTrajectory.push(effFrameIdx, pushDx, pushDy);
+    } else {
+      // Không tin được vector dịch → coi như đứng yên ở frame này.
+      rawDx = 0;
+      rawDy = 0;
+      confidence = est ? est.confidence : null;
+      stabilizeTrajectory.push(effFrameIdx, 0, 0);
+    }
+    // Đợt 284 P1 — ARM Y: re-anchor sửa trôi quỹ đạo (xem lib).
+    // Cách anchor ≥10 frame → ước lượng trực tiếp anchor→hiện tại,
+    // kéo raw hiện tại blend 0,5 về anchorRaw+est khi confidence
+    // ≥0,5; anchor luôn cập nhật thành frame hiện tại. Cờ tắt =
+    // không chạy, hành vi Q/B cũ y hệt.
+    if (STABILIZE_ANCHOR_Y) {
+      if (stabilizeAnchorLuma === null || stabilizeAnchorFrameIdx < 0) {
+        stabilizeAnchorLuma = luma;
+        stabilizeAnchorFrameIdx = effFrameIdx;
+        stabilizeAnchorRaw = { ...stabilizeTrajectory.raw };
+      } else if (effFrameIdx - stabilizeAnchorFrameIdx >= STABILIZE_ANCHOR_Y_FRAMES) {
+        const estA = estimateTranslation(stabilizeAnchorLuma, luma, estW, estH, stabilizeEstimateMaxShift(estW), estBlock.w, estBlock.h);
+        if (estA && estA.confidence >= 0.5) {
+          stabilizeTrajectory.blendCurrentToward(
+            { x: stabilizeAnchorRaw.x + estA.dx, y: stabilizeAnchorRaw.y + estA.dy },
+            STABILIZE_ANCHOR_Y_BLEND,
+          );
+        }
+        stabilizeAnchorLuma = luma;
+        stabilizeAnchorFrameIdx = effFrameIdx;
+        stabilizeAnchorRaw = { ...stabilizeTrajectory.raw };
+      }
+    }
+    const corr = stabilizeTrajectory.correctionTime(winSec, fps);
+    // Đợt 249 P1: shift/zoom qua helper chung stabilizeShiftZoomFor
+    // (cùng toán học với code nội tuyến cũ: shift = corr × tỉ lệ khổ
+    // ước lượng → letterbox; zoom = max(che viền theo shift, fix-zoom
+    // theo max |correction|)). smoothed = raw + corr (px khổ ước lượng).
+    const sm = stabilizeTrajectory.smoothedTime(winSec, fps);
+    const sz = stabilizeShiftZoomFor(sm, stabilizeTrajectory.raw, { x: corr.maxCorrX, y: corr.maxCorrY }, dw, dh, estW, estH);
+    result = {
+      shiftX: sz.shiftX, shiftY: sz.shiftY, zoom: sz.zoom, zoomClamped: sz.zoomClamped,
+      rawDx, rawDy, confidence, framesTracked: stabilizeTrajectory.framesTracked,
+      windowSeconds: corr.windowSeconds, maxCorrX: corr.maxCorrX, maxCorrY: corr.maxCorrY,
+      corrX: corr.x, corrY: corr.y, smoothX: sm.x, smoothY: sm.y,
+      labeledFrameIdx: effFrameIdx, labelSource: label.source,
+      labelTick: frameIdx, labelRvfc: rvfcFrameIdx ?? null, labelCtFresh: ctFresh,
+    };
+  }
+  // Đợt 285 P1 — ARM Z: prev hiện tại thành prevPrev cho tick sau
+  // (seed tick: prev cũ null/không hợp lệ → prevPrev reset).
+  if (!stabilizeSeeded285 && stabilizePrevLuma !== null && stabilizePrevFrameIdx >= 0 && stabilizePrevFrameIdx < effFrameIdx) {
+    stabilizePrevPrevLuma = stabilizePrevLuma;
+    stabilizePrevPrevFrameIdx = stabilizePrevFrameIdx;
+  } else {
+    stabilizePrevPrevLuma = null;
+    stabilizePrevPrevFrameIdx = -1;
+  }
+  stabilizePrevLuma = luma;
+  stabilizePrevFrameIdx = effFrameIdx;
+  // Đợt 248 P1 — kết thúc đo tracking: cộng thời gian ước lượng thật
+  // (drawImage 128×72 + getImageData + luma + estimateTranslation +
+  // correctionTime) vào StabilizeProfile để harness tách chi phí.
+  stabilizeProfile.add(performance.now() - trackT0);
+  exposeStabilizeProfile();
+  // Đợt 249 P1 — log quỹ đạo thật (chẩn đoán cấp trajectory): 1 entry
+  // cho mỗi lần tính thật (cache-hit không log trùng). displayed/applied/
+  // delay khởi tạo = khung hiện tại (không delay); drawVideoClip vá lại
+  // khi delay thật sự áp (xem stabilizeTrajectoryLogPatchDisplayed).
+  stabilizeTrajectoryLogPush({
+    playId: stabilizeTrajectoryPlayId,
+    frameIdx: effFrameIdx,
+    timeSec: fps > 0 ? effFrameIdx / fps : 0,
+    rawDx: result.rawDx,
+    rawDy: result.rawDy,
+    rawX: stabilizeTrajectory.raw.x,
+    rawY: stabilizeTrajectory.raw.y,
+    corrX: result.corrX,
+    corrY: result.corrY,
+    shiftX: result.shiftX,
+    shiftY: result.shiftY,
+    zoom: result.zoom,
+    confidence: result.confidence,
+    framesTracked: result.framesTracked,
+    windowSeconds: result.windowSeconds,
+    displayedFrameIdx: effFrameIdx,
+    appliedShiftX: result.shiftX,
+    appliedShiftY: result.shiftY,
+    delayMs: 0,
+    // Đợt 250 P1 — 3 nhãn ứng viên + nguồn đã dùng (để exp-traj250 đối
+    // chiếu offline nhãn nào đúng).
+    labelTick: frameIdx,
+    labelRvfc: rvfcFrameIdx ?? null,
+    labelCtFresh: ctFresh,
+    labelSource: label.source,
+  });
+  stabilizeCache = { key, frameIdx: effFrameIdx, result, estimatedAtMs: performance.now() };
+  return result;
+}
+
+/**
+ * Vá entry log mới nhất khi delay preview áp khung hiển thị trễ (đợt 249
+ * P1): entry log được push trong estimateStabilizeCorrection với
+ * displayed = khung hiện tại; drawVideoClip gọi hàm này ngay sau khi
+ * chọn khung trễ để ghi đúng khung hiển thị + shift đã áp + độ trễ thật.
+ * Chỉ vá khi frameIdx khớp (entry mới nhất đúng là tick này).
+ */
+function stabilizeTrajectoryLogPatchDisplayed(
+  frameIdx: number,
+  displayedFrameIdx: number,
+  appliedShiftX: number,
+  appliedShiftY: number,
+  delayMs: number,
+): void {
+  const last = stabilizeTrajectoryLog[stabilizeTrajectoryLog.length - 1];
+  if (!last || last.frameIdx !== frameIdx) return;
+  last.displayedFrameIdx = displayedFrameIdx;
+  last.appliedShiftX = appliedShiftX;
+  last.appliedShiftY = appliedShiftY;
+  last.delayMs = delayMs;
+}
+
 // Trạng thái enhance của frame video vừa vẽ — phơi qua
 // window.__vcutPreviewEnhance (cùng mẫu __vcutHoldStats): 1 object biến
 // đổi, gán 1 lần khi module nạp (xem exposeEnhancePreviewDebug),
@@ -936,6 +1825,22 @@ const enhancePreviewDebugState: EnhancePreviewDebug = {
   motionEstimate: null,
   denoiseMotionMultiplier: 1,
   stabilizeZoom: 1,
+  stabilizeShiftX: 0,
+  stabilizeShiftY: 0,
+  stabilizeZoomApplied: 1,
+  stabilizeZoomClamped: false,
+  stabilizeRawDx: null,
+  stabilizeRawDy: null,
+  stabilizeConfidence: null,
+  stabilizeFramesTracked: 0,
+  stabilizeWindowSeconds: null,
+  stabilizeMaxCorrX: 0,
+  stabilizeMaxCorrY: 0,
+  stabilizeDisplayedFrameIdx: null,
+  stabilizeDelayMs: null,
+  stabilizeAppliedShiftX: 0,
+  stabilizeAppliedShiftY: 0,
+  stabilizeTrajectoryPlayId: 0,
   deinterlaceTap: false,
   deintBobField: 0,
   deintVerticalBlend: 0,
@@ -943,6 +1848,7 @@ const enhancePreviewDebugState: EnhancePreviewDebug = {
   applied: [],
   notApproximated: [],
   offscreenApplied: false,
+  foldedEnhance: false,
 };
 let enhancePreviewDebugExposed = false;
 function exposeEnhancePreviewDebug(): void {
@@ -1881,8 +2787,33 @@ function recordLoopCost(s: LoopCostSample): void {
     (window as unknown as { __vcutLoopMs?: LoopCostSample[] }).__vcutLoopMs = loopCostSamples;
   }
 }
-/** Tách 3 bước CPU trong maskedUnitSource (đợt 92 T2). */
-export interface MaskTimings {
+// Đợt 245 P1 — SỐ KHUNG VẼ THẬT lên canvas preview (đo FPS khi phát):
+// __vcutPreviewIdle.ticks đếm cả tick chưa vẽ (early return) nên KHÔNG
+// phải số khung vẽ thật (nợ P1-244 §6 — ticks cho 1.2–22.8 fps trên cùng
+// project). Ring này CHỈ ghi khi renderFrame đã vẽ xong lên canvas hiển
+// thị (3 điểm trong tickInner nơi lastDrawnTRef được gán sau renderFrame)
+// — mỗi mẫu = {t (playhead, giây), wall (performance.now(), ms)}. Probe
+// tính paints/s theo wall + playhead-fps theo số t phân biệt trong cửa
+// sổ đo; pause vẽ lại cùng t vẫn đếm là 1 paint (vẽ thật) nhưng không
+// tăng playhead-fps. Trần 5000 mẫu (~83 s ở 60 fps — cùng mẫu rAF hook).
+export interface PreviewPaintSample {
+  t: number;
+  wall: number;
+}
+const previewPaintSamples: PreviewPaintSample[] = [];
+const PREVIEW_PAINT_MAX_SAMPLES = 5000;
+let previewPaintsExposed = false;
+function recordPreviewPaint(t: number): void {
+  previewPaintSamples.push({ t, wall: performance.now() });
+  if (previewPaintSamples.length > PREVIEW_PAINT_MAX_SAMPLES) {
+    previewPaintSamples.splice(0, previewPaintSamples.length - PREVIEW_PAINT_MAX_SAMPLES);
+  }
+  if (!previewPaintsExposed && typeof window !== "undefined") {
+    previewPaintsExposed = true;
+    (window as unknown as { __vcutPreviewPaints?: PreviewPaintSample[] }).__vcutPreviewPaints = previewPaintSamples;
+  }
+}
+/** Tách 3 bước CPU trong maskedUnitSource (đợt 92 T2). */export interface MaskTimings {
   get: number;
   apply: number;
   put: number;
@@ -3552,6 +4483,12 @@ interface TextBox {
   y: number;
   w: number;
   h: number;
+  /**
+   * Đợt 241 P1: gốc lồng nhau của chữ (khi chữ nằm trong nested clip) —
+   * kéo thả patch qua updateNestedDeepInnerClip thay vì patchTextStyle
+   * (track/clip phẳng không có trong spec gốc). Vắng = chữ tầng ngoài.
+   */
+  nestedOrigin?: FlatClipOrigin;
 }
 
 /**
@@ -4501,7 +5438,10 @@ function drawVideoClip(
         srcEl = v;
         mw = v.videoWidth;
         mh = v.videoHeight;
+        // Đợt 251 P1 — tách chi phí copy giữ khung (held) khỏi phần dư.
+        const heldT0 = performance.now();
         storeHeldFrame(clip, v, mw, mh);
+        stabilizeProfile.addHeld(performance.now() - heldT0);
         drewReverseFrame = true;
       } else if (decision === "hold") {
         const held = heldFrameCache.get(key);
@@ -4730,8 +5670,9 @@ function drawVideoClip(
   // Q1 (Phase 9 đợt 60; blend đợt 62 R3; tap khử răng cưa đợt 75 C8;
   // bob-nearest + bob-first đợt 193 P2): enhance preview xấp xỉ —
   // denoise → blend với bản mờ (alpha = strength, blur 3.0px cố định),
-  // stabilize → zoom crop gợi ý (offscreen, sau effects như hqdn3d ở
-  // render); deinterlace → bob-nearest (giữ top field, upscale nearest
+  // stabilize → ƯỚC LƯỢNG CHUYỂN ĐỘNG THẬT + làm mượt quỹ đạo + dịch
+  // ngược (đợt 245 P1 — thay zoom crop gợi ý; xem lib/stabilizePreview.ts
+  // + estimateStabilizeCorrection); deinterlace → bob-nearest (giữ top field, upscale nearest
   // lên full-res; đợt 194 P2: luân phiên top/bottom theo field của plan
   // khi có fps nguồn — mode 1 @proj 60fps/nguồn 30fps), CHỈ khi tỉ lệ
   // vẽ thật (dh/mh × tỉ lệ viewport canvas) ≥ 0.9 — dưới ngưỡng
@@ -4755,17 +5696,41 @@ function drawVideoClip(
   // Đợt 196 P2 — σ̂ còn để tính trọng số blend dọc sau bob (plan.
   // deintVerticalBlend) nên ước lượng cả khi chỉ bật deinterlace, không
   // chỉ khi denoise bật; không có σ̂ thì w=0, giữ bob thuần như cũ.
-  const enhNoiseSigma =
-    denoiseStrengthOf(clip.enhance) !== null || deinterlaceOf(clip.enhance)
-      ? estimateEnhanceNoiseSigma(drawSrc, srcEl, clip, frameIdx)
-      : null;
   // Đợt 198 P2 — ước lượng chuyển động C5b_box cho α thích nghi (N10/N5b):
   // cùng điều kiện ước lượng với σ̂ (denoise hoặc deinterlace bật); không
   // có ước lượng thì plan giữ hệ số 1 (hành vi cũ).
+  // Đợt 205 P2 — tính motion TRƯỚC σ̂: hold có guard cần M(k) lúc tính σ̂
+  // (xem estimateEnhanceNoiseSigma); motion không phụ thuộc σ̂ nên đổi thứ
+  // tự an toàn — hai hàm đọc cùng 3 dải pixel, không đổi số lần đọc.
+  // Đợt 206 P2 — estimateEnhanceNoiseSigma trả cả H/V (σ̂_H + V−H) cho
+  // quy tắc răng cưa trong plan; σ̂ dùng cho plan vẫn là σ̂ đã hold.
+  // Đợt 251 P1 — rVFC LÀM NHÃN CHÍNH (theo ĐỀ XUẤT T10-250, parent CHƯA
+  // quyết — xem LIMITS §2): pump nhãn chạy TRƯỚC cả ước lượng σ̂/motion
+  // để 2 hàm đó dùng nhãn rVFC cho cache 1-entry (chỉ đổi cache hit —
+  // nhãn đúng khung thật sự được vẽ — không đổi giá trị tính từ pixel
+  // hiện tại; khối stabilize dưới dùng chung nhãn này, không ensure
+  // lại). Điều kiện y hệt khối stabilize dưới (toggle bật + có
+  // smoothing + không bị chặn bởi speed ramp + nguồn là video element).
+  const stabRvfcFrameIdxEarly: number | null =
+    useStore.getState().enhancePreviewEnabled &&
+    stabilizeSmoothingOf(clip.enhance) !== null &&
+    clip.speedKeyframes === undefined &&
+    typeof HTMLVideoElement !== "undefined" &&
+    srcEl instanceof HTMLVideoElement
+      ? (() => {
+          stabilizeRvfcLabelEnsure(srcEl, `${clip.id}:${clip.src ?? ""}`, spec.meta.fps > 0 ? spec.meta.fps : 30);
+          return stabilizeRvfcLabelFor(`${clip.id}:${clip.src ?? ""}`);
+        })()
+      : null;
   const enhMotionEstimate =
     denoiseStrengthOf(clip.enhance) !== null || deinterlaceOf(clip.enhance)
-      ? estimateEnhanceMotionEstimate(drawSrc, srcEl, clip, frameIdx)
+      ? estimateEnhanceMotionEstimate(drawSrc, srcEl, clip, stabRvfcFrameIdxEarly ?? frameIdx)
       : null;
+  const enhNoiseSigmaEst =
+    denoiseStrengthOf(clip.enhance) !== null || deinterlaceOf(clip.enhance)
+      ? estimateEnhanceNoiseSigma(drawSrc, srcEl, clip, stabRvfcFrameIdxEarly ?? frameIdx, enhMotionEstimate)
+      : null;
+  const enhNoiseSigma = enhNoiseSigmaEst?.sigma ?? null;
   const enhPlan = enhancePreviewPlan(
     clip.enhance,
     useStore.getState().enhancePreviewEnabled,
@@ -4781,6 +5746,9 @@ function drawVideoClip(
     item.fps,
     Math.max(0, rampSourceTimeAt(clip, t) - clip.in),
     enhMotionEstimate ?? undefined,
+    enhNoiseSigmaEst
+      ? { h: enhNoiseSigmaEst.hMean, vMinusH: enhNoiseSigmaEst.vMinusH }
+      : undefined,
   );
   // Đợt 193 P2 — BOB-FIRST (thay tap +0,5px trong enhanceCanvas, đã bỏ):
   // khi plan có tap thì bob-nearest TRƯỚC, rồi mới blend denoise/zoom
@@ -4817,19 +5785,270 @@ function drawVideoClip(
       pipelineProcessedDrawSrc = true;
     }
   }
+  // Đợt 245 P1 — STABILIZE THẬT (thay zoom-only): ước lượng dịch chuyển
+  // camera + làm mượt quỹ đạo trên khung vừa bob (khớp thứ tự render:
+  // yadif → vidstabtransform → hqdn3d), rồi dịch khung theo correction
+  // khi vẽ offscreen. Zoom áp = zoom của correction (che viền theo
+  // shift). Đợt 246 P1 — BỎ zoom floor gợi ý (stabilizeAppliedZoom):
+  // zoom 1.023 là lệch chủ đạo (MAE 16,48 trên khung tĩnh); chỉ khi
+  // estimator thất bại (stabCorr null) mới giữ zoom gợi ý cũ. Chưa có
+  // lịch sử (frame đầu/seek) → shift 0, zoom 1 (không zoom giả).
+  // Đợt 247 P1 — làm mượt theo CỬA SỔ THỜI GIAN (correctionTime, W =
+  // smoothing/fps — xem lib/stabilizePreview.ts), thay trung bình W mẫu
+  // ĐÃ VẼ (trải ~2,3s trên VM tick thưa).
+  const stabSmoothing = stabilizeSmoothingOf(clip.enhance);
+  let stabCorr: StabilizeCorrection | null = null;
+  let stabZoomApplied = enhPlan.stabilizeZoom;
+  // Đợt 249 P1 — DELAY PREVIEW ~7 FRAME (parent CHẤP NHẬN ở (k)-248):
+  // khung hiển thị + shift áp có thể khác khung hiện tại (xem dưới);
+  // mặc định = khung hiện tại (không delay). stabDelayedCanvas = khung
+  // trong ring buffer khi delay thật sự áp.
+  let stabDisplayedFrameIdx: number | null = null;
+  let stabDelayMs: number | null = null;
+  let stabAppliedShiftX = 0;
+  let stabAppliedShiftY = 0;
+  let stabDelayedCanvas: CanvasImageSource | null = null;
+  let stabDelayActive = false;
+  let stabZoomClampedApplied = false;
+  if (
+    enhPlan.enabled &&
+    stabSmoothing !== null &&
+    !enhPlan.stabilizeBlockedBySpeedRamp
+  ) {
+    const stabFps = spec.meta.fps > 0 ? spec.meta.fps : 30;
+    // Đợt 250 P1 — NHÃN rVFC: đảm bảo pump nhãn chạy cho clip này (chỉ
+    // khi nguồn là video element) rồi lấy frame trình chiếu gần nhất
+    // làm ứng viên nhãn cho estimator (xem stabilizeRvfcLabelEnsure).
+    const stabClipKey = `${clip.id}:${clip.src ?? ""}`;
+    // Đợt 251 P1 — nhãn rVFC đã ensure + đọc ở đầu drawVideoClip (dùng
+    // chung cho σ̂/motion); ở đây chỉ dùng lại, không ensure lại.
+    const stabRvfcFrameIdx: number | null = stabRvfcFrameIdxEarly;
+    stabCorr = estimateStabilizeCorrection(drawSrc, srcEl, clip, frameIdx, stabSmoothing, dw, dh, stabFps, stabRvfcFrameIdx);
+    if (stabCorr) {
+      stabZoomApplied = stabilizeAppliedZoom(enhPlan.stabilizeZoom, stabCorr);
+      stabZoomClampedApplied = stabCorr.zoomClamped;
+      // Đợt 250 P1 — khung hiển thị + ring + pick đều dùng NHÃN HIỆU
+      // DỤNG (labeledFrameIdx — khung thật sự được vẽ), không phải
+      // frameIdx tick (lệch ±1 — gốc rễ đợt 249 §6a).
+      const labeledFrameIdx = stabCorr.labeledFrameIdx;
+      stabDisplayedFrameIdx = labeledFrameIdx;
+      stabDelayMs = 0;
+      stabAppliedShiftX = stabCorr.shiftX;
+      stabAppliedShiftY = stabCorr.shiftY;
+      // Delay: push khung hiện tại vào ring, rồi chọn khung trễ ~7 frame
+      // (233 ms). Seed mới (framesTracked<=1: seek/phát lại) → xóa ring
+      // trước (khung cũ không còn đúng thời gian).
+      if (stabCorr.framesTracked <= 1) stabilizeDelayClear();
+      // Dot 254 P1 — STRIDE: tick bo qua uoc luong thi BO push ring
+      // (khung tre chon tu ring cu — selectDelayedEntry lay entry <=
+      // dich nen chi lech <= 1 frame, delay ~267 ms thay vi 233 ms).
+      if (!stabCorr.estimateSkipped) {
+        const ringT0 = performance.now();
+        stabilizeDelayPush(drawSrc, labeledFrameIdx, stabFps, dw, dh, stabClipKey);
+        stabilizeProfile.addRing(performance.now() - ringT0);
+      }
+      // Đợt 266 P1 — ARM I (STABILIZE_NO_DELAY_I): KHÔNG TRỄ — hiển
+      // thị khung HIỆN TẠI thay vì khung trễ trong ring; shift =
+      // smoothed(nhân quả, tại nay) − raw(tại nay), tính đúng tại
+      // khung đang hiển thị. Cờ I TẮT = hành vi B cũ (delay 7f).
+      const delayed: StabilizeDelayRingSlot | { frameIdx: number; canvas: CanvasImageSource; timeSec: number } | null = STABILIZE_NO_DELAY_I
+        ? { frameIdx: labeledFrameIdx, canvas: drawSrc, timeSec: labeledFrameIdx / stabFps }
+        : stabilizeDelayPick(labeledFrameIdx / stabFps, STABILIZE_PREVIEW_DELAY_SECONDS);
+      if (delayed && (STABILIZE_NO_DELAY_I || delayed.frameIdx !== labeledFrameIdx)) {
+        // Shift cho khung TRỄ = smoothed(nhân quả, tới nay) − raw(khung
+        // trễ): smoothed nhân quả tại nay ≈ smoothed có tâm tại
+        // (nay − 7f) — đúng khung đang hiển thị (lệch pha đo đợt 248:
+        // nhân quả trễ 6–8f so với có tâm; delay 7f sửa ~2/3 lệch).
+        // Đợt 263 P1 — ARM F (STABILIZE_CENTER_SMOOTHING): làm mượt
+        // CÓ TÂM đúng tại khung hiển thị — smoothed = trung bình quỹ
+        // đạo trên [t_d−W/2, t_d+W/2] (cùng W; mẫu tới t_d+5f đã có
+        // nhờ delay 7f). Correction có tâm cũng ghi vào maxCorr để
+        // fix-zoom dùng max |correction có tâm|. Cờ TẮT = hành vi B cũ.
+        // Đợt 264 P1 — ARM G (STABILIZE_GAUSSIAN_SMOOTHING): làm mượt
+        // GAUSSIAN CÓ TÂM đúng tại khung hiển thị — smoothed = trung bình
+        // có trọng số Gaussian (σ = W/4) trên [t_d−W/2, t_d+W/2] (cùng
+        // W; mẫu tới t_d+5f đã có nhờ delay 7f). Correction Gaussian
+        // cũng ghi vào maxCorr để fix-zoom dùng max |correction
+        // Gaussian|. Ưu tiên G trước F (G bao hàm có tâm + kernel
+        // Gaussian); cờ G TẮT + F TẮT = hành vi B cũ.
+        // Đợt 265 P1 — ARM H (STABILIZE_WINDOW_H): cửa sổ W = 5
+        // (1/6 s) thay vì W = stabSmoothing = 10 (1/3 s) — chỉ đổi
+        // ĐỘ RỘNG cửa sổ ở nhánh delay (xem lib/stabilizePreview.ts);
+        // cờ H TẮT = hành vi B cũ (W = 10).
+        const winSec = STABILIZE_WINDOW_H
+          ? stabilizeWindowSeconds(STABILIZE_WINDOW_H_SMOOTHING, stabFps)
+          : stabilizeWindowSeconds(stabSmoothing, stabFps);
+        const rawD = stabilizeTrajectory.rawAtTime(delayed.frameIdx / stabFps, stabFps);
+        let sm = stabilizeTrajectory.smoothedTime(winSec, stabFps);
+        let maxCorr = { x: stabCorr.maxCorrX, y: stabCorr.maxCorrY };
+        if (STABILIZE_MARTDELAY_S) {
+          // Đợt 278 P1 — ARM S: martingale-delay tương lai thật (xem
+          // lib) — smoothed span 2W tại khung trễ 7f, tương lai tới
+          // nay là mẫu thật. Ưu tiên trước R/Q. Correction S ghi vào
+          // maxCorr như Q/R/F/G.
+          sm = stabilizeTrajectory.smoothedMartingaleDelayedAtTime(delayed.frameIdx / stabFps, winSec, stabFps);
+          stabilizeTrajectory.observeCorrection(sm.x - rawD.x, sm.y - rawD.y);
+          maxCorr = { ...stabilizeTrajectory.maxCorrection };
+        } else if (STABILIZE_MARTGAUSS_R) {
+          // Đợt 277 P1 — ARM R: martingale-gaussian (xem lib) — kernel
+          // Gaussian σ=W/2 trên span 2W, nửa tương lai dự đoán raw
+          // hiện tại; không delay. Ưu tiên trước Q. Correction R ghi
+          // vào maxCorr như Q/F/G.
+          sm = stabilizeTrajectory.smoothedMartingaleGaussian(winSec, stabFps);
+          stabilizeTrajectory.observeCorrection(sm.x - rawD.x, sm.y - rawD.y);
+          maxCorr = { ...stabilizeTrajectory.maxCorrection };
+        } else if (STABILIZE_MARTSHRINK_U) {
+          // Đợt 280 P1 — ARM U: Q + correction shrinkage α=0,85
+          // (xem lib) — smoothed martingale-centered như Q rồi co
+          // correction về raw; observeCorrection ghi bản đã co.
+          // Ưu tiên trước Q, sau S/R/T.
+          const smQ = stabilizeTrajectory.smoothedMartingaleCentered(winSec, stabFps);
+          sm = { ...smQ, ...stabilizeShrinkSmoothed(smQ, rawD) };
+          stabilizeTrajectory.observeCorrection(sm.x - rawD.x, sm.y - rawD.y);
+          maxCorr = { ...stabilizeTrajectory.maxCorrection };
+        } else if (STABILIZE_DEADBAND_AE) {
+          // Đợt 290 P1 — ARM AE: Q + correction deadband 0,2px khổ
+          // ước lượng (xem lib) — smoothed martingale-centered như
+          // Q rồi triệt correction nhỏ theo từng trục;
+          // observeCorrection ghi bản sau deadband. Ưu tiên trước
+          // Q, sau S/R/U.
+          const smQ = stabilizeTrajectory.smoothedMartingaleCentered(winSec, stabFps);
+          sm = { ...smQ, ...stabilizeDeadbandSmoothed(smQ, rawD) };
+          stabilizeTrajectory.observeCorrection(sm.x - rawD.x, sm.y - rawD.y);
+          maxCorr = { ...stabilizeTrajectory.maxCorrection };
+        } else if (STABILIZE_MARTZOOM_T) {
+          // Đợt 279 P1 — ARM T: Q + zoom gain (xem lib) — smoothed
+          // martingale-centered như Q; zoom khuếch đại sau sz dưới.
+          // Ưu tiên trước Q, sau S/R. Correction ghi maxCorr như Q.
+          sm = stabilizeTrajectory.smoothedMartingaleCentered(winSec, stabFps);
+          stabilizeTrajectory.observeCorrection(sm.x - rawD.x, sm.y - rawD.y);
+          maxCorr = { ...stabilizeTrajectory.maxCorrection };
+        } else if (STABILIZE_MARTSPAN_V) {
+          // Đợt 281 P1 — ARM V: Q + span scale 0,8 (xem lib) —
+          // smoothed martingale-centered với cửa sổ 0,8·winSec.
+          // Ưu tiên trước Q, sau S/R/U/T. Correction ghi maxCorr
+          // như Q.
+          sm = stabilizeTrajectory.smoothedMartingaleCentered(stabilizeMartSpanWindow(winSec), stabFps);
+          stabilizeTrajectory.observeCorrection(sm.x - rawD.x, sm.y - rawD.y);
+          maxCorr = { ...stabilizeTrajectory.maxCorrection };
+        } else if (STABILIZE_MART_Q) {
+          // Đợt 276 P1 — ARM Q: martingale-centered (xem lib) — smoothed
+          // có tâm span 2W, nửa tương lai dự đoán raw hiện tại; không
+          // delay. Correction Q ghi vào maxCorr như F/G.
+          sm = stabilizeTrajectory.smoothedMartingaleCentered(winSec, stabFps);
+          stabilizeTrajectory.observeCorrection(sm.x - rawD.x, sm.y - rawD.y);
+          maxCorr = { ...stabilizeTrajectory.maxCorrection };
+        } else if (STABILIZE_GAUSSIAN_SMOOTHING) {
+          sm = stabilizeTrajectory.smoothedGaussianCenteredAtTime(delayed.frameIdx / stabFps, winSec, stabFps);
+          stabilizeTrajectory.observeCorrection(sm.x - rawD.x, sm.y - rawD.y);
+          maxCorr = { ...stabilizeTrajectory.maxCorrection };
+        } else if (STABILIZE_CENTER_SMOOTHING) {
+          sm = stabilizeTrajectory.smoothedCenteredAtTime(delayed.frameIdx / stabFps, winSec, stabFps);
+          stabilizeTrajectory.observeCorrection(sm.x - rawD.x, sm.y - rawD.y);
+          maxCorr = { ...stabilizeTrajectory.maxCorrection };
+        }
+        // Đợt 269 P1 — ARM K: shift hiển thị cũng đổi theo khổ ước lượng
+        // hiệu dụng (K: tỉ lệ 1; tắt: dw/128 như B/J).
+        const estSizeD = stabilizeEstimateSize(dw, dh);
+        const sz = stabilizeShiftZoomFor(sm, rawD, maxCorr, dw, dh, estSizeD.w, estSizeD.h);
+        stabDisplayedFrameIdx = delayed.frameIdx;
+        stabDelayMs = Math.round(((labeledFrameIdx - delayed.frameIdx) / stabFps) * 1000);
+        stabAppliedShiftX = sz.shiftX;
+        stabAppliedShiftY = sz.shiftY;
+        stabZoomApplied = STABILIZE_MARTZOOM_T ? stabilizeZoomAmplify(sz.zoom) : sz.zoom;
+        stabZoomClampedApplied = sz.zoomClamped;
+        stabDelayedCanvas = delayed.canvas;
+        stabDelayActive = true;
+        stabilizeTrajectoryLogPatchDisplayed(labeledFrameIdx, delayed.frameIdx, sz.shiftX, sz.shiftY, stabDelayMs);
+      }
+    }
+  }
   let enhOffscreen = false;
-  if (enhPlan.needsOffscreen) {
-    const enhSrc = enhancePreviewSource(drawSrc, dw, dh, enhPlan.denoiseBlurPx, enhPlan.denoiseBlendAlpha, enhPlan.stabilizeZoom);
-    if (enhSrc) {
-      drawSrc = enhSrc;
-      drawSrcStage = "enhance";
-      enhOffscreen = true;
+  // Đợt 251 P1 — GỘP DRAW CHÍNH (đòn bẩy FPS, xem LIMITS §2): khi đường
+  // vẽ cuối là đường thường trực tiếp + alpha hiệu dụng = 1 thì BỎ QUA
+  // enhanceCanvas — vẽ TRỰC TIẾP khung (ring trễ hoặc hiện tại) lên ctx
+  // chính ở bước vẽ cuối với đúng hình học enhance (zoom crop + shift),
+  // tiết kiệm 1 lần drawImage full-res/tick. Nguồn gộp + hình học ghi
+  // vào foldedEnhance* để bước vẽ cuối dùng; srcAtLetterbox = true để
+  // bước chuẩn hoá letterbox/plain-native dưới không thay khung trễ
+  // bằng khung hiện tại.
+  let foldedEnhance = false;
+  let foldedEnhanceSrc: CanvasImageSource | null = null;
+  let foldedEnhanceGeom: StabilizeFoldDrawGeometry | null = null;
+  // Đợt 249 P1: khi delay áp, ÉP qua offscreen (force) dù shift 0/alpha 0
+  // để khung hiển thị thật sự là khung TRỄ trong ring (không ép thì
+  // enhancePreviewSource trả null và drawSrc giữ khung hiện tại).
+  if (enhPlan.needsOffscreen || (stabCorr !== null && (stabAppliedShiftX !== 0 || stabAppliedShiftY !== 0)) || stabDelayActive) {
+    const foldEligible = stabilizeFoldDrawEligible({
+      needsOffscreenWork: true,
+      hasMask: !!clip.mask,
+      hasSR: !!(clip.animations?.scale || clip.animations?.rotation),
+      hasGhosts: ghostWeights.length > 0,
+      hasTrackShift: trackShift !== null,
+      globalAlpha: clamp(alpha * vis.opacity, 0, 1),
+    });
+    if (foldEligible) {
+      foldedEnhance = true;
+      foldedEnhanceSrc = stabDelayedCanvas ?? drawSrc;
+      foldedEnhanceGeom = stabilizeFoldDrawGeometry(
+        dx + vis.offsetX, dy + vis.offsetY, dw, dh,
+        stabZoomApplied, stabAppliedShiftX, stabAppliedShiftY,
+      );
+      stabilizeProfile.addFolded();
+      drawSrcStage = "enhance-folded";
       srcAtLetterbox = true;
       pipelineProcessedDrawSrc = true;
+    } else {
+      // Đợt 250 P1 — tách thời gian offscreen enhance khi stabilize bật
+      // (nợ FPS (3)-249); denoise-only (stabCorr null) không cộng vào
+      // bucket stabilize.
+      const offT0 = performance.now();
+      const enhSrc = enhancePreviewSource(stabDelayedCanvas ?? drawSrc, dw, dh, enhPlan.denoiseBlurPx, enhPlan.denoiseBlendAlpha, stabZoomApplied, stabCorr ? { x: stabAppliedShiftX, y: stabAppliedShiftY } : undefined, stabDelayActive);
+      if (stabCorr !== null) stabilizeProfile.addOffscreen(performance.now() - offT0);
+      if (enhSrc) {
+        drawSrc = enhSrc;
+        drawSrcStage = "enhance";
+        enhOffscreen = true;
+        srcAtLetterbox = true;
+        pipelineProcessedDrawSrc = true;
+      }
     }
   }
   exposeEnhancePreviewDebug();
-  Object.assign(enhancePreviewDebugState, enhancePreviewDebug(clip.id, enhPlan, enhOffscreen));
+  Object.assign(
+    enhancePreviewDebugState,
+    enhancePreviewDebug(
+      clip.id,
+      enhPlan,
+      enhOffscreen,
+      stabCorr
+        ? {
+            // Đợt 249 P1: hook ghi SHIFT ĐÃ ÁP lên khung hiển thị (khi
+            // delay bật thì khác correction khung hiện tại) + khung hiển
+            // thị + độ trễ thật — harness so MAE tại đúng khung đó.
+            shiftX: stabAppliedShiftX,
+            shiftY: stabAppliedShiftY,
+            zoomApplied: stabZoomApplied,
+            zoomClamped: stabZoomClampedApplied,
+            rawDx: stabCorr.rawDx,
+            rawDy: stabCorr.rawDy,
+            confidence: stabCorr.confidence,
+            framesTracked: stabCorr.framesTracked,
+            windowSeconds: stabCorr.windowSeconds,
+            maxCorrX: stabCorr.maxCorrX,
+            maxCorrY: stabCorr.maxCorrY,
+            displayedFrameIdx: stabDisplayedFrameIdx,
+            delayMs: stabDelayMs,
+            appliedShiftX: stabAppliedShiftX,
+            appliedShiftY: stabAppliedShiftY,
+            trajectoryPlayId: stabilizeTrajectoryPlayId,
+          }
+        : undefined,
+    ),
+  );
+  // Đợt 251 P1 — gộp draw chính: phơi cờ folded để harness xác nhận
+  // đường gộp đã áp (offscreenApplied=false + foldedEnhance=true).
+  enhancePreviewDebugState.foldedEnhance = foldedEnhance;
   // Đợt 75 C1: rò plain (B1 §6.3) — đường plain (không LUT/effects/
   // enhance) còn giữ drawSrc ở khổ native mw×mh sẽ vẽ 1 bước thẳng
   // xuống viewport, khác chuỗi 2 bước của đường effects. Chuẩn hoá về
@@ -5257,7 +6476,83 @@ function drawVideoClip(
   // Phase 9 D3: có track thì toàn bộ unit dịch theo shift; nền đen của unit
   // (render pad unit đục) phải che nội dung bên dưới nên tô đen trước rồi
   // mới vẽ nội dung letterbox đã dịch.
-  if (trackShift) {
+  // Đợt 251 P1 — GỘP DRAW CHÍNH: vẽ trực tiếp nguồn gộp (khung trễ hoặc
+  // hiện tại) với hình học enhance (zoom crop + shift), kẹp trong hình
+  // chữ nhật letterbox (khớp enhanceCanvas cắt phần tràn viền); overlay
+  // blur denoise vẽ đè với filter blur+cssFilter (thứ tự = offscreen:
+  // blur trước, cssFilter sau; G=1 nên composite bằng đúng đường cũ —
+  // xem LIMITS §2). Không gộp thì vẽ như cũ. Đo thời gian draw cuối
+  // (cả 2 đường) vào bucket draw để tách chi phí draw chính.
+  const plainDrawT0 = performance.now();
+  if (foldedEnhance && foldedEnhanceSrc && foldedEnhanceGeom) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(foldedEnhanceGeom.clip.x, foldedEnhanceGeom.clip.y, foldedEnhanceGeom.clip.w, foldedEnhanceGeom.clip.h);
+    ctx.clip();
+    ctx.drawImage(foldedEnhanceSrc, foldedEnhanceGeom.dest.x, foldedEnhanceGeom.dest.y, foldedEnhanceGeom.dest.w, foldedEnhanceGeom.dest.h);
+    if (enhPlan.denoiseBlendAlpha > 0 && enhPlan.denoiseBlurPx > 0) {
+      // Đợt 252 P1 — THÍ NGHIỆM BLUR-OVERLAY (nhiệm vụ (m)-251): khi cờ
+      // STABILIZE_FOLD_BLUR_OFFSCREEN bật (run 2), blur overlay vẽ qua
+      // offscreen (enhanceCanvas) rồi drawImage lên ctx — như đường cũ
+      // 250 — thay vì vẽ blur trực tiếp trên ctx hiển thị (đường gộp
+      // 251, nghi ép flush/sync mỗi tick). Thời gian offscreen cộng vào
+      // bucket offscreen khi stabilize bật (quy tắc 251). Khi cờ tắt
+      // (run 1) giữ nguyên đường gộp 251.
+      if (STABILIZE_FOLD_BLUR_OFFSCREEN) {
+        const offT0 = performance.now();
+        const overlay = enhanceBlurOverlaySource(
+          foldedEnhanceSrc, dw, dh,
+          enhPlan.denoiseBlurPx, enhPlan.denoiseBlendAlpha,
+          stabZoomApplied, { x: stabAppliedShiftX, y: stabAppliedShiftY },
+        );
+        if (stabCorr !== null) stabilizeProfile.addOffscreen(performance.now() - offT0);
+        if (overlay) {
+          ctx.drawImage(overlay, foldedEnhanceGeom.clip.x, foldedEnhanceGeom.clip.y, foldedEnhanceGeom.clip.w, foldedEnhanceGeom.clip.h);
+        }
+      } else if (STABILIZE_BLUR_HALF_RES) {
+        // Đợt 253 P1 (6) — BLUR NỬA ĐỘ PHÂN GIẢI: blur qua canvas nửa res
+        // (bán kính blurPx/2) rồi upscale lên ctx chính với alpha = a;
+        // cssFilter áp ở lần vẽ upscale để giữ thứ tự blur → cssFilter
+        // như đường gộp cũ. Thời gian nằm trong bucket draw (đo ở
+        // plainDrawT0). Không lấy được ctx 2d → rơi về blur full-res cũ.
+        const half = stabilizeBlurHalfGeometry(dw, dh, stabZoomApplied, stabAppliedShiftX, stabAppliedShiftY);
+        const hw = Math.max(2, Math.round(dw / 2));
+        const hh = Math.max(2, Math.round(dh / 2));
+        if (!blurHalfCanvas) blurHalfCanvas = document.createElement("canvas");
+        if (blurHalfCanvas.width !== hw || blurHalfCanvas.height !== hh) {
+          blurHalfCanvas.width = hw;
+          blurHalfCanvas.height = hh;
+        }
+        const hctx = blurHalfCanvas.getContext("2d");
+        if (hctx) {
+          hctx.clearRect(0, 0, hw, hh);
+          hctx.save();
+          setCtxFilter(hctx, `blur(${(enhPlan.denoiseBlurPx / 2).toFixed(2)}px)`);
+          hctx.drawImage(foldedEnhanceSrc, half.x, half.y, half.w, half.h);
+          hctx.restore();
+          setCtxFilter(hctx, "");
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, Math.max(0, enhPlan.denoiseBlendAlpha));
+          setCtxFilter(ctx, cssFilter || "none");
+          ctx.drawImage(blurHalfCanvas, foldedEnhanceGeom.clip.x, foldedEnhanceGeom.clip.y, foldedEnhanceGeom.clip.w, foldedEnhanceGeom.clip.h);
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, Math.max(0, enhPlan.denoiseBlendAlpha));
+          setCtxFilter(ctx, `blur(${enhPlan.denoiseBlurPx.toFixed(2)}px)${cssFilter ? ` ${cssFilter}` : ""}`);
+          ctx.drawImage(foldedEnhanceSrc, foldedEnhanceGeom.dest.x, foldedEnhanceGeom.dest.y, foldedEnhanceGeom.dest.w, foldedEnhanceGeom.dest.h);
+          ctx.restore();
+        }
+      } else {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, Math.max(0, enhPlan.denoiseBlendAlpha));
+        setCtxFilter(ctx, `blur(${enhPlan.denoiseBlurPx.toFixed(2)}px)${cssFilter ? ` ${cssFilter}` : ""}`);
+        ctx.drawImage(foldedEnhanceSrc, foldedEnhanceGeom.dest.x, foldedEnhanceGeom.dest.y, foldedEnhanceGeom.dest.w, foldedEnhanceGeom.dest.h);
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  } else if (trackShift) {
     ctx.save();
     setCtxFilter(ctx, "");
     ctx.fillStyle = "#000";
@@ -5267,6 +6562,7 @@ function drawVideoClip(
   } else {
     ctx.drawImage(drawSrc, dx + vis.offsetX, dy + vis.offsetY, dw, dh);
   }
+  stabilizeProfile.addDraw(performance.now() - plainDrawT0);
   // Cập nhật ring snapshot = frame vừa vẽ (cho các frame sau dùng).
   // Snapshot lưu drawSrc (sau LUT/chroma), blend từng frame áp cùng
   // cssFilter nên tông màu nhất quán. Đợt 90 R1: gate theo frame video.
@@ -5482,9 +6778,13 @@ function collectActives(
 ): { actives: ActiveMedia[]; audioSources: ActiveAudioSource[] } {
   const actives: ActiveMedia[] = [];
   const audioSources: ActiveAudioSource[] = [];
+  // Đợt 212 P2 — solo: ≥1 track solo thì track không solo bị câm hiệu dụng
+  // (cả audio track lẫn tiếng kế thừa của video track — cùng mặt nạ muted).
+  const anySolo = spec.tracks.some((t) => t.solo);
   for (const track of spec.tracks) {
     // R1-054: track audio bị mute → bỏ qua hoàn toàn (không phát tiếng).
-    if (track.kind === "audio" && track.muted) continue;
+    // Đợt 212 P2: track không solo khi có solo cũng bỏ qua (mặt nạ solo).
+    if (track.kind === "audio" && effectiveTrackMuted(track, anySolo)) continue;
     for (const clip of track.clips) {
       if (clip.kind === "text" || clip.kind === "sticker") continue; // text/sticker không có media để đồng bộ
       // N5: nested clip đã được buildPreviewSpec() làm phẳng trước khi tới đây;
@@ -5516,8 +6816,11 @@ function collectActives(
           // R1-076: truyền audioEffects (bass/treble/compressor) cho preview.
           // Phase 7 P3: nhân track.volume (render cũng nhân vào audio kế thừa).
           const vclip = clip as VideoClip;
-          const gain = (track.muted || (vclip.sourceAudioMode ?? "inherit") === "mute") ? 0 : (track.volume ?? 1);
-          audioSources.push({ el, gain, fx: toPreviewFx(vclip.audioEffects) });
+          // Đợt 212 P2: gain 0 khi track câm hiệu dụng (muted hoặc solo-mask);
+          // pan hiệu dụng = clip.pan + track.pan (cộng-kẹp, effectivePan);
+          // trackId để engine nối panner vào bus riêng của track (meter per-track).
+          const gain = (effectiveTrackMuted(track, anySolo) || (vclip.sourceAudioMode ?? "inherit") === "mute") ? 0 : (track.volume ?? 1);
+          audioSources.push({ el, gain, fx: toPreviewFx(vclip.audioEffects), pan: effectivePan(vclip.pan, track.pan), trackId: track.id });
         }
       } else if (track.kind === "audio" && clip.kind === "audio" && item.kind === "audio") {
         const el = pool.audioFor(item);
@@ -5526,10 +6829,14 @@ function collectActives(
           // R1-063: gain = volume × fadeIn × fadeOut × volumeKeyframes × mute (khớp render).
           // R1-076: truyền audioEffects (bass/treble/compressor) cho preview.
           // Phase 7 P3: thêm fade curves + track.volume (computeClipGain đã nhận).
+          // Đợt 212 P2: mute hiệu dụng gồm solo-mask; pan = clip.pan + track.pan
+          // (cộng-kẹp, effectivePan); trackId để engine nối vào bus riêng của track.
           audioSources.push({
             el,
-            gain: computeClipGain(clip, elapsed, !!track.muted, track.volume ?? 1),
+            gain: computeClipGain(clip, elapsed, effectiveTrackMuted(track, anySolo), track.volume ?? 1),
             fx: toPreviewFx(clip.audioEffects),
+            pan: effectivePan(clip.pan, track.pan),
+            trackId: track.id,
           });
         }
       }
@@ -6478,7 +7785,11 @@ export function PreviewCanvas() {
   // refresh ngay cả khi vòng lặp đang ngủ (mẫu engine badge A6).
   const reverseBadgeRef = useRef<HTMLDivElement | null>(null);
   const lastReverseAudioBadgeRef = useRef<string>("");
-  const dragRef = useRef<{ trackId: string; clipId: string; dx: number; dy: number } | null>(null);
+  const dragRef = useRef<
+    | { kind: "flat"; trackId: string; clipId: string; dx: number; dy: number }
+    | { kind: "nested"; origin: FlatClipOrigin; dx: number; dy: number }
+    | null
+  >(null);
   const engineRef = useRef<AudioEngine | null>(null);
   const vuBarRef = useRef<HTMLDivElement>(null);
   const prevPlayingRef = useRef(false);
@@ -6493,6 +7804,16 @@ export function PreviewCanvas() {
     () => engineRef.current?.getAnalyser() ?? null,
     [],
   );
+  // Đợt 212 P2: callback ổn định cho MixerMeter stereo (analyser L/R thật
+  // tách bằng ChannelSplitterNode sau master gain).
+  const getMixerAnalyserL = useCallback(
+    () => engineRef.current?.getStereoAnalysers().left ?? null,
+    [],
+  );
+  const getMixerAnalyserR = useCallback(
+    () => engineRef.current?.getStereoAnalysers().right ?? null,
+    [],
+  );
   if (!engineRef.current) {
     // R1-063: Web Audio graph cho preview audio. VU meter cập nhật trực tiếp
     // style (không qua React state) để tránh re-render 12 lần/giây.
@@ -6502,6 +7823,11 @@ export function PreviewCanvas() {
         if (bar) bar.style.transform = `scaleX(${clamp(rms * 1.6, 0, 1).toFixed(3)})`;
       },
     });
+    // Đợt 212 P2: đăng ký engine dùng chung để MixerPanel (cây Inspector)
+    // đọc analyser per-track / stereo; hook đo chỉ phục vụ script đo đợt 212.
+    setSharedAudioEngine(engineRef.current);
+    (window as unknown as { __vcutAudioEngine?: AudioEngine }).__vcutAudioEngine =
+      engineRef.current;
   }
 
   // Đợt 38 U1: đồng bộ nút toggle + badge decode-ahead từ trạng thái
@@ -7594,8 +8920,11 @@ export function PreviewCanvas() {
       // mount" được giữ nguyên ở điểm đặt lịch duy nhất.
       if (!canvas || !wrap) return;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const cw = Math.max(1, Math.floor(wrap.clientWidth * dpr));
-      const ch = Math.max(1, Math.floor(wrap.clientHeight * dpr));
+      // Đợt 271 P1 — RECT-FIX (a'): backing store CỐ ĐỊNH 1280×720 (× dpr),
+      // không theo wrap (xem PREVIEW_FIXED_BACKING_W/H). Bản đầu chỉ khóa
+      // chiều rộng đã thất bại (wrap 1947×791 → backing 1280×520).
+      const cw = Math.max(1, Math.floor(PREVIEW_FIXED_BACKING_W * dpr));
+      const ch = Math.max(1, Math.floor(PREVIEW_FIXED_BACKING_H * dpr));
       if (canvas.width !== cw || canvas.height !== ch) {
         canvas.width = cw;
         canvas.height = ch;
@@ -8130,6 +9459,8 @@ export function PreviewCanvas() {
           renderFrame(ctx, spec, pool, mediaByName, t, computeViewport(cw, ch, spec), useStore.getState().selection[0] ?? null);
           recordRenderFrameTick92T3({ t: now, preMs: preMs92T3, renderMs: performance.now() - renderStart92T3, skipped: false, held: tickHadHold });
           lastDrawnTRef.current = t;
+          // Đợt 245 P1 — ghi 1 paint thật (renderFrame đã vẽ lên canvas hiển thị).
+          recordPreviewPaint(t);
           // Đợt 191 P3 — tick phát này có vẽ frame ngược nào không → tín
           // hiệu giữ playhead webcodecs ở tick sau (syncMedia đọc cờ
           // module-level này; chỉ cập nhật ở nhánh phát).
@@ -8394,6 +9725,8 @@ export function PreviewCanvas() {
               // (lần skip đầu tiên của chuỗi); vẽ được thì đếm về 0.
               if (pauseDrawComplete(skipBefore, holdStats.skip)) {
                 lastDrawnTRef.current = t;
+                // Đợt 245 P1 — ghi 1 paint thật.
+                recordPreviewPaint(t);
                 pauseRetrySkipped = 0;
                 pauseRetryExhausted = false;
               } else {
@@ -8543,6 +9876,8 @@ export function PreviewCanvas() {
             renderFrame(ctx, spec, pool, mediaByName, t, computeViewport(cw, ch, spec), useStore.getState().selection[0] ?? null);
             if (pauseDrawComplete(skipBefore, holdStats.skip)) {
               lastDrawnTRef.current = t;
+              // Đợt 245 P1 — ghi 1 paint thật.
+              recordPreviewPaint(t);
               pauseRetrySkipped = 0;
               pauseRetryExhausted = false;
             } else {
@@ -8812,18 +10147,30 @@ export function PreviewCanvas() {
     };
   }, []);
 
-  /** Đổi client px -> tọa độ project. */
+  /** Đổi client px -> tọa độ project. Đợt 272 (object-fit:contain):
+   * bitmap letterbox trong khung CSS nên map qua content-rect giữ tỉ lệ
+   * backing (căn giữa), rồi qua computeViewport(backing) — cùng viewport
+   * renderFrame dùng. Click ngoài content-rect vẫn trả tọa độ (như cũ). */
   const toProject = (e: React.PointerEvent): { x: number; y: number } | null => {
     const canvas = canvasRef.current;
     const wrap = wrapRef.current;
     if (!canvas || !wrap) return null;
     const st = useStore.getState();
     const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const vp = computeViewport(rect.width * dpr, rect.height * dpr, st.spec);
+    const bw = canvas.width;
+    const bh = canvas.height;
+    if (bw <= 0 || bh <= 0) return null;
+    const contentW = Math.min(rect.width, (rect.height * bw) / bh);
+    const contentH = (contentW * bh) / bw;
+    if (contentW <= 0 || contentH <= 0) return null;
+    const offX = (rect.width - contentW) / 2;
+    const offY = (rect.height - contentH) / 2;
+    const vp = computeViewport(bw, bh, st.spec);
+    const bx = ((e.clientX - rect.left - offX) * bw) / contentW;
+    const by = ((e.clientY - rect.top - offY) * bh) / contentH;
     return {
-      x: (e.clientX - rect.left) * dpr / vp.scale - vp.offX / vp.scale,
-      y: (e.clientY - rect.top) * dpr / vp.scale - vp.offY / vp.scale,
+      x: bx / vp.scale - vp.offX / vp.scale,
+      y: by / vp.scale - vp.offY / vp.scale,
     };
   };
 
@@ -8835,31 +10182,81 @@ export function PreviewCanvas() {
     const st = useStore.getState();
     const t = st.playhead;
     const { width: W, height: H } = st.spec.meta;
-    // duyệt ngược để chữ trên cùng trúng trước
-    for (let i = st.spec.tracks.length - 1; i >= 0; i--) {
-      const track = st.spec.tracks[i];
-      if (track.kind !== "text") continue;
-      for (let j = track.clips.length - 1; j >= 0; j--) {
-        const clip = track.clips[j];
-        if (clip.kind !== "text") continue;
-        if (t < clip.start || t >= clip.start + clip.duration) continue;
-        // R1-061: hit-test tại đúng vị trí visual (kể cả khi animation đang chạy).
-        // Phase 9 đợt 27 K1 — cùng guard như drawTextClip: hit-test đọc
-        // clip.style.fontSize + textClipVisual đọc clip.style trực tiếp,
-        // nên dùng bản sao đã chuẩn hóa để đo; clip gốc vẫn trả về để
-        // select/drag giữ đúng identity trong store.
-        const styledClip = { ...clip, style: normalizeTextStyle(clip.style) };
-        ctx.font = textFont(styledClip);
-        const textW = Math.max(1, ctx.measureText(clip.text || " ").width);
-        const textH = styledClip.style.fontSize * 1.35;
-        const vis = textClipVisual(styledClip, t - clip.start, W, H, { textW, textH });
-        // P1 (Phase 7): clip SR hit-test theo hình bao đã xoay (xấp xỉ trục
-        // song song — chữ xoay xiên vẫn trúng trong hình bao, hơi rộng tay).
-        const w = vis.sr && vis.bboxW != null ? vis.bboxW : textW + 24;
-        const h = vis.sr && vis.bboxH != null ? vis.bboxH : textH + 16;
-        if (Math.abs(p.x - vis.cx) <= w / 2 && Math.abs(p.y - vis.cy) <= h / 2) {
-          return { clip, trackId: track.id, x: vis.cx, y: vis.cy, w, h };
-        }
+    // Đợt 241 P1: hit-test trên spec ĐÃ PHẲNG (flattenForPreview) thay vì
+    // spec gốc — chữ trong nested clip nay bắt được bằng chuột (nợ
+    // NESTED_PREVIEW §3.8). Clip phẳng giữ id gốc; trackId tầng ngoài
+    // lấy từ trackIndex; chữ trong nested mang nestedOrigin để kéo thả
+    // patch đúng lá trong qua updateNestedDeepInnerClip.
+    // Đợt 243 P1 — đính chính nợ plainShift (LIMITS 241): probe
+    // /tmp/probe243-hit.ts chứng minh flattenForPreview ĐÃ dịch
+    // outerStart cho clip phẳng sau cặp biên (S1/S4 khớp đường vẽ ở
+    // mọi playhead, kể cả t=3.6 trong cửa dịch [3.5,4)) — nợ này đã
+    // đúng sẵn, không còn gì để sửa ở outerStart. Lệch thật còn lại
+    // là chữ có motion track: drawTextClip cho tâm bám quỹ đạo
+    // (interpolateTrackPoints) còn hitText dùng tâm tĩnh từ
+    // textClipVisual — click đúng chữ đang chạy thì trượt tới ~200px.
+    // Sửa: hitText mirror đúng guard + override của drawTextClip.
+    let flats;
+    try {
+      flats = flattenForPreview(st.spec as never).clips;
+    } catch {
+      return null;
+    }
+    // duyệt ngược để chữ trên cùng trúng trước (track sau = trên)
+    for (let i = flats.length - 1; i >= 0; i--) {
+      const flat = flats[i];
+      if (flat.trackKind !== "text") continue;
+      const clip = flat.clip as unknown as TextClip;
+      if (clip.kind !== "text") continue;
+      if (t < flat.outerStart || t >= flat.outerStart + flat.outerDuration) continue;
+      // R1-061: hit-test tại đúng vị trí visual (kể cả khi animation đang chạy).
+      // Phase 9 đợt 27 K1 — cùng guard như drawTextClip: hit-test đọc
+      // clip.style.fontSize + textClipVisual đọc clip.style trực tiếp,
+      // nên dùng bản sao đã chuẩn hóa để đo; clip gốc vẫn trả về để
+      // select/drag giữ đúng identity trong store.
+      const styledClip = { ...clip, style: normalizeTextStyle(clip.style) };
+      ctx.font = textFont(styledClip);
+      const textW = Math.max(1, ctx.measureText(clip.text || " ").width);
+      const textH = styledClip.style.fontSize * 1.35;
+      const localT = t - flat.outerStart;
+      const vis = textClipVisual(styledClip, localT, W, H, { textW, textH });
+      // Đợt 243 P1 — mirror drawTextClip: chữ có motion track thì tâm
+      // bám quỹ đạo (cùng guard: typewriter/karaoke/parity-ASS giữ vị
+      // trí tĩnh). localT đã là thời gian cục bộ sau plainShift nên
+      // chữ dịch sớm bởi cặp biên cũng bám đúng quỹ đạo.
+      const hasKaraokeHit =
+        styledClip.style.animation !== "typewriter" &&
+        Array.isArray(clip.karaoke) &&
+        clip.karaoke.length > 0;
+      if (
+        clip.track &&
+        styledClip.style.animation !== "typewriter" &&
+        !hasKaraokeHit &&
+        !isParityTextAnimation(styledClip.style.animation)
+      ) {
+        const pos = interpolateTrackPoints(clip.track.points, localT);
+        vis.cx = pos.x * W;
+        vis.cy = pos.y * H;
+      }
+      // P1 (Phase 7): clip SR hit-test theo hình bao đã xoay (xấp xỉ trục
+      // song song — chữ xoay xiên vẫn trúng trong hình bao, hơi rộng tay).
+      const w = vis.sr && vis.bboxW != null ? vis.bboxW : textW + 24;
+      const h = vis.sr && vis.bboxH != null ? vis.bboxH : textH + 16;
+      if (Math.abs(p.x - vis.cx) <= w / 2 && Math.abs(p.y - vis.cy) <= h / 2) {
+        const origin = resolveFlatClipOrigin(st.spec, flat);
+        const trackId =
+          origin !== null
+            ? origin.hostTrackId
+            : (st.spec.tracks[flat.trackIndex]?.id ?? "");
+        return {
+          clip,
+          trackId,
+          x: vis.cx,
+          y: vis.cy,
+          w,
+          h,
+          ...(origin !== null ? { nestedOrigin: origin } : {}),
+        };
       }
     }
     return null;
@@ -8870,13 +10267,28 @@ export function PreviewCanvas() {
     if (!p) return;
     const hit = hitText(p);
     if (hit) {
-      dragRef.current = {
-        trackId: hit.trackId,
-        clipId: hit.clip.id,
-        dx: p.x - hit.x,
-        dy: p.y - hit.y,
-      };
-      useStore.getState().select({ trackId: hit.trackId, clipId: hit.clip.id });
+      // Đợt 241 P1: chữ trong nested — chọn clip nested ngoài cùng trên
+      // timeline (lá trong không vẽ riêng ở tầng ngoài), kéo patch lá
+      // trong qua updateNestedDeepInnerClip (gộp 1 entry undo).
+      if (hit.nestedOrigin) {
+        const o = hit.nestedOrigin;
+        dragRef.current = {
+          kind: "nested",
+          origin: o,
+          dx: p.x - hit.x,
+          dy: p.y - hit.y,
+        };
+        useStore.getState().select({ trackId: o.hostTrackId, clipId: o.topId });
+      } else {
+        dragRef.current = {
+          kind: "flat",
+          trackId: hit.trackId,
+          clipId: hit.clip.id,
+          dx: p.x - hit.x,
+          dy: p.y - hit.y,
+        };
+        useStore.getState().select({ trackId: hit.trackId, clipId: hit.clip.id });
+      }
       (e.target as HTMLElement).setPointerCapture(e.pointerId);
       e.preventDefault();
     }
@@ -8888,10 +10300,18 @@ export function PreviewCanvas() {
     if (drag) {
       const p = toProject(e);
       if (!p) return;
-      st.patchTextStyle(drag.trackId, drag.clipId, {
+      const style = {
         x: clamp((p.x - drag.dx) / st.spec.meta.width, 0, 1),
         y: clamp((p.y - drag.dy) / st.spec.meta.height, 0, 1),
-      });
+      };
+      if (drag.kind === "nested") {
+        const o = drag.origin;
+        st.updateNestedDeepInnerClip(o.hostTrackId, o.topId, o.chainIds, o.innerTrackId, o.innerClipId, { style }, {
+          mergeKey: `nested-text-drag:${o.hostTrackId}:${o.topId}:${o.chainIds.join(">")}:${o.innerTrackId}:${o.innerClipId}`,
+        });
+      } else {
+        st.patchTextStyle(drag.trackId, drag.clipId, style);
+      }
     } else {
       const p = toProject(e);
       const canvas = canvasRef.current;
@@ -8924,8 +10344,15 @@ export function PreviewCanvas() {
         <div ref={vuBarRef} className="vu-meter-fill" />
       </div>
       {/* Phase 9: MixerMeter — đo từ cùng master analyser (mix tổng preview),
-          thêm peak-hold + dBFS. Xem MARKERS_LIMITS.md (mono, không tách L/R). */}
-      <MixerMeter getAnalyser={getMixerAnalyser} isPlaying={isPlaying} />
+          thêm peak-hold + dBFS. Đợt 212 P2: tách L/R thật bằng SplitterNode
+          (xem audioEngine.ts); khi trình duyệt không hỗ trợ splitter thì
+          rơi về 1 thanh mono cũ (getAnalyserL/R trả null). */}
+      <MixerMeter
+        getAnalyser={getMixerAnalyser}
+        getAnalyserL={getMixerAnalyserL}
+        getAnalyserR={getMixerAnalyserR}
+        isPlaying={isPlaying}
+      />
       {/* Q8: badge PROXY — báo rõ khi clip đang xem dùng bản proxy nhẹ.
           Export cuối vẫn dùng file gốc. Cập nhật qua ref trong vòng lặp. */}
       <div

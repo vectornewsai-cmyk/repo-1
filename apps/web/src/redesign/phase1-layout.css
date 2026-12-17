@@ -1,0 +1,244 @@
+/* ============================================================================
+ * Giai đoạn 1 — worker layout: khung 4 vùng + workspace + status bar.
+ *
+ * Thứ tự import (plan §5.1, worker tokens nối vào main.tsx):
+ *   tokens.css → styles.css → phase1-layout.css → phase1-leftpanel.css →
+ *   phase1-inspector.css → phase1-timeline.css → mobile.css
+ * File này KHÔNG đụng .preview-col của tokens (tokens chỉ đổi token);
+ * nền đệm preview #2E2E2E được ghi đè ở đây theo quyết định §2.9.
+ *
+ * LƯU Ý về "topbar 48px" (plan §5.2): TopBar thật wrap 2 hàng theo
+ * quyết định D1 (hàng 1: brand/tên/transport/ưu tiên; hàng 2: nhóm công
+ * cụ) — ép height 48px sẽ cắt hàng nút công cụ (12 nút + ProjectMenu).
+ * Vì vậy topbar giữ chiều cao tự nhiên (auto), 4 vùng vẫn giữ đúng thứ
+ * tự: topbar / editor-main (1fr) / timeline / status bar 24px. .app giữ
+ * flex column như cũ (không đổi sang grid: strip báo cáo tải là con
+ * có điều kiện — grid-template-rows cố định sẽ đặt nhầm hàng khi strip
+ * hiện/ẩn; flex column xử lý đúng cả 2 trường hợp).
+ * ========================================================================== */
+
+/* Motion token (plan §5.2): hover 120ms / UI 150ms / panel 200ms /
+   modal 300ms, ease cubic-bezier(0.16,1,0.3,1). */
+:root {
+  --motion-hover: 120ms;
+  --motion-ui: 150ms;
+  --motion-panel: 200ms;
+  --motion-modal: 300ms;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Khung 4 vùng ------------------------------------------------------- */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.editor-main {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Desktop: panel trái 280px / preview 1fr / inspector 300px.
+   (Mobile ≤768px do mobile.css quản lý — không ép grid ở đó.) */
+@media (min-width: 769px) {
+  .editor-main {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr) 300px;
+    gap: 1px;
+  }
+  /* Ghi đè width cố định của panel thật (.mediabin 248px, .inspector
+     288px trong styles.css) để vừa đúng cột grid. */
+  .editor-main > :first-child {
+    width: 280px;
+    min-width: 0;
+  }
+  .editor-main > .preview-col {
+    min-width: 0;
+  }
+  .editor-main > :last-child {
+    width: 300px;
+    min-width: 0;
+  }
+}
+
+/* Nền đệm quanh viewer: xám trung tính #2E2E2E (R=G=B), quyết định §2.9.
+   Ghi đè .preview-col #05070b trong styles.css — file này sở hữu vùng này,
+   worker tokens KHÔNG đụng. Cách accent khỏi mép viewer ≥16px: padding
+   14px hiện có + viewer tự căn giữa (giữ nguyên, không thu hẹp). */
+.editor-main .preview-col {
+  background: #2e2e2e;
+}
+
+/* --- Workspace switcher (trong TopBar, cạnh nhóm transport) ------------- */
+.workspace-switcher {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: var(--bg2);
+}
+
+.ws-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-hover) var(--motion-ease),
+    color var(--motion-hover) var(--motion-ease),
+    border-color var(--motion-hover) var(--motion-ease);
+}
+
+.ws-btn:hover {
+  color: var(--text);
+  background: var(--bg3);
+}
+
+.ws-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b0d12;
+}
+
+.ws-btn svg {
+  flex: none;
+}
+
+.ws-reset {
+  border-left: 1px solid var(--border-soft);
+  border-radius: 0 6px 6px 0;
+  margin-left: 2px;
+  padding-left: 8px;
+}
+
+/* Viewport hẹp desktop (769–1360px): switcher chỉ còn icon, theo đúng
+   mẫu D1 đã dùng cho .topbar-actions .tbtn-label. */
+@media (min-width: 769px) and (max-width: 1360px) {
+  .workspace-switcher .ws-label {
+    display: none;
+  }
+  .workspace-switcher .ws-btn {
+    padding: 5px 7px;
+  }
+}
+
+/* --- Status bar 24px (dưới timeline) ------------------------------------
+ * 3 vùng: trái (chip + autosave) / giữa (tên clip, co lại khi hẹp) /
+ * phải (track/clip + zoom + meta, KHÔNG bao giờ co — chống lỗi cắt chữ
+ * ở mép phải từng thấy ở inspection d8519028 trên màn 1440×900).
+ * Nút FPS (PerfOverlay, fixed right:12px bottom:12px) đè lên mép phải
+ * status bar ở desktop — đo headed 1440×900: pill 70px (x 1358–1428)
+ * che mất đuôi "· 30fps". Chừa 90px bên phải (pill 70 + offset 12 +
+ * khe 8) để nội dung không chạm pill. Mobile pill đã dời lên góc
+ * dưới-trái (bottom:262px) nên chỉ chừa ở desktop. */
+.statusbar {
+  flex: none;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 10px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--muted);
+  background: var(--bg1);
+  border-top: 1px solid var(--border-soft);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@media (min-width: 769px) {
+  .statusbar {
+    padding-right: 90px;
+  }
+}
+
+.statusbar-left,
+.statusbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  min-width: 0;
+}
+
+.statusbar-mid {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.statusbar-chip {
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 2px 8px;
+  color: var(--text);
+}
+
+.statusbar-autosave {
+  font-variant-numeric: tabular-nums;
+}
+
+.statusbar-right span {
+  font-variant-numeric: tabular-nums;
+}
+
+.statusbar-muted {
+  opacity: 0.7;
+}
+
+/* --- Sửa cắt chữ header track (inspection d8519028) ----------------------
+ * Gutter timeline rộng 152px; header chứa icon + label + 2–3 cờ
+ * (24px/cờ) + nút xoá (22px) nên label không được co dưới min-content
+ * sẽ đẩy nút xoá tràn khỏi gutter (~3px, bị .tl-gutter overflow:hidden
+ * cắt mất mép phải). min-width: 0 cho label co lại + ellipsis như cũ.
+ * (Toolbar worker sở hữu lane/header strip — giữ rule tối thiểu này,
+ * không đụng chiều cao lane hay dải màu header.) */
+.tl-track-head {
+  min-width: 0;
+}
+
+.tl-track-label {
+  min-width: 0;
+}
+
+/* --- Nút Xuất bản pill (Giai đoạn 1 polish đợt 269): nút chính trong
+   nhóm ưu tiên của TopBar bo pill thay vì 8px của button chung. --- */
+.topbar-priority button.primary {
+  border-radius: 999px;
+}
+
+/* --- Focus ring: 2px accent + offset 2px (toàn app) --------------------- */
+.app :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --- prefers-reduced-motion: tắt slide/shimmer, giữ playhead/spinner ----
+ * Playhead di chuyển bằng JS (style left) và spinner dùng keyframe
+ * caption-spin riêng nên không bị ảnh hưởng bởi block này. */
+@media (prefers-reduced-motion: reduce) {
+  .workspace-switcher *,
+  .statusbar *,
+  .topbar * {
+    transition-duration: 0.01ms !important;
+  }
+  .app [class*="slide"],
+  .app [class*="shimmer"] {
+    animation: none !important;
+  }
+}

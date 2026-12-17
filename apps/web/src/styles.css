@@ -1,23 +1,109 @@
 /* ============ VCut Studio — dark theme ============ */
-:root {
-  --bg0: #0a0d13;
-  --bg1: #0f131b;
-  --bg2: #151b26;
-  --bg3: #1b2230;
-  --border: #232c40;
-  --border-soft: #1a2233;
-  --text: #e9edf6;
-  --muted: #8b94a9;
-  --muted-dim: #5d6678;
-  --accent: #8b7cf6;
-  --accent-hover: #9d8fff;
-  --accent-dim: rgba(139, 124, 246, 0.14);
-  --danger: #f2555a;
-  --ok: #34c98e;
-  --clip-video: linear-gradient(180deg, #4d5fd0 0%, #3a49ad 100%);
-  --clip-audio: linear-gradient(180deg, #1f9d63 0%, #177a4d 100%);
-  --clip-text: linear-gradient(180deg, #c07f22 0%, #9d6418 100%);
-  --radius: 10px;
+:root { /* VCut dark — single mode, graphite — token set tổng hợp 09/12/2026 */
+  /* Nền — thang surface, sáng dần từ canvas */
+  --bg-canvas:    #0B0D12;  /* nền app, vùng timeline trống — GIỮ */
+  --bg-sunken:    #08090D;  /* vùng chìm: ruler timeline, input inset */
+  --bg-surface-1: #12151D;  /* panel trái/phải, inspector — đồng thuận S2 + Figma */
+  --bg-surface-2: #181C26;  /* panel con, header panel, toolbar, card */
+  --bg-surface-3: #1F242F;  /* dropdown, menu, popover */
+  --bg-overlay:   #232A3A;  /* modal, tooltip (bậc cao nhất) */
+  --bg-preview:   #000000;  /* vùng preview video — đen tuyền để không lệch màu */
+  --bg-preview-surround: #2E2E2E; /* đệm quanh viewer — xám trung tính R=G=B (Color KN9) */
+
+  /* Chữ — 4 tầng, trần ~15:1 (không dùng #FFFFFF cho text dài) */
+  --text-heading:   #F2F2F2;  /* 17,36:1 — tiêu đề, nhấn mạnh ngắn */
+  --text-primary:   #E6E6E6;  /* 15,57:1 — text chính, đọc lâu */
+  --text-secondary: #9CA3AF;  /* 7,66:1 — metadata, label phụ */
+  --text-tertiary:  #8A919E;  /* 6,13:1 — tối nhất cho text có nghĩa */
+  --text-disabled:  #6B7280;  /* 4,02:1 — CHỈ disabled/decorative, cấm cho text thường */
+
+  /* Border — 1px, alpha trắng; solid chỉ cho khung cố định */
+  --border-subtle: rgba(255,255,255,0.08);  /* divider, panel */
+  --border-strong: rgba(255,255,255,0.14);  /* input, card */
+  --border-solid:  #262B36;                  /* khung cố định — không chồng 2 border alpha */
+
+  /* Accent — cyan duy nhất cho chrome */
+  --accent:          #48B7D0;  /* 8,29:1 trên nền — text/icon/link/selected indicator */
+  --accent-fill:     #48B7D0;  /* nền nút chính — BẮT BUỘC chữ tối #0B0D12 (8,29:1) */
+  --accent-on:       #0B0D12;  /* chữ trên nền accent */
+  --accent-hover:    #5BC8E0;  /* hover fill SÁNG hơn (dark mode) */
+  --accent-content-hover: #6CC6DC; /* hover text/icon accent */
+  --accent-tint:     rgba(72,183,208,0.12); /* nền nhạt badge/tag/selected tint */
+  --focus-ring:      #48B7D0;  /* 2px + offset 2px, không bao giờ bỏ */
+
+  /* AI — tím, vai trò riêng, tách khỏi accent */
+  --ai-text:   #C4B5FD;  /* 10,53:1 — text AI */
+  --ai-icon:   #A78BFA;  /* 7,14:1 — icon/badge AI */
+  --ai-strong: #A259FF;  /* 5,01:1 — fill/nhấn AI */
+  --ai-tint:   rgba(167,139,250,0.14);
+
+  /* Trạng thái — luôn kèm icon + chữ, không chỉ màu */
+  --success: #34D399;  /* 10,11:1 */
+  --error:   #F87171;  /* 7,03:1 — text; fill đặc dùng #F24822 */
+  --warning: #FBBF24;  /* 11,64:1 */
+  --info:    #60A5FA;  /* 7,64:1 */
+
+  /* Trạng thái tương tác — overlay trắng (thống nhất toàn app) */
+  --state-hover:    rgba(255,255,255,0.08);
+  --state-focus:    rgba(255,255,255,0.10);
+  --state-pressed:  rgba(255,255,255,0.10);
+  --state-dragged:  rgba(255,255,255,0.16);
+  --state-disabled: 0.5; /* opacity cho control disabled; text disabled 38% theo M3 */
+
+  /* Scrim / shadow — chỉ cho phần tử nổi */
+  --scrim: rgba(0,0,0,0.60);              /* dialog (S2 dark 0,6) */
+  --shadow-popover: 0 1px 6px rgba(0,0,0,0.36);
+  --shadow-elevated: 0 2px 8px rgba(0,0,0,0.45);
+  --shadow-dragged:  0 6px 16px rgba(0,0,0,0.55);
+
+  /* Radius — thang cố định, không radius tự do */
+  --radius-sm: 4px;   /* chip, badge nhỏ */
+  --radius-md: 6px;   /* control, nút, input, clip timeline */
+  --radius-lg: 8px;   /* card, panel con */
+  --radius-xl: 10px;  /* dropdown, popover */
+  --radius-dialog: 12px; /* dialog/modal */
+  --radius-pill: 999px;  /* CHỈ nút CTA chính (Export) */
+
+  /* Motion — một easing duy nhất, không bounce */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-hover: 120ms;   /* hover */
+  --dur-ui: 150ms;      /* chuyển trạng thái chuẩn */
+  --dur-panel: 200ms;   /* mở panel/inspector */
+  --dur-modal: 300ms;   /* modal/dialog */
+  /* Playhead/scrub timeline: KHÔNG transition */
+
+  /* Spacing — lưới 4px */
+  --gap-tight: 4px; --gap-group: 8px; --gap-section: 16px; --pad-panel: 12px;
+  --row-list: 28px;   /* hàng list compact */
+  --row-standard: 32px; /* hàng chuẩn, nút, control */
+
+  /* Màu clip theo loại track — phẳng, bão hòa thấp (30–45%), lightness 28–38% */
+  --clip-video:   #2E5A73;
+  --clip-overlay: #38665A;
+  --clip-text:    #8A6A2F;
+  --clip-sticker: #7A5A2E;
+  --clip-effect:  #4A5D8F;
+  --clip-audio:   #2F6B4F;
+  --clip-caption: #5C6675;
+
+  /* Font */
+  --font-ui: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+
+  /* ---- Alias cũ — giữ code hiện tại không vỡ (xóa dần ở các đợt sau) ---- */
+  --bg0: var(--bg-canvas);
+  --bg1: var(--bg-surface-1);
+  --bg2: var(--bg-surface-2);
+  --bg3: var(--bg-surface-3);
+  --border: var(--border-solid);
+  --border-soft: var(--border-subtle);
+  --text: var(--text-primary);
+  --muted: var(--text-secondary);
+  --muted-dim: var(--text-tertiary);
+  --accent-dim: var(--accent-tint);
+  --danger: var(--error);
+  --ok: var(--success);
+  --radius: var(--radius-xl);
 }
 
 * {
@@ -34,7 +120,7 @@ body,
 body {
   background: var(--bg0);
   color: var(--text);
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-ui);
   font-size: 13px;
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
@@ -69,7 +155,7 @@ button:disabled {
 button.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--accent-on);
   font-weight: 600;
 }
 
@@ -220,12 +306,12 @@ input[type="color"] {
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: linear-gradient(135deg, var(--accent), #5b4bd6);
+  background: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 17px;
-  color: #fff;
+  color: var(--accent-on);
 }
 
 .brand-name {
@@ -268,7 +354,7 @@ input[type="color"] {
 .tbtn.play {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--accent-on);
   width: 42px;
   height: 42px;
   font-size: 17px;
@@ -279,6 +365,7 @@ input[type="color"] {
 }
 
 .time-display {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 13px;
   color: var(--muted);
@@ -508,6 +595,7 @@ input[type="color"] {
   font-size: 10px;
   padding: 2px 6px;
   border-radius: 5px;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -560,7 +648,7 @@ input[type="color"] {
 
 .media-add:hover {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-on);
 }
 
 /* Phase 9 đợt 60 Q2: nút proxy trong card media (harness query
@@ -601,6 +689,7 @@ input[type="color"] {
   width: 100%;
   height: 100%;
   display: block;
+  object-fit: contain;
   touch-action: none;
 }
 
@@ -1038,7 +1127,8 @@ input[type="color"] {
 
 /* R1-055: readout timecode playhead */
 .tl-timecode {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 13px;
   font-weight: 600;
   color: var(--accent, #7dd3fc);
@@ -1132,7 +1222,7 @@ input[type="color"] {
 }
 .tl-track-flag:hover {
   opacity: 1;
-  background: rgba(139, 124, 246, 0.12);
+  background: var(--accent-tint);
   border-color: transparent;
   color: inherit;
 }
@@ -1267,7 +1357,7 @@ input[type="color"] {
   background: var(--accent);
   pointer-events: none;
   z-index: 4;
-  box-shadow: 0 0 8px rgba(139, 124, 246, 0.7);
+  box-shadow: 0 0 8px rgba(72, 183, 208, 0.7);
 }
 
 .tl-clip {
@@ -1759,12 +1849,12 @@ input[type="color"] {
   height: 72px;
   margin: 0 auto 16px;
   border-radius: 20px;
-  background: linear-gradient(135deg, var(--accent), #5b4bd6);
+  background: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 38px;
-  color: #fff;
+  color: var(--accent-on);
   animation: pulse 1.6s ease-in-out infinite;
 }
 
@@ -1860,7 +1950,7 @@ input[type="color"] {
   text-decoration: line-through;
 }
 .caption-tc {
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   color: var(--accent);
   white-space: nowrap;
@@ -1910,7 +2000,7 @@ input[type="color"] {
   cursor: pointer;
 }
 .scene-cut-list .mono {
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   color: var(--accent);
 }
@@ -1944,7 +2034,7 @@ input[type="color"] {
   text-decoration: line-through;
 }
 .silence-list .mono {
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   color: var(--accent);
   white-space: nowrap;
@@ -2020,7 +2110,7 @@ input[type="color"] {
 .chip-row .chip.active {
   background: var(--accent, #7c3aed);
   border-color: var(--accent, #7c3aed);
-  color: #fff;
+  color: var(--accent-on);
 }
 .template-grid {
   display: grid;
@@ -2038,7 +2128,7 @@ input[type="color"] {
   padding: 14px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.14), rgba(34, 211, 238, 0.1));
+  background: linear-gradient(135deg, rgba(72, 183, 208, 0.14), rgba(34, 211, 238, 0.1));
   color: inherit;
   text-align: left;
   cursor: pointer;
@@ -2052,7 +2142,7 @@ input[type="color"] {
   font-size: 11px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgba(124, 58, 237, 0.25);
+  background: rgba(72, 183, 208, 0.25);
 }
 .template-card .template-name {
   font-weight: 700;
@@ -2072,7 +2162,7 @@ input[type="color"] {
   border-radius: 10px;
   padding: 12px;
   margin-top: 8px;
-  background: rgba(124, 58, 237, 0.08);
+  background: rgba(72, 183, 208, 0.08);
 }
 .template-modal .confirm-box p {
   margin: 0 0 10px;
@@ -2459,7 +2549,7 @@ button.danger {
 .tour-body .warn { color: #f5b453; }
 .tour-card .btn-row { padding: 0 14px 14px; flex-wrap: wrap; }
 .tour-highlight {
-  outline: 3px solid #8b7cf6 !important;
+  outline: 3px solid var(--accent) !important;
   outline-offset: 2px;
   border-radius: 6px;
 }

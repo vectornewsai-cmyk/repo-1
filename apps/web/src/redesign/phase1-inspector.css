@@ -1,0 +1,185 @@
+/* phase1-inspector.css — Giai đoạn 1 redesign: tab inspector 6 mục.
+ * Import do worker tokens thêm vào main.tsx theo plan §5.1 (sau styles.css).
+ * Token: accent cyan #48B7D0 qua var(--accent) (tokens worker đổi :root);
+ * tím CHỈ cho AI (tab AI + badge "✦ AI") — không dùng tím cho chrome thường.
+ */
+
+.ins-tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--border, #232c40);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ins-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ins-tab {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 2px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted, #8b94a7);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+}
+.ins-tab:hover {
+  color: var(--text, #e6e9ef);
+}
+.ins-tab.active {
+  color: var(--text, #e6e9ef);
+  border-bottom-color: var(--accent, #48b7d0);
+  font-weight: 600;
+}
+.ins-tab:focus-visible {
+  outline: 2px solid var(--accent, #48b7d0);
+  outline-offset: 2px;
+}
+
+/* Tím AI — 1 trong 2 vị trí tím của inspector Giai đoạn 1 (cùng badge). */
+.ins-tab-ai.active {
+  color: #c4b5fd;
+  border-bottom-color: #a78bfa;
+}
+.ins-ai-badge {
+  color: #a78bfa;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Header section: nút gập/mở + nút reset + checkbox bypass. */
+.ins-sec-head-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ins-sec-head-row .section-head {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+}
+.ins-reset-btn {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  background: none;
+  border: 1px solid var(--border, #232c40);
+  border-radius: 6px;
+  color: var(--muted, #8b94a7);
+  cursor: pointer;
+}
+.ins-reset-btn:hover {
+  color: var(--text, #e6e9ef);
+  border-color: var(--accent, #48b7d0);
+}
+.ins-bypass {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted, #8b94a7);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ins-bypass input[type="checkbox"] {
+  accent-color: var(--accent, #48b7d0);
+  cursor: pointer;
+}
+
+/* Slider + ô số mono trong inspector. */
+.inspector input[type="range"] {
+  accent-color: var(--accent, #48b7d0);
+}
+.inspector input[type="number"] {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Essential Sound: tag lọc section trong tab Audio. */
+.ins-sound-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 4px;
+}
+.ins-sound-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted, #8b94a7);
+}
+.ins-sound-tag {
+  padding: 4px 10px;
+  font-size: 12px;
+  background: var(--bg2, #151b26);
+  border: 1px solid var(--border, #232c40);
+  border-radius: 999px;
+  color: var(--muted, #8b94a7);
+  cursor: pointer;
+}
+.ins-sound-tag:hover {
+  color: var(--text, #e6e9ef);
+}
+.ins-sound-tag.active {
+  background: var(--accent-dim, rgba(72, 183, 208, 0.16));
+  border-color: var(--accent, #48b7d0);
+  color: var(--text, #e6e9ef);
+  font-weight: 600;
+}
+
+/* "Đã áp dụng (n)": mỗi mục một hàng + checkbox bỏ qua. */
+.ins-applied-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ins-applied-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ins-applied-row input[type="checkbox"] {
+  accent-color: var(--accent, #48b7d0);
+  cursor: pointer;
+}
+
+/* Nhóm "Sắp có" trong tab AI: mờ 50% + chip xám, không tím, không bấm được. */
+.ins-soon-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ins-soon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border, #232c40);
+  border-radius: 8px;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ins-soon-chip {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  font-size: 11px;
+  border-radius: 999px;
+  background: #3a3f4a;
+  color: #c8cdd8;
+}
