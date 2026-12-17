@@ -1,0 +1,79 @@
+# PHASE9 ROUND302 P4 LIMITS — N2a #103 / PAIRS (arm AQ BÁC, B-302 TRONG dải → đề xuất HỢP chính 29→30 run/18,55) / recon P2
+
+Tất cả giờ UTC. Số đo thật, có nguồn; F tự báo dạng `F-302-P4-n`. Đợt 302 mở 20:35:51Z 14/12/2026 (03:35:51 +07 15/12); FREEZE 22:35Z; hạn cứng 23:35Z.
+
+Neo: aggregate 301 `docs/PHASE9_ROUND301_LIMITS.md` §14.2(q) (P4-302: N2a #103 + PAIRS HỢP chính GIỮ 29 run/18,55 + recon P2 độc lập tone/kfvol/postfix; watchdog N2a tránh attempt sát GO/W1; gate mọi marker `|| exit 1`) + mẫu `round301-p4/P4_LIMITS.md`. Boot mở đợt 18:59:34Z / `5077fc1e-67ed-435b-a25a-80dbc626946a`; **reboot trong đợt lúc 21:35:56Z → boot `22cd3e57-ba42-49ed-ae17-73e3f4181805`** (kiểm trực tiếp 21:36:44Z — sau N2a/guards/tone/clock, giữa volkey P2/AQ rep2 P1; file kit/report P4 còn nguyên, md5 khớp). Bundle vẫn `index-Dv4FYc5Y.js` 1.863.604 B / md5 `42d07fbf` (kiểm 21:51Z); cuối đợt `STABILIZE_MORPHGRAD_AQ` + `STABILIZE_DIVNORM_AP` = false.
+
+**Kết quả chính:** (1) N2a #103 = HOLD UNMET 55/56 cả 3 run chính thức, chỉ fail `N2a-pitch-artifact-440` như #70–#102; đo sau DECODE GO (21:13:31Z) + gate sạch bền >180 s (run1 21:17:26Z), trước mọi cửa W1 (W1 mở muộn 22:01:53Z) — watchdog không kích hoạt, không attempt sát GO/W1. (2) **Arm AQ (Q + morphological-gradient aux range 3×3 w=1, P1 PREREG-302) BÁC theo preregister: pooled stab10 19,09 (n=5, rep1 19,40 n=2, rep2 18,87, lệch rep 0,53), stab9v 17,96, INVALID chính 1 (rep1 stab10-t1) — pooled ≥ Q 15,62 tới +3,47; Q vẫn arm tốt nhất (15,62/15,54), H1 VẪN MỞ, cách bar 0,62.** (3) **B-302 rep1 stab10 18,38 — TRONG dải rep B 16,69–19,46, static 2,0369 ĐẠT neo → đề xuất CỘNG: tập HỢP chính 29→30 run, n=90, stab10 pooled 18,55, stab9v 17,88** (parent quyết; brief neo GIỮ 29 là trước khi biết B-302 trong dải). FPS sạch: đợt 302 **2 run sạch mới** (AQ rep2 off 36,62 tỉ lệ 0,48; B off 23,60 tỉ lệ 0,72; AQ rep1 off 7,53 loại) → script P4 34 run/0,58, HỢP 39 run ≈0,55; verdict KHÔNG ĐẠT 1,00× không đổi. (4) Recon P2 bundle Dv4FYc5Y: **tone 0/56 vượt, max 0,049290 dB — ĐẠT, chuỗi tone đề xuất 6→7**; VID 0/28 max 0,062606 dB ĐẠT, **vid head 2/4** (a −0,014, d +0,028 đạt; b −0,077, c −0,135 vượt 0,05) — chuỗi vid-head GIỮ 0; **đồng hồ 4/44** → trigger (f)-266 TIẾP TỤC kích hoạt (≤5/44); volkey 8/8 max 0,1485 dB (thước P4) / 0,159 (thước P2); **kfvol LỆCH THƯỚC: thước P4 run1 0,0325 VƯỢT ngưỡng 0,0315 (3/4 đạt), thước P2 max 0,0307 ĐẠT 4/4 — chuỗi kfvol đề xuất GIỮ 0 theo thước chặt hơn (phán (i)-282/(i)-283), parent quyết**; postfix **7/8 sạch, run3 tái phát start_time=0 phía nested** (md5 flat≠nested wav/mp4, s-variants khớp) — chuỗi postfix đề xuất GIỮ 0. (5) **0 F tự báo đợt này**: mọi ghi gate 88 marker `|| exit 1`, trong cửa DECODE và 3 cửa W1 P4 chỉ poll đọc, watchdog N2a/guards không kích hoạt.
+
+## §0. Kit + gate
+
+- Kit `hidden_files/round302-p4/{scratch,snap-p1}` clone từ kit 301 lúc 20:37:21Z khi gate CLEAR (kiểm inline 88 đường trước khi tạo kit); `gate302.sh` (88 đường marker DECODE/W1 × ACTIVE/MEASURING: /tmp, repo-1, repo-1/hidden_files, hidden_files gốc, round302-{t4,p3,p1,p2,t2,t56,t8,t9,p4}, stale round301 cùng lane). Mọi ghi/chạy đo đều `bash gate302.sh || exit 1` trong cùng lệnh ghi; N2a + guards có watchdog poll marker 0,2 s trên cả 88 đường, kill process-group ngay nếu marker lên giữa run — watchdog KHÔNG kích hoạt đợt này. **Bài học F-299-P4-1 áp dụng: không attempt N2a sát GO — chờ gate sạch bền >180 s sau GO (GO 21:13:31Z theo driver-302.log P3, run1 bắt đầu 21:17:26Z); W1 đợt này mở SAU mọi số đo P4 (22:01:53Z) nên không có attempt nào sát W1.**
+- Scripts tone/volkey/kfvol/clock 302 + repo parity/playfalse 302 ghi 20:37:32Z, trước marker DECODE (sed có kiểm soát từ 301; playfalse giữ nguyên DUR 300,64 + offset 29970/30040 — không lặp lỗi sed đợt 301). Means-302 sửa tay 21:31–21:43Z (thêm H302/SNAP302/arm AQ/RUNS AQ rep1+rep2 + B-302 trong dải, clean302; py_compile OK sau sửa lệch số phần tử clean list lane tự bắt).
+- Cửa DECODE-302 quan sát được (poll của P4, /tmp/DECODE-MEASURING): smoke 20:41:21–~20:44:30Z (marker birth 20:41:21,508Z), cửa chính 20:44:31–21:13:31Z (birth 20:44:31,121Z; GO 21:13:31Z theo driver-302.log — P3 là thẩm quyền cửa). Trong cả hai cửa P4 chỉ poll đọc, 0 ghi, 0 process đo.
+- Cửa W1 quan sát được (poll của P4, /tmp/W1-ACTIVE): #1 22:01:53–22:05:48Z (birth 22:01:53,229Z), #2 22:06:27–22:10:18Z, #3 22:10:50–~22:14:41Z. T4-302 là thẩm quyền yên #166/W1/suppressed.
+
+## §1. N2a #103 — HOLD UNMET 55/56
+
+- Scripts mới: `scripts/parity302-run.mjs`, `scripts/parity302-run-test.mjs`, `scripts/playfalse302-run.mjs`, `scripts/playfalse-trigger302.test.ts` (sed có kiểm soát từ 301, offset playfalse giữ nguyên 29970/30040).
+- Run1 21:17:26–21:20:01Z, run2 21:20:05–21:23:24Z, run3 21:23:27–21:26:26Z — cả 3 sau DECODE GO + gate sạch bền >180 s + trước W1, watchdog không kích hoạt, 0 attempt bị kill. Cả 3 run **55/56 ĐẠT, noted 11, chỉ fail `N2a-pitch-artifact-440`**, rc=1 đúng kỳ vọng.
+- Reports `round302-p4/parity302-report-run{1,2,3}.json` (101.919 B mỗi file); md5 `a521314ed04e05d94128c5ce9ba833f3` / `989d0fc1da0755696441e70c72aea1d8` / `a8645022ab1484f7094ac1e2baf55986` (kiểm lại sau reboot 21:35:56Z, khớp). N2a #103 = HOLD UNMET, không đổi trạng thái.
+
+## §2. Guards
+
+- parity-test **40 PASS** rc=0 (21:26:35–21:26:46Z); playfalse **FIX (A) đã kiểm chứng**, fingerprint CÓ rc=0 (21:26:46–21:27:02Z) — cả hai với watchdog kill process-group nếu marker lên (không kích hoạt). wide-rederive **20/20** chỉ từ file round206 (−12 maxAM=0,240, max|errSt|=0,030) — caveat như 270–301, chạy 21:27:02Z. Fail-stop rc=3 đúng kỳ vọng marker giả (21:27:07Z, gate CLEAR).
+- tsc (`apps/web`, `npx tsc --noEmit`) rc=0 lúc 21:50:32–21:51:38Z (gate CLEAR trong cùng lệnh, watchdog guard; log 0 lỗi type; trên boot 22cd3e57).
+
+## §3. Yên / W1-302
+
+- P4 quan sát 3 cửa W1-ACTIVE (§0) đều sau mọi số đo P4; 0 ghi trong mọi cửa DECODE/W1, mọi ghi ngoài cửa qua gate CLEAR 88 marker trong cùng lệnh. Verdict yên/W1 thuộc T4/parent.
+
+## §4. PAIRS / arm AQ / B HỢP / FPS / H1
+
+### 4.1 Arm AQ — BÁC theo preregister
+
+- P1 PREREG-302 (viết trước run browser đầu, sau bench offline): AQ ĐẠT bar nếu pooled ≤15 + INVALID ≤1; TỐT HƠN Q nếu pooled < 15,62 VÀ stab9v ≤ 15,54 VÀ INVALID ≤1; **BÁC nếu pooled ≥ Q 15,62**. P4 snapshot compare/probe AQ rep1 (headed-parity-runAQ-retry1), AQ rep2 (headed-parity-runAQ) + B rep1 vào `snap-p1/` (9 file gồm OLD cả ba + seek B, 21:42:39Z gate CLEAR; compare NEW AQ rep1 không có trên đĩa P1 — means dùng OLD khi có file -OLD nên không ảnh hưởng), tính lại độc lập `means-302-p4.py` (chạy 21:42:46Z + 21:43:10Z gate CLEAR rc=0) — khớp P1-302 từng số.
+- **AQ rep1 stab10 19,40** (n=2, stab10-t1 INVALID tracked 5; stab15 16,87, stab21 17,45, stab9v 17,72, bal 17,82 n=2, none 13,59; FPS off 7,53/stab10 2,45 — KHÔNG sạch). **AQ rep2 stab10 18,87** (stab15 16,05, stab21 19,60, stab9v 18,17, bal 13,71, none 2,07; 0 INVALID; FPS off 36,62/stab10 17,68 — SẠCH tỉ lệ 0,48). Lệch rep **0,53**.
+- **Pooled AQ: stab10 19,09 (sd 1,86, khoảng 16,99–21,82, n=5), stab9v 17,96 (sd 2,44), bal 15,35.** AQ−Q = +3,47 stab10 / +2,42 stab9v (so R 15,68 / S 16,10 / T 17,00 / U 16,71 / V 17,71 / W 16,31 / X 16,73 / Y 15,77 / Z 18,40 / AA 17,42 / AB 16,60 / AC 18,61 / AD 16,27 / AE 16,90 / AF 16,52 / AG 16,69 / AH 16,43 / AI 17,70 / AJ 17,04 / AK 17,13 / AL 16,55 / AM 17,92 / AN 16,52 / AO 16,87 / AP 17,42 / AQ 19,09 — AQ tệ nhất trong các arm Q+); AQ−B(script 30 run) = +0,54/+0,08. **Theo preregister: AQ BÁC** (19,09 ≥ 15,62; INVALID chính 1 trong trần) — morphological-gradient aux w=1 offline không chuyển thành MAE browser (đúng caveat tiền lệ AD–AP, mg nhạy nhiễu xung); trục toán tử hình thái range 3×3 đóng ở dạng này. **H1 VẪN MỞ; Q vẫn tốt nhất cả stab10 lẫn stab9v, cách bar 0,62.** Static AQ rep1 2,0375 / rep2 2,0373 (OLD compare P1).
+
+### 4.2 B-verify 302 + tập rep B HỢP chính
+
+- B-verify 302 (main-only, mọi cờ arm false gồm MORPHGRAD_AQ=false): **stab10 18,38** (stab15 13,95, stab21 16,30, stab9v 16,21, bal 16,64, none 1,95; 0 INVALID; **off 23,60/stab10 17,07 SẠCH tỉ lệ 0,72**). Static B **2,0369** (neo 2,037±0,001 ĐẠT). Stab10 **TRONG dải rep B 16,69–19,46** — đủ điều kiện cộng theo tiêu chí trong-dải đã đăng ký (lần đầu trong dải kể từ B-298; B-299/300/301 đều ngoài).
+- **Đề xuất P4: CỘNG B-302 → tập HỢP chính 29→30 run, n=90, stab10 pooled 18,55, stab9v 17,88** (parent quyết; loại B-283/B-287/B-289/B-290/B-292/B-294/B-295/B-297/B-299/B-300/B-301 giữ nguyên). Means script đợt này gồm B-302 trong RUNS nên arm B script = đúng 30 run/18,55 (stab9v 17,88) — khớp đề xuất, không chênh. Brief neo "HỢP chính GIỮ 29 run/18,55" là neo trước đo; stab10 pooled không đổi ở 2 chữ số sau khi cộng.
+- FPS sạch gộp: đợt 302 **2 run sạch mới** (AQ rep2 0,48, B 0,72; AQ rep1 loại) → means script P4 **34 run/0,58**; cộng S rep1 sạch 0,54 từ probe JSON 278 + B-294 sạch 0,56 + B-295 sạch 0,51 + B-297 sạch 0,13 + B-299 sạch 0,29 (loại khỏi RUNS) → **HỢP 39 run ≈ 0,55**; verdict KHÔNG ĐẠT 1,00× không đổi.
+
+## §5. Headed-parity riêng của P4 — KHÔNG chạy (lý do ghi rõ)
+
+- Như 275–301: P1 đã đo trọn AQ rep1+rep2 + B rep1 headed; headed-parity riêng sẽ trùng số đo và tranh chấp source/Chrome sau GO sát FREEZE. P4 đối chiếu độc lập từ JSON thô (means script riêng, snapshot riêng).
+
+## §6. DECODE/W1 — tự báo F của lane
+
+- **P4 tự báo 0 F đợt này.** Mọi ghi đều `bash gate302.sh || exit 1` kiểm 88 đường marker (DECODE/W1 × ACTIVE/MEASURING: /tmp, hidden_files, repo-1, repo-1/hidden_files, round302-t4/p3/p1/p2/t2/t56/t8/t9/p4, stale round301 cùng lane) trong cùng lệnh. Kit/scripts ghi 20:37Z trước marker; trong cửa DECODE smoke [20:41:21Z, ~20:44:30Z], cửa DECODE chính [20:44:31Z, 21:13:31Z] và 3 cửa W1 (§0) P4 chỉ poll đọc, không process đo nào sống. Sau GO chờ gate sạch bền >180 s mới chạy N2a (watchdog tránh attempt sát GO/W1 theo bàn giao (q)-301) — watchdog không kích hoạt lần nào; W1 mở 22:01:53Z sau mọi số đo P4. Mọi ghi (N2a 21:17–21:26Z, guards 21:26–21:27Z, tone/clock 21:27Z, means 21:31–21:43Z, snapshot AQ/B 21:42Z, volkey 21:44Z, kfvol 21:46Z, postfix recon 21:50Z, tsc 21:50Z, LIMITS này sau W1 đóng ~22:14:41Z + chờ ổn định) đều gate CLEAR trong cùng lệnh. Reboot 21:35:56Z sau N2a/guards/tone/clock — file nguyên. Parent/P3/T4 scan là thẩm quyền đếm DECODE/W1.
+
+## §7. Recon P2 — bundle Dv4FYc5Y (không đổi)
+
+P2-302 đo trên bundle `index-Dv4FYc5Y.js` (pan a–d + q1–q7 21:14–21:24Z, volkey 8 run 21:25–21:42Z, kfvol 4 run 21:42–21:44Z, postfix 8 run 21:46–21:49Z). P4 đếm lại độc lập từ JSON/WAV thô của P2 (script riêng, không import script P2). **Thước render của P4 ghi rõ (tiền lệ lệch thước 278–301, phán (i)-282/(i)-283: chuỗi đếm theo thước chặt hơn khi hai thước lệch verdict): volkey/kfvol P4 tính RMS trực tiếp từ WAV render thô theo cửa sổ, P2 analyze dùng measure làm tròn/nội suy lưới ct 10 ms (v2) — lệch ~0,005–0,011 dB mỗi run là lệch thước, không phải lệch dữ kiện; verdict xét theo cả hai thước.**
+
+- **Tone** (`tone302-p4.py`, 21:27Z gate CLEAR rc=0; `pan302{a-d}-results.json` + `render302-results.json`): TONE ngoài cửa sổ đầu **0/56 vượt 0,055, max chính xác 0,049290 dB** (lần d, stereo-mp3-steps, pan −0,5, delta +0,049290) → **ĐẠT** (301: 0/56 max 0,050343 — chuỗi tone đề xuất **6→7**). VID ngoài cửa sổ đầu **0/28 vượt 0,12, max 0,062606 dB** (lần b, vid-mp4-steps-long, pan 0) → ĐẠT (301: 0,072011). **VID cửa sổ đầu: a −0,014, b −0,077, c −0,135, d +0,028 — 2/4 ĐẠT** (chuỗi vid-head GIỮ 0). SWEEP dropout thực [0,0,0,0]. Khớp P2-302 từng số.
+- **Đồng hồ** (`clock302-p4.py`, đếm lại độc lập từ pan302{a-d,q1-q7}): **4/44 case ≥0,90×** (diff trung bình +0,044, min −0,048, max +0,147; chỉ pass a 4/4) → KHÔNG ĐẠT chuẩn (ii) đợt này; **trigger (f)-266 TIẾP TỤC kích hoạt** (4/44 ≤ 5/44; 301: 5/44, 300: 0/44).
+- **Volkey** (`volkey302-p4.py`, 21:44Z gate CLEAR rc=0; 8 preview JSON + render WAV): v2 MAX ngoài cửa sổ đầu run1–8 = 0,1399 / 0,1304 / 0,1328 / 0,1485 / 0,1342 / 0,1437 / 0,1464 / 0,1365 dB → **8/8 ĐẠT, max 0,1485 dB** (run4) theo thước P4. P2 analyze báo max từng run tới 0,159 (run4) — lệch thước render như trên; verdict 8/8 không đổi theo cả hai thước. Max luôn ở window [1,2) kênh R. Reboot 21:35:56Z giết volkey run6 lần đầu phía P2, run6 chạy lại trọn — số recon trên run6 chính thức.
+- **Kfvol** (`kfvol302-p4.py`, 21:46Z gate CLEAR rc=0; 4 run `kfvol302-xcheck-results-run{1-4}.json` + probe start_time=0,0): W1' v2 max từng run theo thước P4 = **0,0325** / 0,0287 / 0,0257 / 0,0266 → **3/4 ≤ 0,0315, run1 VƯỢT**; P2 analyze W1' v2 max 0,0252 / 0,0292 / 0,0307 / 0,0205 → **4/4 ≤ 0,0315 ĐẠT**. **Hai thước LỆCH verdict đợt này** (301 P4 vượt/P2 đạt; 302 lặp lại cùng chiều) — theo phán (i)-282/(i)-283 chuỗi đếm theo thước chặt hơn: **chuỗi kfvol ≤0,0315 đề xuất GIỮ 0, parent quyết**. W1-head v2 max (P4): run1 0,0207, run2 0,1080, run3 0,1009, run4 0,1564 — không spike ≥0,4. MAX 5 cửa sổ v1: 0,0349 / 0,0546 / 0,0510 / 0,0594.
+- **Postfix:** 8 run JSON `measure302pf-ab-results-run{1-8}.json` (startedZ 21:46:06–21:49:20Z): **7/8 sạch** flat==nested md5 cả wav/mp4/s-variants + start_time 0,978 cả hai; **run3 bẩn phía nested** (nested240.wav `5fc2ecd2…` ≠ flat `9247185e…`, nested240.mp4 `af1e35a4…` ≠ flat `6318429b…`, start_time flat=0,978 / nested=0); s-variants khớp cả 8 run. Bất thường start_time=0 **tái phát** sau đợt 301 bẩn 6/8 — verdict/chuỗi postfix (đề xuất GIỮ 0) thuộc P2-302/parent.
+
+## §8. Push #12 — không đổi, chờ user
+
+- Theo (c)-301: đợt 264–301 = 518 batch / 1.213 entry / 1.095 distinct / 1.084 file mới + oversize 6,4 MB chưa quyết + 3 file (GAP + stabilizePreview.ts + preview.tsx bản hiện tại — stabilizePreview.ts nay thêm patch arm AQ). P4 chỉ stage file lane mình (§9). KHÔNG push — user tự push từ main chat.
+
+## §9. File lane
+
+- Repo (stage trong paths file): `docs/PHASE9_ROUND302_P4_LIMITS.md` (+ `.done`), `scripts/parity302-run.mjs`, `scripts/parity302-run-test.mjs`, `scripts/playfalse302-run.mjs`, `scripts/playfalse-trigger302.test.ts`. Bản LIMITS nộp chính tại `hidden_files/round302-p4/P4_LIMITS.md` (+ `.done`) theo brief, trùng nội dung bản repo.
+- Kit `hidden_files/round302-p4/`: parity302-report-run{1,2,3}.json + parity209-report.json; `snap-p1/` 9 file snapshot AQ/B; `scratch/` gồm gate302.sh, check-gate302.sh, run-n2a302.sh, run-guard302.sh, means-302-p4.py + means302-p4-out.txt, tone/volkey/kfvol/clock302-p4.py + out, postfix302-p4-out.txt, wide-rederive-302.mjs + out, failstop302-test.sh + log, log N2a/guards/tsc.
+
+## §10. Đề xuất cho parent / T10
+
+1. Arm AQ BÁC theo preregister (pooled n=5 stab10 19,09 ≥ Q 15,62, stab9v 17,96, INVALID chính 1) — trục morphological-gradient aux đóng ở dạng này; Q vẫn tốt nhất, H1 vẫn mở cách bar 0,62; cân nhắc arm kế tiếp khác trục (quyết định parent; mọi cờ hiện false).
+2. B-302 stab10 18,38 TRONG dải, static 2,0369; đề xuất CỘNG → **tập rep B HỢP chính 29→30 run/18,55** (stab9v 17,88, n=90); FPS sạch đợt 302 2 run mới (AQ rep2 0,48 + B 0,72), script P4 34 run/0,58, HỢP 39 run ≈0,55.
+3. N2a #103 HOLD UNMET 55/56 (3 run chính thức sau DECODE GO + gate sạch bền >180 s + trước W1, watchdog không kích hoạt, 0 attempt sát GO/W1); reboot 21:35:56Z sau N2a/guards, file nguyên; P4 tự báo 0 F, gate 88 marker `|| exit 1` mọi lần ghi.
+4. Recon P2 bundle Dv4FYc5Y: **tone 0/56 max 0,049290 ĐẠT — chuỗi đề xuất 6→7**; VID 0/28 max 0,062606, **vid head 2/4 — chuỗi GIỮ 0**; **đồng hồ 4/44, trigger (f)-266 tiếp tục kích hoạt**; volkey 8/8 max 0,1485 (P4)/0,159 (P2); **kfvol lệch thước: P4 run1 0,0325 vượt 0,0315, P2 max 0,0307 đạt — chuỗi kfvol đề xuất GIỮ 0 theo thước chặt hơn**; postfix **7/8 sạch, run3 start_time=0 tái phát — chuỗi đề xuất GIỮ 0**.
+5. Push #12 giữ nguyên chờ user; P4 không stage thêm ngoài file lane.
+*Kiểm cờ trước khi nộp (2026-12-14T22:16:46Z, trước FREEZE): thân file trước dòng footer này 17564 B / md5 ff872337d6088338fcd1f44f8de2a997 — kiểm bằng cách bỏ dòng footer cuối rồi md5sum.*

@@ -1,0 +1,59 @@
+# T4-294 — Yên #158 + W1 + DECODE — LIMITS
+
+Đợt 294 mở 17:35:51Z 13/12/2026; FREEZE 19:35Z; hạn cứng 20:35Z. Poller deadline tự đặt 19:12Z.
+Boot mở đợt khả năng **#295** (btime 17:35:05Z, 46 s trước đợt mở, boot_id `d67b0731-22cb-4518-9e6b-0ed344bd6fcf` — kiểm trực tiếp `uptime -s` + boot_id); **reboot giữa đợt 18:00:21Z** sang boot `2f5e76e4-e24c-4dfe-9fa9-439bab7fa5c9` (khả năng #296; parent/T01 phán số thứ tự) giữa cửa DECODE — poller/monitor bị giết ở poll #31, agent resume POLL_RESUME=31 POLL_INST=i2 lúc 18:20:56Z sau DECODE-GO (gate CLEAR) + monitor khởi lại 18:20:59Z.
+Neo: aggregate đợt 293 §11+§14.2(l)(o)(q); T4-293 LIMITS; P3-294 §13 cửa DECODE; T9-294 §2/§7 suppressed; T56-294/T8-294 tự khai.
+
+## §0. Verdict (parent phán FINAL)
+
+- **Yên #158: 3 ATTEMPT, 0 LƯỢT HỢP LỆ — cả ba 20/20 + lớp B ĐẠT 5/5 nhưng tickCost median 70,0/70,0/71,0 ms > bar 60 ms (cổng F-146-T4-1), không dùng verdict, không vào sổ.** Gate0: trên boot d67b0731 không đạt suốt poll #1–#31 (khe tách-pha tới 17:45:51Z rồi DECODE-MEASURING bật, check-only bỏ qua; dpkg_lines tiến 1.358 → 1.569, apt hết ở poll #4, t5flag chưa có). Sau reboot + GO, gate0 ĐẠT qua T4-check-only dự phòng trên boot 2f5e76e4 (postboot_exit=0 ở 44 poll, dpkg_lines=1.569 ổn định) nhưng gateA bị blockers/load/lock vite của lane khác chặn tới poll #73. Ba cửa yên mở liên tiếp: attempt1 poll #73 18:52:26Z (RAM 1.662 MB), attempt2 poll #74 18:56:58Z (RAM 2.662 MB), attempt3 poll #75 19:01:21Z (RAM 2.083 MB); hết ngân sách 3 attempt, poller thoát 19:05:47Z. Bar tickCost GIỮ 60 ms; P3' GIỮ 82; chuỗi lượt hợp lệ GIỮ 0; **chuỗi 0-valid đề xuất 27 → 28** (parent quyết); sổ/median chain GIỮ (distinct 220/223, occ 349/368, valid_rounds_p3 79; n_valid 66, mean 48,3258, min 39,0, max 60,0, over60 0, gap 5); labellag (b) GIỮ 10; lag5 (b) GIỮ 0.
+- **W1-294: 3 CỬA THẬT (attempt1 [18:52:26Z, 18:56:15Z] + attempt2 [18:56:58Z, 19:00:44Z] + attempt3 [19:01:21Z, 19:05:07Z] theo marker/attempt-done), suppressed +0, tổng GIỮ 179 (T9-294 §2: 34 poll PRESENT 18:52:32Z–19:04:53Z, b2watch sống suốt, 0 suppressed mới).** Vá marker 5 đường giữ nguyên (round294-t4/ + hidden_files/ + repo-1/ + **/tmp/W1-ACTIVE** + repo-1/hidden_files/, đặt khi attempt mở, gỡ cả 5 khi đóng); gate294 kiểm **20 marker** (5 base × {DECODE,W1} × {ACTIVE,MEASURING}) `|| exit 1` trước mọi lần ghi của agent; **monitor pgrep đường-dẫn-đầy-đủ giữ nguyên — 1 poller duy nhất mỗi instance, 0 instance trùng (cả sau resume hậu-reboot).** Quét độc lập 3 cửa W1 (358.289 file): repo-1 **0 file** cả ba cửa; hidden_files mtime 12/10/12 file — phần lớn của chính round294-t4, **2 ứng viên T8**: `round294-t8/smoke/test-fail-loud-294t8.log` (birth 18:52:21Z, 5 s trước cửa W1a; mtime 18:52:31Z, 5 s sau marker) và `round294-t8/smoke/test-bootcheck-waiter-294t8-rerun.log` (birth 19:00:55Z trong khe giữa W1b/W1c; mtime 19:01:56Z, 35 s sau marker W1c). T8-294 §11 tự khai 0 ghi trong cửa W1 (suite marker-hold/SKIP, log ghi trước marker/sau khi vắng) — mtime hai file trên nằm trong cửa, T4 báo ứng viên, parent phán caveat flush của process mở trước marker (tiền lệ P1-293/P4-292) hay vi phạm W1. **Đề xuất: chuỗi 0-vi-phạm 1 → 2 nếu caveat cả hai, 1 → 0 nếu tính vi phạm (parent quyết).**
+- **DECODE-294: S1 [17:42:08Z, 17:44:12Z] theo marker, G1 [17:44:12Z, 17:45:16Z] (64 s), D1 [17:45:16Z, 18:00:21Z] (reboot giết pass b), GAP-reboot [18:00:21Z, 18:01:38Z], D2 [18:01:38Z, 18:20:36Z] (18m58s), GO 18:20:36Z — mốc P3-294 §13.** Quét độc lập của T4 (358.289 file mtime / 358.291 birth, rc=0, stderr rỗng, chạy 19:06:57Z gate CLEAR, sau GO và sau W1): repo-1 **0 file** mọi cửa; S1 mtime hidden=1 — **1 ứng viên T56** `round294-t56/replay-watch-294-gen58.log` (birth 17:38:05Z trước marker 243 s, mtime 17:42:08Z đúng giây đặt marker; T56-294 tự khai watcher gen58 log tự nuốt trong cửa, ứng viên caveat/F = 0 — parent phán, khớp khung P3-294 §13; nếu tính F thì DECODE 303 → 304, nếu caveat biên/daemon thì GIỮ 303); G1 mtime=2/birth=1 toàn P3; D1 mtime=7/birth=8 (P3 + **1 daemon T9 early-rate294.log** mtime 17:56:39Z — họ daemon-append, tiền lệ 0 F); GAP mtime=1/birth=1 P3 (run-resume294.sh, sau khi gỡ marker stale); D2 mtime=8/birth=8 toàn P3; file round294-t4 mtime trong S1/G1/D1/GAP/D2 = 0 (poller log đóng băng trong DECODE, chỉ checkpoint ngoài cây). **Đề xuất T4: DECODE GIỮ 303 nếu parent caveat ứng viên T56, 304 nếu tính F — parent quyết FINAL.** Bài học 282: scan sạch không bác được tự khai ghi-rồi-ghi-đè của lane khác.
+- **tree-md5: preview.tsx GIỮ 0160a9e2 suốt đợt** (check-files setup + cả 3 attempt khớp; mọi poll tree=YES).
+
+## §1. Boot / reboot
+
+- **#295 khả năng:** btime 17:35:05Z (46 s trước đợt mở), boot_id `d67b0731…`, poll #1–#31. Replay tiến thật (dpkg_lines 1.358 @poll #1 → 1.569 @poll #4, apt=0 từ poll #4) nhưng gate0 không mở được: khe tách-pha P2 tới 17:45:51Z, sau đó DECODE-MEASURING bật (marker 17:42:08Z smoke S1, driver 17:45:16Z) nên check-only bỏ qua suốt cửa; t5flag chưa có.
+- **Reboot 18:00:21Z** sang `2f5e76e4…` (khả năng #296) giữa cửa DECODE giết poller+monitor ở poll #31 (checkpoint là dòng cuối trước reboot; poll-t4.log mất đoạn đệm poll #7–#31 do reboot — checkpoint ngoài cây giữ đủ). Agent không resume trong lúc marker DECODE còn hiện (gate BLOCKED, không ghi); sau GO 18:20:36Z resume poller POLL_RESUME=31 POLL_INST=i2 18:20:56Z (gate CLEAR 20/20 `|| exit 1` cùng lệnh) + monitor 18:20:59Z, vẫn 1 instance. Trên boot mới gate0 đạt ngay qua T4-check-only (postboot_exit=0 poll #32, RAM 1.728 MB) nhưng gateA chờ blockers/load/lock tới poll #73.
+
+## §2. Poller
+
+- Poller khởi 17:37:45Z bằng đường-dẫn-đầy-đủ (gate CLEAR 20/20 `|| exit 1` cùng lệnh clone kit + khởi; check-files setup ĐẠT trước khởi), deadline 19:12Z, phase-split 17:45:51Z. Monitor khởi 17:37:47Z pgrep full-path — 1 poller duy nhất, 0 poll trùng; sau reboot cả hai khởi lại như §1, vẫn 1 instance. Tổng **75 poll** (#1–#75 theo checkpoint; poll-t4.log 94 dòng poll gồm dòng phụ), RAMavail 639–2.662 MB, decode-flag=1 ở poll #7–#31 theo checkpoint, gate0=khong-dat 6 dòng / T4-check-only 44 dòng, t5flag=chua-co suốt đợt, postboot_exit=0 ở 44 dòng, chưa-chạy ở 6 dòng.
+- Kit clone từ round293-t4 (sed 293→294, fallback POSTBOOT round293-t56, deadline 19:12Z, phase-split 17:45:51Z, monitor END 19:22Z); **nhãn giờ cũ đã sửa**: 13:12Z/16:12Z → 19:12Z, 11:45:51Z/14:45:51Z → 17:45:51Z, 16:22Z → 19:22Z, han cat 14:00Z → 19:12Z (grep kiểm không còn 13:12/16:12); gate294 mở rộng 9 → 20 đường marker theo brief. Check-files setup ĐẠT ngay (md5 analyzer không chứa chuỗi 293 nên không lệch). Marker 5 đường/monitor full-path/race giữ nguyên. Gate-check 20 marker `|| exit 1` trước clone kit, khởi/resume poller+monitor, quét DECODE/W1, viết LIMITS này (CLEAR mọi lần).
+- Tự khai process redirect stdout: poller nohup stdout /dev/null, stderr poll-t4.err.log; monitor stdout/stderr monitor-294.out/err.log — cả hai khởi trước marker DECODE (17:37Z) và resume sau GO (18:20Z), không process redirect nào khác của T4 còn sống khi marker DECODE/W1 lên ngoài chính attempt (vite/webkit log của attempt trong cửa W1 là file của chính lane).
+
+## §3. Attempt — 3/3, cả ba median > bar, lớp B sạch
+
+- Attempt1-2f5e76e4: cửa mở poll #73 18:52:26Z (gate0 T4-check-only pb_age=0 + gateA đủ RAM 1.662 MB), check-files ĐẠT, run-attempt exit=0, xong 18:56:15Z. 20/20, **lớp B ĐẠT 5/5**: sampler n=108, RAM min 884 MB (0 mẫu <500 MB, 21/108 <1.024 MB), load1 max 2,05, load5 cuối 1,32, không reboot, dpkg delta 0. tickCost median **70,0 ms** (n=493, p90 99,8) — trên bar 60, không hợp lệ, không vào sổ.
+- Attempt2-2f5e76e4: retry poll lại gate, cửa mở poll #74 18:56:58Z (RAM 2.662 MB), exit=0, xong 19:00:44Z. 20/20, **lớp B ĐẠT 5/5**: n=108, RAM min 1.335 MB (0 mẫu <1.024 MB), load1 max 1,23, load5 cuối 0,86. tickCost median **70,0 ms** (n=487, p90 96,0) — không hợp lệ.
+- Attempt3-2f5e76e4: cửa mở poll #75 19:01:21Z (RAM 2.083 MB), exit=0, xong 19:05:08Z. 20/20, **lớp B ĐẠT 5/5**: n=108, RAM min 896 MB (0 mẫu <500 MB, 21/108 <1.024 MB), load1 max 2,93, load5 cuối 1,12. tickCost median **71,0 ms** (n=485, p90 97,0) — không hợp lệ. Hết ngân sách 3 attempt, poller thoát 19:05:47Z, 0 lượt hợp lệ. Đề xuất: chuỗi 0-valid 27 → 28 (parent quyết); bar tickCost GIỮ 60 ms; khác đợt 293 (nhiễm B5), đợt này lớp B sạch cả ba mà median vẫn 70–71 ms — số thật, không đo lại chọn lọc, parent phán cơ chế.
+
+## §4. Sổ P3' / labellag — GIỮ
+
+P3' GIỮ 82; sổ GIỮ (distinct 220/223, occ 349/368, valid_rounds_p3 79); median chain GIỮ; labellag (b) GIỮ 10; lag5 (b) GIỮ 0. Không chạy build-median-chain/distinct-seq (0 lượt hợp lệ; coverage-check cả 3 attempt (c2)=0).
+
+## §5. W1 — 3 cửa thật, 2 ứng viên T8, suppressed GIỮ 179
+
+- Marker W1 đặt ở cả 5 đường trong 3 attempt, gỡ cả 5 khi đóng (gate CLEAR kiểm trực tiếp sau attempt3 + trước quét/viết LIMITS). T9-294 §2: 34 poll PRESENT 18:52:32Z–19:04:53Z, b2watch sống suốt, **0 suppressed mới, tổng GIỮ 179**; suppressed W1-293 +0 ghi nhận nhưng không quan sát được (b2watch chết reboot 293) — thuộc T9/parent phán.
+- Quét độc lập cửa W1a/W1b/W1c: repo-1 0 file cả ba; hidden_files mtime 12/10/12 file, chủ yếu round294-t4 (ps/dpkg/apt snapshot, marker, vite/webkit log, JSON, phase-gate log) + **2 ứng viên T8** như §0 (fail-loud log birth trước cửa 5 s/mtime trong cửa 5 s; bootcheck-rerun log birth trong khe/mtime trong cửa 35 s). T8 tự khai 0 ghi (marker-hold/SKIP) — parent phán caveat flush hay vi phạm; chuỗi 0-vi-phạm đề xuất 1 → 2 nếu caveat, 1 → 0 nếu vi phạm. Vá 5 đường + monitor full-path kiểm chứng lại đợt này (3 cửa thật, 0 instance trùng).
+
+## §6. DECODE — quét độc lập của T4
+
+- Cửa (P3-294 §13): S1 [17:42:08Z, 17:44:12Z], G1 [17:44:12Z, 17:45:16Z], D1 [17:45:16Z, 18:00:21Z], GAP [18:00:21Z, 18:01:38Z], D2 [18:01:38Z, 18:20:36Z], GO 18:20:36Z. Khung poll T4 khớp thô: decode-flag=1 poll #7–#31 (checkpoint), flag=0 sau resume.
+- Quét `scan-windows-294-run.py` từ 19:06:57Z (gate CLEAR `|| exit 1` trước ghi cửa sổ + output, sau GO và sau W1): 358.289/358.291 file, rc=0, stderr rỗng. S1 repo-1=0, hidden mtime=1 (ứng viên T56 replay-watch gen58, birth trước marker 243 s/mtime đúng giây marker), birth=1 P3. G1 repo-1=0, mtime=2/birth=1 toàn P3. D1 repo-1=0, mtime=7/birth=8 = P3 + T9 early-rate daemon (mtime). GAP mtime=1/birth=1 P3. D2 repo-1=0, mtime=8/birth=8 toàn P3.
+- **Đề xuất: DECODE GIỮ 303 nếu caveat T56, 304 nếu tính F — parent quyết FINAL (khớp khung P3-294 §13).**
+
+## §7. Đối chiếu lane (đĩa lúc ~19:08Z)
+
+Đã có LIMITS: P1, P3, P4, T01, T1, T2, T5, T56, T7, T8, T9 (11 lane). Chưa thấy: P2, T4 (file này), T10. Số DECODE trích P3-294 §13; suppressed trích T9-294 §2; tự khai ứng viên trích T56-294/T8-294 §11; boot/reboot kiểm trực tiếp.
+
+## §8. Chuỗi / neo
+
+Yên #158: 3 attempt, 0 lượt hợp lệ (cả ba lớp B sạch, median 70/70/71 > bar 60), P3' GIỮ 82, 0-valid đề xuất 27 → 28; bar tickCost GIỮ 60. W1 3 cửa thật, suppressed GIỮ 179 (T9), 2 ứng viên T8 chờ parent phán caveat/vi phạm, chuỗi 0-vi-phạm đề xuất 1 → 2 hoặc 1 → 0 tùy phán. DECODE đề xuất GIỮ 303/304 tùy phán ứng viên T56 (parent quyết). Preview.tsx GIỮ 0160a9e2. Reboot trước đợt mở 17:35:05Z (#294→#295 khả năng) + reboot giữa DECODE 18:00:21Z (khả năng #296). Gate0 mở được trên boot mới qua check-only dự phòng; gateA chờ tới poll #73 vì blockers/load/lock.
+
+## §9. F tự báo
+
+Không ứng viên F tự báo đợt này: monitor full-path giữ (0 instance trùng, cả sau resume); mọi ghi của agent qua gate 20 marker `|| exit 1` cùng lệnh (clone kit, khởi/resume poller+monitor, quét, LIMITS này); không resume poller trong lúc marker DECODE hiện sau reboot (chờ GO); trong DECODE poller không ghi snapshot blocker, log qua checkpoint ngoài cây quét (đoạn đệm poll-t4.log poll #7–#31 mất do reboot, checkpoint giữ đủ — ghi rõ §1/§2); 0 file round294-t4 mtime trong cửa DECODE theo scan; trong cửa W1 chỉ ghi file của chính attempt. Nhãn giờ cũ trong kit đã sửa (§2).
+
+---
+Batch stage: phase9-round294-t4.txt (LIMITS này + .done).
