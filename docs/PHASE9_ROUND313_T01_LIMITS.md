@@ -1,0 +1,26 @@
+# PHASE9_ROUND313_T01_LIMITS.md — T01 đợt 313: GAP §239 (§14.2-312 verbatim + footer) + survey boot fa341ec0/reboot sau ghi
+
+Đợt 313 mở sched 11:35:51Z 16/12/2026 (18:35:51 +07); FREEZE 13:35Z; hạn cứng 14:35Z.
+Nộp TRƯỚC FREEZE. KHÔNG push, KHÔNG release/tag, KHÔNG code giả/mock, KHÔNG binary.
+
+## Việc đã làm
+
+- Đọc aggregate-312 §14.2 (đặc biệt (q) bàn giao) + LIMITS T01-312 trên đĩa: aggregate 39.725 B / md5 `7f88227aa3b6197b64fbea6d13e865ab`, 113 dòng, footer dòng 93, §14.2 header dòng 95, 17 bullet (a)–(q) dòng 97–113, mtime 10:26:17Z 16/12; (q) parent-312 = 157, giao T01-313: GAP §239 (§14.2-312 verbatim) + survey boot fa341ec0/reboot sau ghi (brief worker cập nhật: boot hiện tại 186daf4c). (g)-312: GAP §238 đã append, GAP 3.286.893 B / `acac5a14`, 4.645 dòng, §238 header dòng 4623. GAP trước append khớp: 3.286.893 B / `acac5a1443911d3d13aef79e010c8b93`, 4.645 dòng.
+- Append GAP (`PHASE9_GAP_ANALYSIS.md`) §239 verbatim 17/17 bullet §14.2-312 + footer dòng 93 bằng script đọc trực tiếp trên đĩa (stdin, không để lại script), append 11:39:34Z 16/12.
+  - Assert TRƯỚC ghi: aggregate 39.725 B / `7f88227a…`; GAP 3.286.893 B / `acac5a14…`, 4.645 dòng; 17 bullet đúng thứ tự (a)–(q); footer đúng tiền tố `Batch stage / Tổng batch: đợt 312`; chưa có header §239; boot_id khớp đo trực tiếp `186daf4c-3b63-4a1e-8c56-174db0c7865a`, btime 1797420204.
+  - GAP SAU append: **3,305,010 B / md5 `f8ccd8e2f79b4a5a0f4148d3119c63ac`, 4,669 dòng** (thêm 18,117 B / 24 dòng); header §239 dòng 4647, bullet verbatim dòng 4649–4665, footer verbatim dòng 4666, 3 bullet T01 (reboot/survey/nguồn) dòng 4667–4669.
+  - Kiểm khớp sau ghi: prefix 3.286.893 B đầu GAP nguyên vẹn byte-từng-byte (PASS); 17 dòng 4649–4665 == 17 bullet §14.2-312 từng ký tự (PASS); dòng 4666 == footer aggregate dòng 93 từng ký tự (PASS); đúng 1 header §239.
+- Mọi lần ghi đều kèm gate-check `|| exit 1` thật sự trong cùng lệnh, kiểm MỌI đường marker DECODE/W1 + biến thể MEASURING (542,208 đường: 4 gốc repo-1/goals-hidden//tmp/workspace × {DECODE,W1}-{ACTIVE,MEASURING} cả dạng `-`/`_`/`.` và chữ thường, cộng biến thể `round270–313-{t4,p3,t01}`/`round270–313` ở cả hai vị trí tiền/hậu tố, cả dạng `-`/`.`/`_`, cả dạng ẩn `.` và hậu tố `.marker`), kiểm lại ngay trước ghi trong script append/write; gate CLEAR mọi lần ghi (append GAP + LIMITS + paths + .done). Tự khai ứng viên trung thực: 0 ứng viên ghi-trong-cửa; không lần ghi nào bị marker thật chặn; T01 không có process redirect stdout nào còn sống.
+
+## Survey boot (BÁO CÁO SỰ KIỆN — parent phán số thứ tự; T56-313/T2-313 phán POSTBOOT/(m) FINAL)
+
+- **Boot #330 đã chết, boot hiện tại mới:** #330 (`fa341ec0`, btime 09:37:57Z 16/12 theo (b)-312, parent-312 kiểm trực tiếp ở lượt đóng; aggregate-312 mtime cuối 10:26:17Z 16/12) nay đã chết trước boot hiện tại btime 1797420204 = **11:23:24Z 16/12**, boot_id **`186daf4c-3b63-4a1e-8c56-174db0c7865a`** (`uptime -s` 2026-12-16 11:23:24 + `/proc/sys/kernel/random/boot_id` + btime /proc/stat khớp, đo trực tiếp 11:39:31Z 16/12 — khớp boot lúc worker mở đợt 313, reboot trước sched 11:35:51Z; kiểm trực tiếp không tin sẵn).
+- Nếu không có boot trung gian không ghi nhận: #330 sống theo btime **6.327 s (1h45m27s)** (09:37:57Z → 11:23:24Z 16/12); giờ chết chính xác của #330 chưa xác minh được, chưa loại trừ boot trung gian không ghi nhận. /tmp WIPE mới (birth /tmp 2026-12-16 11:23:41.025121152 +0000). Kernel hiện tại **7.0.0-57-generic** (GIỮ như (b)-312). Nguyên nhân CHƯA XÁC MINH ĐƯỢC (journal volatile — `journalctl --list-boots` lúc đo chỉ còn boot hiện tại 186daf4c, first entry 11:23:41Z 16/12, không còn journal của #330). T01 chỉ báo cáo sự kiện/số đo trực tiếp, **parent phán số thứ tự reboot/boot**.
+- Reboot #148 + #149 từ hồ sơ (b)-312 THẬT: #328 9fa6ae32 → #329 8be502ea btime 08:35:01Z, #329 → #330 fa341ec0 btime 09:37:57Z 16/12 — nay #330 cũng đã chết. dpkg.log lúc đo 11:39:31Z: **1,569 dòng / 116,105 B / md5 `47e5989d9095f72ebc9810bd5cb682a9`** (dòng đầu `2026-12-16 11:35:40 startup packages configure` — ảnh chụp tại thời điểm đo, có thể đổi tiếp) — ghi nhận nguyên trạng, KHÔNG phán replay/POSTBOOT (T56-313 phán). Cache apt 180 file .deb lúc đo; `gst-inspect-1.0` tại `/usr/bin/gst-inspect-1.0` lúc đo; cờ POSTBOOT T01 không kiểm (T56-313 phán).
+- (g)-312: POSTBOOT #328 = PASS FINAL qua replay hệ thống đầy đủ, #329 = PASS FINAL qua replay hệ thống đầy đủ, #330 PASS qua repair quan sát → FINAL thuộc T56-313, POSTBOOT/watcher gen81 boot hiện tại cũng thuộc T56-313; (d)-312 (m) #327 = 0 FINAL + #328 = 1 FINAL → n (m) 173/239, #329 = 0 quan sát đã chết + #330 chưa FINAL nay cũng đã chết → T2-313 phán tiếp; pin/Replay #329/#330 thuộc T5-313.
+
+## Giới hạn / không làm
+
+- KHÔNG tự phán đợt 312 sạch/không, pre-fill, POSTBOOT FINAL, (m) FINAL, hay đánh số reboot/boot chính thức. Giờ chết #330 chỉ khoanh theo btime boot kế; chưa loại trừ boot trung gian không ghi nhận; journal của #330 không còn đọc được (volatile, chỉ còn boot hiện tại). dpkg.log/cache apt là ảnh chụp 11:39:31Z, không phải trạng thái cuối.
+- KHÔNG trích kit prep; nguồn duy nhất là aggregate-312 trên đĩa + đo boot trực tiếp.
+- KHÔNG viết §14.2-313, KHÔNG sửa MEMORY.md/AGENTS.md/log/aggregate. KHÔNG push. Paths stage 2 entry: `PHASE9_GAP_ANALYSIS.md` + `docs/PHASE9_ROUND313_T01_LIMITS.md`. Mọi phán trong file này là ĐỀ XUẤT, parent FINAL.

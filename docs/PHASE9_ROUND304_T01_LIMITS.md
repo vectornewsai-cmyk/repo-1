@@ -1,0 +1,27 @@
+# PHASE9_ROUND304_T01_LIMITS.md — T01 đợt 304: GAP §230 (§14.2-303 verbatim + footer) + survey boot #313/boot hiện tại
+
+Đợt 304 mở 02:35:51Z 15/12/2026 (09:35:51 +07); FREEZE 04:35Z; hạn cứng 05:35Z.
+Nộp TRƯỚC FREEZE. KHÔNG push, KHÔNG release/tag, KHÔNG code giả/mock, KHÔNG binary.
+Bản LIMITS này nộp tại `hidden_files/round304-t01/T01_LIMITS.md` theo brief, đồng thời stage bản sao giống hệt tại `docs/PHASE9_ROUND304_T01_LIMITS.md` (paths 2 entry như T01-303).
+
+## Việc đã làm
+
+- Đọc aggregate-303 §14.2 (đặc biệt (b)(d)(g)(p)(q)) + LIMITS T01-303 trên đĩa: aggregate 66.991 B / md5 `286d82e34077639ee7c5ca5c0aceb0ad`, 132 dòng, footer dòng 112, §14.2 header dòng 114, 17 bullet (a)–(q) dòng 116–132, mtime 01:24:20Z 15/12; (q) parent-303 = 139, giao T01-304: GAP §230 (§14.2-303 verbatim) + survey boot (b1fccf62); brief bổ sung boot mới 9657dc45 btime 00:12:28Z (reboot mới sau #313). (g)-303: GAP §229 đã append, GAP 3.117.914 B / `4f83e465`, 4.429 dòng. GAP trước append khớp (g): 3.117.914 B / `4f83e465874f158e15d6f1dae250c111`, 4.429 dòng.
+- Append GAP (`PHASE9_GAP_ANALYSIS.md`) §230 verbatim 17/17 bullet §14.2-303 + footer dòng 112 bằng script đọc trực tiếp trên đĩa, append 02:37:14Z 15/12 TRƯỚC cửa DECODE-304.
+  - Assert TRƯỚC ghi: aggregate 66.991 B / `286d82e3…`; GAP 3.117.914 B / `4f83e465…`, 4.429 dòng; 17 bullet đúng thứ tự (a)–(q); footer đúng tiền tố `Batch stage / Tổng batch: đợt 303`; chưa có header §230; boot_id/btime khớp đo trực tiếp.
+  - GAP SAU append: **3.139.348 B / md5 `1b3d34f5afb08fce7c4174ee9875a330`, 4.453 dòng**; header §230 dòng 4431, bullet verbatim dòng 4433–4449, footer verbatim dòng 4450, 3 bullet T01 (reboot/survey/nguồn) dòng 4451–4453.
+  - Kiểm khớp sau ghi: prefix 3.117.914 B đầu GAP nguyên vẹn byte-từng-byte (PASS); 17 dòng 4433–4449 == 17 bullet §14.2-303 từng ký tự (PASS); dòng 4450 == footer aggregate dòng 112 từng ký tự (PASS); đúng 1 header §230.
+- Mọi lần ghi đều kèm gate-check `|| exit 1` thật sự trong cùng lệnh, kiểm MỌI đường marker DECODE/W1 + biến thể MEASURING (128 đường: `repo-1/{DECODE,W1}-{ACTIVE,MEASURING}`, `repo-1/hidden_files/{DECODE,W1}-{ACTIVE,MEASURING}`, `hidden_files/{DECODE,W1}-{ACTIVE,MEASURING}` của goals, `/tmp/{DECODE,W1}-{ACTIVE,MEASURING}`, cộng các biến thể `round304-{t4,p3,t01}`, `round304`, `round303-{t4,p3}`, `round303` dưới cả bốn gốc repo-1/repo-1-hidden/goals-hidden//tmp), kiểm lại ngay trước ghi trong script append; gate CLEAR mọi lần ghi thành công (append GAP + LIMITS + paths + .done). Tự khai ứng viên trung thực: 0 ứng viên ghi-trong-cửa; không lần ghi nào bị marker thật chặn; T01 không có process redirect stdout nào còn sống.
+
+## Survey boot (BÁO CÁO SỰ KIỆN — parent/T10-304 phán THẬT/đánh số; T56-304/T2-304 phán POSTBOOT/(m) FINAL)
+
+- **Reboot mới sau boot #313:** #313 (btime 23:28:55Z 14/12, boot_id `b1fccf62-1889-4fd0-983e-2637c601f4b3` theo (b)-303; #312 `22cd3e57-ba42-49ed-ae17-73e3f4181805` chết 23:28:55Z, sống 6.779 s) → boot hiện tại btime 1797293548 = **00:12:28Z 15/12**, boot_id **`9657dc45-e658-4513-a30d-6e7c653c7850`** (`uptime -s` + `/proc/sys/kernel/random/boot_id` + btime /proc/stat khớp, đo trực tiếp 02:36:42Z–02:37:14Z 15/12 — kiểm trực tiếp không tin sẵn, khớp brief).
+- Nếu không có boot trung gian không ghi nhận, #313 chết lúc **00:12:28Z 15/12**, sống **2.613 s (43m33s)**; nhịp đời #312 6.779 s, khả năng #313 2.613 s. **Mâu thuẫn nguyên trạng cần parent phán:** thời điểm 00:12:28Z nằm TRONG đợt 303 (mở 23:35:51Z 14/12, FREEZE 01:35Z 15/12), nhưng §14.2(b)-303 ghi "Mọi số đo đợt 303 trên b1fccf62 duy nhất, không reboot giữa đợt" và parent kiểm trực tiếp boot hiện tại #313 (uptime -s 23:28:55Z) ở lượt đóng — btime/boot_id hiện tại cho thấy một reboot lúc 00:12:28Z mà aggregate-303 không ghi nhận. T01 chỉ báo cáo nguyên trạng, không phán số đo đợt 303 nào bị ảnh hưởng; parent/T10-304 phán. /tmp WIPE mới (birth /tmp 2026-12-15 00:12:45.198160585 +0000). Nguyên nhân CHƯA XÁC MINH ĐƯỢC (journal volatile). Đánh số suy ra **boot khả năng #314 / reboot khả năng #133** theo chuỗi #313/#132 của (b)-303 — T01 chỉ báo cáo, không phán chính thức.
+- Boot hiện tại: kernel GIỮ 7.0.0-56-generic. dpkg.log ĐANG TĂNG lúc đo: 367 dòng / 24.905 B / md5 `b1e66f25142a2f34d8445f479b6651aa` lúc 02:36:52Z → **462 dòng / 33.999 B / md5 `77e72171494a9ebb1d1c696f2255b990`** lúc 02:37:14Z — ghi nhận nguyên trạng (postboot/replay dường như đang chạy lúc đo), KHÔNG phán replay/POSTBOOT (T56-304 phán). Cache apt 40 file .deb lúc 02:36:52Z → 50 lúc 02:37:14Z; `gst-inspect-1.0` KHÔNG có trên PATH cả hai lần đo; cờ POSTBOOT T01 không kiểm (T56-304 phán).
+- #313 từ hồ sơ: (g)-303 POSTBOOT #312 = PASS FINAL, #313 POSTBOOT PASS quan sát (1.569/269, poll0b exit=0 23:41:03Z, REPLAY_DONE 23:41:06Z) và khả năng boot đã chết 00:12:28Z → FINAL thuộc T56-304, boot hiện tại/watcher gen72 cũng thuộc T56-304; (d)-303 (m) #313 = 0 quan sát và khả năng boot đã chết 00:12:28Z → T2-304 phán FINAL #313; pin/Replay #313 thuộc T5-304.
+
+## Giới hạn / không làm
+
+- KHÔNG tự phán đợt 303 sạch/không, pre-fill, POSTBOOT FINAL, (m) FINAL, hay đánh số reboot chính thức. Khả năng #313 chết 00:12:28Z / #314 là suy ra từ btime boot hiện tại, chưa loại trừ boot trung gian không ghi nhận; mâu thuẫn với (b)-303 "không reboot giữa đợt" để parent phán.
+- KHÔNG trích kit prep; nguồn duy nhất là aggregate-303 trên đĩa + đo boot trực tiếp.
+- KHÔNG viết §14.2-304, KHÔNG sửa MEMORY.md/AGENTS.md/log. KHÔNG push. Paths stage 2 entry: `PHASE9_GAP_ANALYSIS.md` + `docs/PHASE9_ROUND304_T01_LIMITS.md`.
