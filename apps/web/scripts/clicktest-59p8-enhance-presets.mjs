@@ -404,10 +404,12 @@ const ENH_CTRL_FN = `(() => {
   const r = (el) => { if (!el) return null; const b = el.getBoundingClientRect();
     return { x: +b.left.toFixed(1), y: +b.top.toFixed(1), w: +b.width.toFixed(1), h: +b.height.toFixed(1),
       cx: +(b.left + b.width / 2).toFixed(1), cy: +(b.top + b.height / 2).toFixed(1) }; };
-  // EnhancePanel tái dùng class "mask-panel" của MaskPanel nên KHÔNG được
-  // query ".mask-panel" trần (trả về panel Mask đứng trước trong DOM) —
-  // neo từ select preset (chỉ có trong panel Enhance) rồi closest lên.
-  const panel = document.querySelector('[data-testid="enhance-preset"]')?.closest(".mask-panel");
+  // Đợt 269 P1 — EnhancePanel KHÔNG còn tái dùng class "mask-panel" của
+  // MaskPanel (sửa gốc F-268-T8-4: Motion/EnhancePanel mượn class này làm
+  // querySelector(".mask-panel") trần trả về panel Motion đứng trước, O8
+  // S3 không tìm được nút "Bật mask"). Neo từ select preset (chỉ có
+  // trong panel Enhance) rồi closest lên ".enhance-panel".
+  const panel = document.querySelector('[data-testid="enhance-preset"]')?.closest(".enhance-panel");
   const checks = [...(panel?.querySelectorAll('input[type="checkbox"]') || [])];
   const sliders = [...(panel?.querySelectorAll('input[type="range"]') || [])];
   return {
@@ -426,13 +428,13 @@ const ENH_CTRL_FN = `(() => {
 // click trượt — lỗi hình học của harness, không phải bug sản phẩm (user
 // thật cuộn panel là bấm được).
 async function clickEnhCheckbox(idx) {
-  await cdp.evalJs(`(() => { const panel = document.querySelector('[data-testid="enhance-preset"]').closest(".mask-panel"); const c = [...panel.querySelectorAll('input[type="checkbox"]')][${idx}]; if (c) c.scrollIntoView({ block: "center" }); return !!c; })()`);
+  await cdp.evalJs(`(() => { const panel = document.querySelector('[data-testid="enhance-preset"]').closest(".enhance-panel"); const c = [...panel.querySelectorAll('input[type="checkbox"]')][${idx}]; if (c) c.scrollIntoView({ block: "center" }); return !!c; })()`);
   await sleep(400);
   const g = await cdp.evalJs(ENH_CTRL_FN);
   await cdp.click(g.checkRects[idx].cx, g.checkRects[idx].cy);
 }
 async function clickEnhSlider(idx, frac) {
-  await cdp.evalJs(`(() => { const panel = document.querySelector('[data-testid="enhance-preset"]').closest(".mask-panel"); const s = [...panel.querySelectorAll('input[type="range"]')][${idx}]; if (s) s.scrollIntoView({ block: "center" }); return !!s; })()`);
+  await cdp.evalJs(`(() => { const panel = document.querySelector('[data-testid="enhance-preset"]').closest(".enhance-panel"); const s = [...panel.querySelectorAll('input[type="range"]')][${idx}]; if (s) s.scrollIntoView({ block: "center" }); return !!s; })()`);
   await sleep(400);
   const g = await cdp.evalJs(ENH_CTRL_FN);
   const sl = g.sliderRects[idx];
@@ -456,7 +458,7 @@ async function clickEnhSlider(idx, frac) {
     let b4ok = !!sD;
     let detail = `deinterlace=${JSON.stringify(sD?.clips.find((c) => c.clipId === firstClipId)?.enhance)}`;
     if (b4ok) {
-      await cdp.evalJs(`[...document.querySelector('[data-testid="enhance-preset"]').closest(".mask-panel").querySelectorAll("select")].find((s) => s.dataset.testid !== "enhance-preset").focus()`);
+      await cdp.evalJs(`[...document.querySelector('[data-testid="enhance-preset"]').closest(".enhance-panel").querySelectorAll("select")].find((s) => s.dataset.testid !== "enhance-preset").focus()`);
       await cdp.key("ArrowDown", "ArrowDown");
       const sM = await cdp.waitFor(async () => {
         const t = await cdp.evalJs(STATE_FN).catch(() => null);
@@ -472,7 +474,7 @@ async function clickEnhSlider(idx, frac) {
       // dùng Enter vì Enter trên select đang focus sẽ MỞ popup (lượt trước
       // FAIL đúng chỗ này: click chuột sau đó rơi vào popup thay vì
       // checkbox chống rung). Blur giữ nguyên giá trị đã chọn bằng ArrowDown.
-      await cdp.evalJs(`[...document.querySelector('[data-testid="enhance-preset"]').closest(".mask-panel").querySelectorAll("select")].find((s) => s.dataset.testid !== "enhance-preset").blur()`);
+      await cdp.evalJs(`[...document.querySelector('[data-testid="enhance-preset"]').closest(".enhance-panel").querySelectorAll("select")].find((s) => s.dataset.testid !== "enhance-preset").blur()`);
       await sleep(300);
       await clickEnhCheckbox(1);
       const sS = await cdp.waitFor(async () => {

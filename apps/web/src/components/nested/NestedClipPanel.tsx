@@ -596,12 +596,12 @@ function NestedBoundaryEditor({
           {" · "}
           {i18nT("nestedBoundary.transIn")}:{" "}
           {cur.transitionIn
-            ? `${cur.transitionIn.type} ${cur.transitionIn.duration}s`
+            ? `${i18nT(`transition.opt.${cur.transitionIn.type}.label`)} ${cur.transitionIn.duration}s`
             : i18nT("nestedBoundary.transNone")}
           {" · "}
           {i18nT("nestedBoundary.transOut")}:{" "}
           {cur.transitionOut
-            ? `${cur.transitionOut.type} ${cur.transitionOut.duration}s`
+            ? `${i18nT(`transition.opt.${cur.transitionOut.type}.label`)} ${cur.transitionOut.duration}s`
             : i18nT("nestedBoundary.transNone")}
         </span>
       </div>
@@ -632,7 +632,7 @@ function NestedBoundaryEditor({
             <option value="">{i18nT("nestedBoundary.transNone")}</option>
             {typeOptions.map((t) => (
               <option key={t} value={t}>
-                {t}
+                {i18nT(`transition.opt.${t}.label`)}
               </option>
             ))}
           </select>
@@ -661,7 +661,7 @@ function NestedBoundaryEditor({
             <option value="">{i18nT("nestedBoundary.transNone")}</option>
             {typeOptions.map((t) => (
               <option key={t} value={t}>
-                {t}
+                {i18nT(`transition.opt.${t}.label`)}
               </option>
             ))}
           </select>

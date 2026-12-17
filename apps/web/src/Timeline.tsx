@@ -29,8 +29,47 @@ import { clipHasEnhance, enhanceT } from "./components/enhance/presets";
 import { NestedClipPanel } from "./components/nested/NestedClipPanel";
 import { AdjustmentLayerPanel } from "./components/nested/AdjustmentLayerPanel";
 import "./components/nested/nested.css";
+/* Giai đoạn 1: icon Lucide thay emoji (TRACK_ICON + toolbar trên timeline).
+   Tên icon đã kiểm tra tồn tại trong lucide-react 1.89.0 đã cài. */
+import {
+  Blend,
+  ClipboardPaste,
+  Clapperboard,
+  Copy,
+  CopyPlus,
+  Crop,
+  Crosshair,
+  Diamond,
+  Eye,
+  EyeOff,
+  FlipHorizontal2,
+  Gauge,
+  Image as ImageIcon,
+  Lock,
+  LockOpen,
+  Magnet,
+  MapPin,
+  MoreHorizontal,
+  Music,
+  Palette,
+  RotateCcw,
+  RotateCw,
+  Scissors,
+  Snowflake,
+  Star,
+  Target,
+  Trash2,
+  Type,
+  Video as VideoIcon,
+  Volume2,
+  VolumeX,
+  Waves,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
-const LANE_H: Record<TrackKind, number> = { video: 58, audio: 46, text: 46, sticker: 46, image: 58 };
+/* Giai đoạn 1 (mockup v4 đã duyệt): Video 40 / Audio 36 /
+   Text-Sticker-Effect 28. Image cùng nhóm video = 40. */
+const LANE_H: Record<TrackKind, number> = { video: 40, audio: 36, text: 28, sticker: 28, image: 40 };
 
 type DragState =
   | { mode: "scrub" }
@@ -351,6 +390,9 @@ function Ruler({
           </div>
         );
       })}
+      {/* Giai đoạn 1: thanh trạng thái render 4px ở đáy ruler — store chưa có
+          dữ liệu render/cache nên luôn trung tính, KHÔNG bịa % đã render. */}
+      <div className="tl-renderbar is-neutral" title={i18nT("toolbar.renderBarNeutral")} aria-hidden="true" />
       <div className="tl-playhead-handle" style={{ left: displayPlayhead * pxPerSec }} />
     </div>
   );
@@ -440,23 +482,30 @@ function ClipView({
   );
 }
 
-const TRACK_ICON: Record<TrackKind, string> = { video: "🎬", audio: "🎵", text: "🔤", sticker: "🌟", image: "🖼️" };
+/* Giai đoạn 1: icon Lucide thay emoji (🎬🎵🔤🌟🖼️). */
+const TRACK_ICON: Record<TrackKind, LucideIcon> = { video: Clapperboard, audio: Music, text: Type, sticker: Star, image: ImageIcon };
+
+function TrackKindIcon({ kind }: { kind: TrackKind }) {
+  const Icon = TRACK_ICON[kind];
+  return <Icon size={15} aria-hidden="true" />;
+}
 
 /** Nút mute/lock/hide trên header của track (R1-054). */
 function TrackFlags({ track }: { track: Track }) {
   useLang();
   const toggleTrackFlag = useStore((s) => s.toggleTrackFlag);
   const flags = visibleFlagsFor(track.kind);
-  const meta: Record<TrackFlag, { on: string; off: string; titleOn: string; titleOff: string }> = {
-    muted: { on: "🔇", off: "🔈", titleOn: i18nT("timeline.flagMuteOn"), titleOff: i18nT("timeline.flagMuteOff") },
-    locked: { on: "🔒", off: "🔓", titleOn: i18nT("timeline.flagLockOn"), titleOff: i18nT("timeline.flagLockOff") },
-    hidden: { on: "🙈", off: "👁", titleOn: i18nT("timeline.flagHideOn"), titleOff: i18nT("timeline.flagHideOff") },
+  const meta: Record<TrackFlag, { on: LucideIcon; off: LucideIcon; titleOn: string; titleOff: string }> = {
+    muted: { on: VolumeX, off: Volume2, titleOn: i18nT("timeline.flagMuteOn"), titleOff: i18nT("timeline.flagMuteOff") },
+    locked: { on: Lock, off: LockOpen, titleOn: i18nT("timeline.flagLockOn"), titleOff: i18nT("timeline.flagLockOff") },
+    hidden: { on: EyeOff, off: Eye, titleOn: i18nT("timeline.flagHideOn"), titleOff: i18nT("timeline.flagHideOff") },
   };
   return (
     <>
       {flags.map((flag) => {
         const active = !!track[flag];
         const m = meta[flag];
+        const FlagIcon = active ? m.on : m.off;
         return (
           <button
             key={flag}
@@ -467,7 +516,7 @@ function TrackFlags({ track }: { track: Track }) {
               toggleTrackFlag(track.id, flag);
             }}
           >
-            {active ? m.on : m.off}
+            <FlagIcon size={13} aria-hidden="true" />
           </button>
         );
       })}
@@ -521,6 +570,168 @@ function MarkerEditor({ marker, onClose }: { marker: Marker; onClose: () => void
         {i18nT("timeline.markerDelete")}
       </button>
       <button onClick={onClose} aria-label={i18nT("timeline.markerClose")}>×</button>
+    </div>
+  );
+}
+
+/**
+ * Giai đoạn 1 — 1 nút trên toolbar chỉnh sửa của timeline.
+ * Tooltip tự vẽ (CSS .tl-tb-tip, hiện sau 400ms) + phím tắt dạng kbd.
+ * Nút "sắp có": disabled, mờ 50% + chấm vàng (CSS .is-coming), không
+ * nối vào hành vi giả.
+ */
+function TlToolButton({
+  label,
+  shortcuts,
+  icon: Icon,
+  onClick,
+  pressed,
+  comingSoon,
+}: {
+  label: string;
+  shortcuts?: string[];
+  icon: LucideIcon;
+  onClick?: () => void;
+  pressed?: boolean;
+  comingSoon?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      className={`tl-tb-btn${pressed ? " is-pressed" : ""}${comingSoon ? " is-coming" : ""}`}
+      onClick={onClick}
+      disabled={comingSoon}
+      aria-pressed={pressed !== undefined ? pressed : undefined}
+      aria-label={label}
+    >
+      <Icon size={17} aria-hidden="true" />
+      {comingSoon && <span className="tl-tb-dot" aria-hidden="true" />}
+      <span className="tl-tb-tip" role="tooltip">
+        {label}
+        {shortcuts?.map((s) => (
+          <kbd key={s}>{s}</kbd>
+        ))}
+        {comingSoon && <span className="tl-tb-coming">{i18nT("toolbar.comingSoon")}</span>}
+      </span>
+    </button>
+  );
+}
+
+/**
+ * Giai đoạn 1 — hàng toolbar 40px NGAY TRÊN timeline (phía trên ruler).
+ * Nhóm 1 gọi action store ĐÃ CÓ (split/copy/paste/duplicate/delete).
+ * Nhóm 2 (Tốc độ, Đảo, Ổn định, Mask, Keyframe, Tracking, Chroma + menu
+ * "Thêm") CHƯA có action thật trong store / chưa có cơ chế nhảy tới
+ * section Inspector tương ứng → để "sắp có", không nối hành vi giả.
+ * Nhóm 3: Magnet/Snap LUÔN BẬT trong code thật (snapTime áp dụng mọi lần
+ * kéo/trim, không có cờ tắt trong store) → nút hiện trạng thái bật, bấm
+ * chỉ báo toast giải thích, không giả vờ toggle được. Ripple + Marker
+ * gọi action store thật.
+ */
+function TimelineToolbar({ onAddMarker }: { onAddMarker: () => void }) {
+  useLang();
+  const st = useStore.getState();
+  const rippleMode = useStore((s) => s.rippleMode);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreItems: Array<{ key: string; icon: LucideIcon; label: string }> = [
+    { key: "moreRotate", icon: RotateCw, label: i18nT("toolbar.moreRotate") },
+    { key: "moreFlip", icon: FlipHorizontal2, label: i18nT("toolbar.moreFlip") },
+    { key: "moreCrop", icon: Crop, label: i18nT("toolbar.moreCrop") },
+    { key: "moreFreeze", icon: Snowflake, label: i18nT("toolbar.moreFreeze") },
+  ];
+  return (
+    <div className="tl-edit-toolbar" role="toolbar" aria-label={i18nT("toolbar.toolbarLabel")}>
+      <div className="tl-tb-group" role="group" aria-label={i18nT("toolbar.editGroup")}>
+        <TlToolButton label={i18nT("toolbar.split")} shortcuts={["Ctrl+B", "S"]} icon={Scissors} onClick={() => st.splitAtPlayhead()} />
+        <TlToolButton label={i18nT("toolbar.copy")} shortcuts={["Ctrl+C"]} icon={Copy} onClick={() => st.copySelection()} />
+        <TlToolButton label={i18nT("toolbar.paste")} shortcuts={["Ctrl+V"]} icon={ClipboardPaste} onClick={() => st.pasteClipboard()} />
+        <TlToolButton label={i18nT("toolbar.duplicate")} shortcuts={["Ctrl+D"]} icon={CopyPlus} onClick={() => st.duplicateSelection()} />
+        <TlToolButton label={i18nT("toolbar.delete")} shortcuts={["Delete"]} icon={Trash2} onClick={() => st.deleteSelection()} />
+      </div>
+      <span className="tl-tb-sep" aria-hidden="true" />
+      <div className="tl-tb-group" role="group" aria-label={i18nT("toolbar.toolGroup")}>
+        <TlToolButton label={i18nT("toolbar.speed")} icon={Gauge} comingSoon />
+        <TlToolButton label={i18nT("toolbar.reverse")} icon={RotateCcw} comingSoon />
+        <TlToolButton label={i18nT("toolbar.stabilize")} icon={VideoIcon} comingSoon />
+        <TlToolButton label={i18nT("toolbar.mask")} icon={Blend} comingSoon />
+        <TlToolButton label={i18nT("toolbar.keyframe")} icon={Diamond} comingSoon />
+        <TlToolButton label={i18nT("toolbar.tracking")} icon={Crosshair} comingSoon />
+        <TlToolButton label={i18nT("toolbar.chroma")} icon={Palette} comingSoon />
+        <div
+          className="tl-tb-more-wrap"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setMoreOpen(false);
+          }}
+        >
+          <button
+            type="button"
+            className={`tl-tb-btn${moreOpen ? " is-pressed" : ""}`}
+            onClick={() => setMoreOpen((v) => !v)}
+            aria-expanded={moreOpen}
+            aria-haspopup="menu"
+            aria-label={i18nT("toolbar.more")}
+          >
+            <MoreHorizontal size={17} aria-hidden="true" />
+            <span className="tl-tb-tip" role="tooltip">
+              {i18nT("toolbar.more")}
+            </span>
+          </button>
+          {moreOpen && (
+            <>
+              <button
+                type="button"
+                className="tl-tb-menu-backdrop"
+                aria-hidden="true"
+                tabIndex={-1}
+                onClick={() => setMoreOpen(false)}
+              />
+              <div className="tl-tb-menu" role="menu">
+                {moreItems.map((item) => {
+                  const ItemIcon = item.icon;
+                  return (
+                    <button
+                      key={item.key}
+                      type="button"
+                      className="tl-tb-menu-item is-coming"
+                      role="menuitem"
+                      disabled
+                      aria-disabled="true"
+                      title={`${item.label} — ${i18nT("toolbar.comingSoon")}`}
+                    >
+                      <ItemIcon aria-hidden="true" />
+                      <span className="tl-tb-item-label">{item.label}</span>
+                      <span className="tl-tb-coming">{i18nT("toolbar.comingSoon")}</span>
+                      <span className="tl-tb-dot-inline" aria-hidden="true" />
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+      <span className="tl-tb-sep" aria-hidden="true" />
+      <div className="tl-tb-group" role="group" aria-label={i18nT("toolbar.snapGroup")}>
+        <TlToolButton
+          label={i18nT("toolbar.magnet")}
+          icon={Magnet}
+          pressed
+          onClick={() => pushToast(i18nT("toolbar.magnetAlwaysOn"), "info")}
+        />
+        <TlToolButton
+          label={i18nT("toolbar.snap")}
+          icon={Target}
+          pressed
+          onClick={() => pushToast(i18nT("toolbar.snapAlwaysOn"), "info")}
+        />
+        <TlToolButton
+          label={i18nT("toolbar.ripple")}
+          icon={Waves}
+          pressed={rippleMode}
+          onClick={() => st.toggleRipple()}
+        />
+        <TlToolButton label={i18nT("toolbar.marker")} shortcuts={["M"]} icon={MapPin} onClick={onAddMarker} />
+      </div>
     </div>
   );
 }
@@ -890,9 +1101,9 @@ export function Timeline() {
       <div className="tl-toolbar">
         <div className="tl-add-track">
           <span className="tl-toolbar-label">{i18nT("timeline.toolbarTrack")}</span>
-          <button onClick={() => st.addTrack("video")} title={i18nT("timeline.addVideo")}>＋ 🎬</button>
-          <button onClick={() => st.addTrack("audio")} title={i18nT("timeline.addAudio")}>＋ 🎵</button>
-          <button onClick={() => st.addTrack("text")} title={i18nT("timeline.addText")}>＋ 🔤</button>
+          <button onClick={() => st.addTrack("video")} title={i18nT("timeline.addVideo")}>＋ <Clapperboard size={13} aria-hidden="true" /></button>
+          <button onClick={() => st.addTrack("audio")} title={i18nT("timeline.addAudio")}>＋ <Music size={13} aria-hidden="true" /></button>
+          <button onClick={() => st.addTrack("text")} title={i18nT("timeline.addText")}>＋ <Type size={13} aria-hidden="true" /></button>
         </div>
         {/* Phase 9: thêm marker tại playhead (phím tắt M — xem App.tsx). */}
         <div className="tl-markers">
@@ -995,6 +1206,16 @@ export function Timeline() {
         </div>
       )}
 
+      {/* Giai đoạn 1: hàng toolbar chỉnh sửa 40px ngay trên ruler. */}
+      <TimelineToolbar
+        onAddMarker={() => {
+          const m = st.addMarkerAtPlayhead(
+            i18nT("timeline.markerDefault", { n: String(markers.length + 1) }),
+          );
+          if (m) setSelectedMarkerId(m.id);
+        }}
+      />
+
       <div className="tl-body">
         <div className="tl-gutter">
           <div className="tl-gutter-head">{i18nT("timeline.gutterTrack")}</div>
@@ -1003,8 +1224,8 @@ export function Timeline() {
             <div className="tl-track-head tl-adj-head" style={{ height: 34 }}>{i18nT("timeline.fxGutter")}</div>
           )}
           {viewTracks.map((t) => (
-            <div key={t.id} className={`tl-track-head${t.locked ? " is-locked" : ""}${t.hidden ? " is-hidden" : ""}`} style={{ height: LANE_H[t.kind] }}>
-              <span className="tl-track-icon">{TRACK_ICON[t.kind]}</span>
+            <div key={t.id} className={`tl-track-head tl-head-${t.kind}${t.locked ? " is-locked" : ""}${t.hidden ? " is-hidden" : ""}`} style={{ height: LANE_H[t.kind] }}>
+              <span className="tl-track-icon"><TrackKindIcon kind={t.kind} /></span>
               <span className="tl-track-label">{t.label ?? t.kind}</span>
               <TrackFlags track={t} />
               {/* Đợt 241 P1 — drill: ẩn nút xóa track (xóa track con từ đây
@@ -1162,7 +1383,7 @@ export function Timeline() {
             ))}
             {viewTracks.length === 0 && (
               <div className="tl-no-tracks">
-                {i18nT("timeline.noTracksHint1")} <b>＋ 🎬</b> {i18nT("timeline.noTracksHint2")}
+                {i18nT("timeline.noTracksHint1")} <b>＋ <Clapperboard size={12} aria-hidden="true" /></b> {i18nT("timeline.noTracksHint2")}
               </div>
             )}
             <div className="tl-playhead-line" style={{ left: displayPlayhead * pxPerSec }} />

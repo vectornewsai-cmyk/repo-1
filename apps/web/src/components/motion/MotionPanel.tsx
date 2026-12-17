@@ -47,6 +47,12 @@ import {
 } from "./motion";
 
 export function MotionPanel() {
+  // Đợt 269 P1 — sửa gốc F-268-T8-4: root dùng class riêng "motion-panel"
+  // thay vì mượn "mask-panel" của MaskPanel (lớp cũ làm querySelector
+  // (".mask-panel") trần trả về panel Motion đứng trước Mask trong tab
+  // Video → O8 S3 không tìm được nút "Bật mask" / nhãn hình học mask).
+  // Không đổi hiển thị: mask.css không có rule gốc .mask-panel (chỉ
+  // .mask-check con + .mask-preview của MaskPanel).
   const selection = useStore((s) => s.selection);
   const spec = useStore((s) => s.spec);
   const st = useStore.getState();
@@ -54,7 +60,7 @@ export function MotionPanel() {
   const primary = selection[0] ?? null;
   if (!primary) {
     return (
-      <div className="mask-panel">
+      <div className="motion-panel">
         <p className="tips">{i18nT("motion.tipSelect")}</p>
       </div>
     );
@@ -63,7 +69,7 @@ export function MotionPanel() {
   const clip = track?.clips.find((c) => c.id === primary.clipId);
   if (!track || !clip) {
     return (
-      <div className="mask-panel">
+      <div className="motion-panel">
         <p className="tips">{i18nT("motion.tipGone")}</p>
       </div>
     );
@@ -78,7 +84,7 @@ export function MotionPanel() {
             ? "motion.kindImage"
             : "motion.kindSticker";
     return (
-      <div className="mask-panel">
+      <div className="motion-panel">
         <p className="tips">{i18nT("motion.tipUnsupported", { kind: i18nT(kindKey) })}</p>
       </div>
     );
@@ -118,7 +124,7 @@ export function MotionPanel() {
     : null;
 
   return (
-    <div className="mask-panel">
+    <div className="motion-panel">
       <p className="tips">{i18nT("motion.intro")}</p>
       <p className="tips">{i18nT("motion.warnRenderOnly")}</p>
 

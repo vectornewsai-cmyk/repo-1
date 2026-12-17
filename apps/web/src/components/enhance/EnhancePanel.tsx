@@ -200,6 +200,10 @@ function SliderField({
 }
 
 export function EnhancePanel() {
+  // Đợt 269 P1 — sửa gốc F-268-T8-4: root dùng class riêng "enhance-panel"
+  // thay vì mượn "mask-panel" của MaskPanel (xem MotionPanel — cùng lỗi:
+  // querySelector(".mask-panel") trần trả về panel đứng trước Mask trong
+  // tab Video → O8 S3 fail). Script 59p8 đã đổi .closest() theo class mới.
   useLang(); // re-render khi đổi ngôn ngữ
   const selection = useStore((s) => s.selection);
   const spec = useStore((s) => s.spec);
@@ -210,7 +214,7 @@ export function EnhancePanel() {
   const primary = selection[0] ?? null;
   if (!primary) {
     return (
-      <div className="mask-panel">
+      <div className="enhance-panel">
         <p className="tips">{t("enhance.selectClip")}</p>
       </div>
     );
@@ -219,14 +223,14 @@ export function EnhancePanel() {
   const clip = track?.clips.find((c) => c.id === primary.clipId);
   if (!track || !clip) {
     return (
-      <div className="mask-panel">
+      <div className="enhance-panel">
         <p className="tips">{t("keyframe.tipGone")}</p>
       </div>
     );
   }
   if (clip.kind !== "video") {
     return (
-      <div className="mask-panel">
+      <div className="enhance-panel">
         <p className="tips">
           {t("enhance.videoOnly", { doc: "server/render/src/ENHANCE_LIMITS.md" })}
         </p>
@@ -263,7 +267,7 @@ export function EnhancePanel() {
   const activeLabels = enhanceActiveLabels(enh);
 
   return (
-    <div className="mask-panel">
+    <div className="enhance-panel">
       <p className="tips">
         {enhanceT(
           "enhance.previewApprox",

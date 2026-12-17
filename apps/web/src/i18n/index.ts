@@ -18,12 +18,29 @@ const DICTS = { vi, en } as const;
 export type Lang = keyof typeof DICTS;
 
 function lookup(dict: unknown, key: string): string | undefined {
+  const parts = key.split(".");
+  // 1) Đi lồng nhau như cũ (transition → opt → fade → label).
   let cur: unknown = dict;
-  for (const part of key.split(".")) {
-    if (typeof cur !== "object" || cur === null) return undefined;
+  for (const part of parts) {
+    if (typeof cur !== "object" || cur === null) {
+      cur = undefined;
+      break;
+    }
     cur = (cur as Record<string, unknown>)[part];
   }
-  return typeof cur === "string" ? cur : undefined;
+  if (typeof cur === "string") return cur;
+  // 2) Key phẳng: vi/en.json lưu "opt.fade.label" là MỘT key trong object
+  // `transition` nên tách dấu chấm đi lạc — thử gộp phần còn lại thành key
+  // phẳng ở từng tầng (transition["opt.fade.label"]).
+  cur = dict;
+  for (let i = 0; i < parts.length; i++) {
+    if (typeof cur !== "object" || cur === null) return undefined;
+    const obj = cur as Record<string, unknown>;
+    const flat = parts.slice(i).join(".");
+    if (typeof obj[flat] === "string") return obj[flat] as string;
+    cur = obj[parts[i]];
+  }
+  return undefined;
 }
 
 const STORAGE_KEY = "vcut-lang";
